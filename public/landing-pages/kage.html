@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Aditya Raj — Aspiring Software &amp; AI/ML Engineer | 3D Portfolio">
 <meta name="twitter:description" content="Interactive 3D Kyoto Temple Walk &amp; Portfolio of Aditya Raj — Aspiring Software Engineer and AI/ML Student at Chandigarh University.">
 <meta name="twitter:image" content="https://rajadityaaa23.dev/profile_new.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070a'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%23e0231c'/%3E%3Crect x='4' y='8' width='24' height='2.6' fill='%23dfe7e0'/%3E%3Crect x='7' y='13' width='18' height='2' fill='%23dfe7e0'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='9' fill='%2305070a'/%3E%3Cpolygon points='22,4 36,10 40,22 36,34 22,40 8,34 4,22 8,10' fill='none' stroke='%23dfe7e0' stroke-opacity='.3' stroke-width='1.3'/%3E%3Ccircle cx='22' cy='22' r='10.5' fill='%23e0231c' fill-opacity='.26' stroke='%23e0231c' stroke-width='1.3'/%3E%3Ccircle cx='33.5' cy='10.5' r='2.2' fill='%23ff5a3c'/%3E%3Cpath d='M11.5 29.5L17 14.5L22 29.5M13.6 24.5H19.9M24 29.5V14.5H29C31.8 14.5 31.8 22 29 22H24M27.6 22L32.2 29.5' fill='none' stroke='%23dfe7e0' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 <link rel="preload" href="secret-pathways-assets/three.min.js" as="script" fetchpriority="high">
@@ -273,7 +273,8 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .nav.stuck::after{ opacity:1; }
 .nav.hide{ transform:translate3d(0,-101%,0); }
 .brand{ display:flex; align-items:center; gap:11px; flex:0 0 auto; }
-.brand svg{ width:34px; height:34px; display:block; }
+.brand svg{ width:34px; height:34px; display:block; transition:transform .4s var(--ease-out); }
+.brand:hover svg{ transform:rotate(-6deg) scale(1.06); }
 .brand-tx{ display:flex; flex-direction:column; line-height:1; gap:3px; }
 .brand-tx b{
   font-size:12px; font-weight:600; letter-spacing:.26em;
@@ -1724,41 +1725,6 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   body[data-layout-hero="b"] .chip .tx{ padding-top:0; }
   body[data-layout-hero="b"] .chip p{ max-width:none; }
 }
-
-/* ============================================================= Interactive Controls */
-.nav-pill-btn {
-  position: relative; font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--bone-dim); display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 13px;
-  background: rgba(223, 231, 224, .06); border: 1px solid rgba(223, 231, 224, .16); border-radius: 999px;
-  transition: transform .3s var(--ease), opacity .3s var(--ease); cursor: pointer; text-decoration: none; user-select: none;
-}
-.nav-pill-btn:hover {
-  background: rgba(223, 231, 224, .13); color: #fff;
-  transform: translate3d(0, -1px, 0);
-}
-.nav-pill-btn.is-active {
-  background: rgba(224, 35, 28, .2); border-color: rgba(224, 35, 28, .65); color: #fff;
-  box-shadow: 0 0 16px rgba(224, 35, 28, .35);
-}
-.sound-wave {
-  display: inline-flex; align-items: flex-end; gap: 2px; height: 12px;
-}
-.sound-wave i {
-  width: 2px; height: 12px; background: currentColor; border-radius: 1px;
-  transform-origin: bottom; transform: scaleY(0.33); transition: transform .2s var(--ease);
-}
-.sound-wave.playing i:nth-child(1) { animation: wavePulse .8s ease-in-out infinite alternate; }
-.sound-wave.playing i:nth-child(2) { animation: wavePulse .6s ease-in-out infinite alternate .2s; }
-.sound-wave.playing i:nth-child(3) { animation: wavePulse .9s ease-in-out infinite alternate .4s; }
-.sound-wave.playing i:nth-child(4) { animation: wavePulse .7s ease-in-out infinite alternate .1s; }
-@keyframes wavePulse {
-  0% { transform: scaleY(0.25); }
-  100% { transform: scaleY(1); }
-}
-
-@media (max-width: 820px) {
-  .nav-pill-btn { display: none; }
-}
 </style>
 </head>
 <body data-layout-hero="b" data-layout-story="b" data-layout-gallery="b"
@@ -1774,8 +1740,10 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   <div class="pre-in">
     <div class="pre-mark">
       <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <circle cx="22" cy="24" r="9.5" stroke="#e0231c" stroke-width="1.2"/>
-        <path d="M6 12h32M9.5 17h25M22 8v28" stroke="#dfe7e0" stroke-width="1.2"/>
+        <polygon points="22,4 36,10 40,22 36,34 22,40 8,34 4,22 8,10" stroke="#dfe7e0" stroke-opacity=".28" stroke-width="1.2"/>
+        <circle cx="22" cy="22" r="10.5" fill="#e0231c" fill-opacity=".18" stroke="#e0231c" stroke-width="1.2"/>
+        <circle cx="33.5" cy="10.5" r="2" fill="#ff5a3c"/>
+        <path d="M11.5 29.5L17 14.5L22 29.5M13.6 24.5H19.9M24 29.5V14.5H29C31.8 14.5 31.8 22 29 22H24M27.6 22L32.2 29.5" stroke="#dfe7e0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
     <div class="pre-jp" style="letter-spacing:0.04em;">Every expert was once a beginner.</div>
@@ -1788,11 +1756,12 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
 <!-- ============================================================ nav -->
 <header class="nav" id="nav">
-  <a class="brand" href="#top" data-cursor>
+  <a class="brand" href="#top" data-cursor aria-label="Aditya Raj — Top">
     <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
-      <circle cx="22" cy="25" r="8.6" fill="#e0231c" fill-opacity=".9"/>
-      <path d="M5 13h34M9 18.4h26M22 8.5v27" stroke="#dfe7e0" stroke-width="1.5"/>
-      <path d="M14 35.5h16" stroke="#dfe7e0" stroke-width="1.2" stroke-opacity=".6"/>
+      <polygon points="22,4 36,10 40,22 36,34 22,40 8,34 4,22 8,10" stroke="#dfe7e0" stroke-opacity=".3" stroke-width="1.2"/>
+      <circle cx="22" cy="22" r="10.5" fill="#e0231c" fill-opacity=".24" stroke="#e0231c" stroke-width="1.3"/>
+      <circle cx="33.5" cy="10.5" r="2.1" fill="#ff5a3c"/>
+      <path d="M11.5 29.5L17 14.5L22 29.5M13.6 24.5H19.9M24 29.5V14.5H29C31.8 14.5 31.8 22 29 22H24M27.6 22L32.2 29.5" stroke="#dfe7e0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
     <span class="brand-tx"><b>ADITYA RAJ</b><i>SOFTWARE & AI/ML ENGINEER</i></span>
   </a>
@@ -1802,10 +1771,6 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
     <a class="nav-link" href="#lessons" data-cursor><span>Azure</span><span class="alt">03</span></a>
     <a class="nav-link" href="#eternity" data-cursor><span>Projects</span><span class="alt">04</span></a>
     <a class="nav-link" href="#contact" data-cursor><span>Contact</span><span class="alt">05</span></a>
-    <button class="nav-pill-btn" id="navSoundBtn" data-cursor title="Zen Atmosphere Sound (Click to Play)" type="button">
-      <span class="sound-wave" id="navSoundWave"><i></i><i></i><i></i><i></i></span>
-      <span id="navSoundLabel">Sound: OFF</span>
-    </button>
     <a class="nav-cta" href="/Resume_ADITYA_RAJ.pdf" target="_blank" rel="noopener noreferrer" title="View Resume (Resume_ADITYA_RAJ.pdf)" data-cursor><span>Resume ↗</span></a>
   </nav>
   <button class="nav-burger" type="button" aria-label="Menu" data-cursor><i></i><i></i></button>
@@ -3000,8 +2965,10 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   <div class="foot-grid">
     <div class="foot-brand">
       <svg viewBox="0 0 44 44" fill="none" width="34" height="34" aria-hidden="true">
-        <circle cx="22" cy="25" r="8.6" fill="#e0231c" fill-opacity=".9"/>
-        <path d="M5 13h34M9 18.4h26M22 8.5v27" stroke="#dfe7e0" stroke-width="1.5"/>
+        <polygon points="22,4 36,10 40,22 36,34 22,40 8,34 4,22 8,10" stroke="#dfe7e0" stroke-opacity=".28" stroke-width="1.2"/>
+        <circle cx="22" cy="22" r="10.5" fill="#e0231c" fill-opacity=".24" stroke="#e0231c" stroke-width="1.3"/>
+        <circle cx="33.5" cy="10.5" r="2.1" fill="#ff5a3c"/>
+        <path d="M11.5 29.5L17 14.5L22 29.5M13.6 24.5H19.9M24 29.5V14.5H29C31.8 14.5 31.8 22 29 22H24M27.6 22L32.2 29.5" stroke="#dfe7e0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <p>Aditya Raj — Aspiring Software Engineer &amp; AI/ML Student at Chandigarh University. "Every expert was once a beginner."</p>
     </div>
@@ -4135,8 +4102,14 @@ const canvas = document.getElementById('gl');
    renders a frame wider than the phone shows and drops the right edge of the
    scene off-screen, which is how the wordmark lost its last letter. Every
    size, aspect and pointer mapping below goes through these. */
-const vpW = () => document.documentElement.clientWidth  || innerWidth;
-const vpH = () => document.documentElement.clientHeight || innerHeight;
+let _vpW = document.documentElement.clientWidth || innerWidth || 1440;
+let _vpH = document.documentElement.clientHeight || innerHeight || 900;
+function syncViewport() {
+  _vpW = document.documentElement.clientWidth || innerWidth || _vpW;
+  _vpH = document.documentElement.clientHeight || innerHeight || _vpH;
+}
+const vpW = () => _vpW;
+const vpH = () => _vpH;
 let renderer, scene, camera, maxAniso = 1, LOW_GPU = false;
 const HW_CORES = navigator.hardwareConcurrency || 8;
 const HW_MEM   = navigator.deviceMemory || 8;
@@ -6630,9 +6603,10 @@ function measure() {
 }
 window.measure = measure;
 
-// Dynamic observer: automatically recalibrate anchors whenever content expands or is unlocked
+// Dynamic observer: automatically recalibrate viewport cache and anchors whenever content expands or is unlocked
 if (typeof ResizeObserver !== 'undefined') {
   const _ro = new ResizeObserver(() => {
+    syncViewport();
     if (!document.body.classList.contains('is-locked')) {
       measure();
     }
@@ -6850,10 +6824,11 @@ function wireHeroExit() {
     ...$$('.chip').map((el, i) => ({ el: el, at: .20 + i * .10, span: .30, shift: true })),
     { el: $('.chapters'),  at: .60, span: .30 }  /* shifting it carries the chips twice */
   ].filter(o => o.el);
-  let on = false;
+  let on = false, atEnd = false;
   const apply = () => {
     const t = clamp(scrollY / Math.max(1, vpH() * .58), 0, 1);
     if (t <= 0) {
+      atEnd = false;
       if (!on) return;
       seq.forEach(o => {
         o.el.style.opacity = ''; o.el.style.transform = ''; o.el.style.filter = '';
@@ -6861,6 +6836,8 @@ function wireHeroExit() {
       });
       on = false; return;
     }
+    if (t >= 1 && atEnd) return;
+    atEnd = t >= 1;
     on = true;
     seq.forEach(o => {
       /* these carry the reveal's own .9s opacity transition, which would
@@ -6875,7 +6852,7 @@ function wireHeroExit() {
     });
   };
   addEventListener('scroll', apply, { passive: true });
-  addEventListener('resize', apply, { passive: true });
+  addEventListener('resize', () => { syncViewport(); atEnd = false; apply(); }, { passive: true });
   apply();
 }
 
@@ -6933,21 +6910,21 @@ function wireNav() {
     }
     return -1;
   });
+  let wasStuck = false, wasHide = false;
   window.addEventListener('scroll', () => {
     const y = scrollY;
-    nav.classList.toggle('stuck', y > 40);
+    const isStuck = y > 40;
+    if (isStuck !== wasStuck) { wasStuck = isStuck; nav.classList.toggle('stuck', isStuck); }
     /* and don't even mark it hidden while the menu is open, or the class lands
        the moment the sheet closes and the bar blinks away under the thumb */
-    nav.classList.toggle('hide',
-      !nav.classList.contains('menu-open') && y > last + 4 && y > vpH() * .8);
+    const isHide = !nav.classList.contains('menu-open') && y > last + 4 && y > vpH() * .8;
+    if (isHide !== wasHide) { wasHide = isHide; nav.classList.toggle('hide', isHide); }
     last = y;
     const a = Math.round(progressFor(y));
     if (a !== activeSec) {
       activeSec = a;
       dots.forEach((d, i) => d.classList.toggle('on', i === a));
       links.forEach((l, i) => l.classList.toggle('on', linkSec[i] === a));
-      if (window.__updateDock) window.__updateDock(a);
-      if (window.__zenAudio && window.__zenAudio.isPlaying) window.__zenAudio.playChimeForChapter(a);
     }
   }, { passive: true });
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
@@ -7055,9 +7032,14 @@ function makeGrain() {
 let running = false, tPrev = 0, clock = 0, fadeIn = 0;
 const INTRO = { t0: 0 };
 
+let _lastVw = -1;
 function resize() {
+  syncViewport();
   const w = vpW(), h = vpH();
-  document.documentElement.style.setProperty('--vw', w + 'px');
+  if (w !== _lastVw) {
+    _lastVw = w;
+    document.documentElement.style.setProperty('--vw', w + 'px');
+  }
   const effCap = LOW_GPU ? Math.min(DPR_CAP, 1.25) : DPR_CAP;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, effCap) * PERF.scale);
   renderer.setSize(w, h, true);
@@ -7307,9 +7289,6 @@ function boot() {
     }
   } catch (e) {}
 
-  // Immediately initialize audio engine, universal gesture unlock, and interactive UI
-  try { initInteractiveSystems(); } catch(e) { console.warn('[kage] initInteractiveSystems boot warning:', e); }
-
   // Safety watchdog: ensure preloader is never stuck at 0%
   setTimeout(() => {
     if (preEl && !preEl.classList.contains('done')) {
@@ -7352,255 +7331,7 @@ function fallback(err) {
   preEl.classList.add('done');
   $$('[data-rv], .mask-line').forEach(e => e.classList.add('rv-in'));
   window.__kage = window.__secret = { fallback: true, error: String(err && err.message || err) };
-  try { initInteractiveSystems(); } catch(e) {}
-}
-
-/* =====================================================================
-   INTERACTIVE UPGRADES: ZEN SOUND, LIGHTING SHIFT, AUTO-TOUR, DOCK
-   ===================================================================== */
-function initInteractiveSystems() {
-  if (window.__interactiveInitDone) return;
-  window.__interactiveInitDone = true;
-
-  // 1. Procedural Zen Audio Engine (Web Audio API)
-  class ZenAudioEngine {
-    constructor() {
-      this.ctx = null;
-      this.isPlaying = false; // Default OFF
-      this.masterGain = null;
-      this.windGain = null;
-      this.droneGain = null;
-      this.lastChime = 0;
-      this.pentatonic = [293.66, 329.63, 392.00, 440.00, 493.88, 587.33]; // Insen / Hirajoshi (D, E, G, A, B, D)
-      this.unlocked = false;
-    }
-
-    init() {
-      if (this.ctx) return;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        this.ctx = new AudioCtx();
-
-        this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.setValueAtTime(0, this.ctx.currentTime);
-        this.masterGain.connect(this.ctx.destination);
-
-        // Wind Generator (Pink noise buffer + low-pass resonant filter + breathing LFO)
-        const bufLen = this.ctx.sampleRate * 3;
-        const noiseBuf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
-        const data = noiseBuf.getChannelData(0);
-        let b0=0, b1=0, b2=0, b3=0, b4=0, b5=0, b6=0;
-        for (let i = 0; i < bufLen; i++) {
-          const w = Math.random() * 2 - 1;
-          b0 = 0.99886 * b0 + w * 0.0555179;
-          b1 = 0.99332 * b1 + w * 0.0750759;
-          b2 = 0.96900 * b2 + w * 0.1538520;
-          b3 = 0.86650 * b3 + w * 0.3104856;
-          b4 = 0.55000 * b4 + w * 0.5329522;
-          b5 = -0.7616 * b5 - w * 0.0168980;
-          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.038;
-          b6 = w * 0.115926;
-        }
-
-        const windSource = this.ctx.createBufferSource();
-        windSource.buffer = noiseBuf;
-        windSource.loop = true;
-
-        const windFilter = this.ctx.createBiquadFilter();
-        windFilter.type = 'lowpass';
-        windFilter.frequency.setValueAtTime(320, this.ctx.currentTime);
-        windFilter.Q.setValueAtTime(2.0, this.ctx.currentTime);
-
-        const windLfo = this.ctx.createOscillator();
-        windLfo.frequency.setValueAtTime(0.14, this.ctx.currentTime);
-        const windLfoGain = this.ctx.createGain();
-        windLfoGain.gain.setValueAtTime(160, this.ctx.currentTime);
-        windLfo.connect(windLfoGain);
-        windLfoGain.connect(windFilter.frequency);
-        windLfo.start();
-
-        this.windGain = this.ctx.createGain();
-        this.windGain.gain.setValueAtTime(0.3, this.ctx.currentTime);
-        windSource.connect(windFilter);
-        windFilter.connect(this.windGain);
-        this.windGain.connect(this.masterGain);
-        windSource.start();
-
-        // Resonant Singing Bowl Drone (108Hz + 216Hz overtone)
-        const droneOsc = this.ctx.createOscillator();
-        droneOsc.type = 'sine';
-        droneOsc.frequency.setValueAtTime(108.0, this.ctx.currentTime);
-
-        const overtoneOsc = this.ctx.createOscillator();
-        overtoneOsc.type = 'sine';
-        overtoneOsc.frequency.setValueAtTime(216.0, this.ctx.currentTime);
-
-        const droneFilter = this.ctx.createBiquadFilter();
-        droneFilter.type = 'lowpass';
-        droneFilter.frequency.setValueAtTime(360, this.ctx.currentTime);
-
-        this.droneGain = this.ctx.createGain();
-        this.droneGain.gain.setValueAtTime(0.045, this.ctx.currentTime);
-
-        droneOsc.connect(droneFilter);
-        overtoneOsc.connect(droneFilter);
-        droneFilter.connect(this.droneGain);
-        this.droneGain.connect(this.masterGain);
-
-        droneOsc.start();
-        overtoneOsc.start();
-      } catch (err) {
-        console.warn('Web Audio not available:', err);
-      }
-    }
-
-    startAudio() {
-      this.init();
-      if (!this.ctx) return;
-      if (this.ctx.state === 'suspended') {
-        this.ctx.resume().then(() => {
-          this.unlocked = true;
-          const pill = document.getElementById('soundUnlockPill');
-          if (pill) pill.classList.remove('show');
-        }).catch(() => {});
-      } else {
-        this.unlocked = true;
-        const pill = document.getElementById('soundUnlockPill');
-        if (pill) pill.classList.remove('show');
-      }
-      this.isPlaying = true;
-      const now = this.ctx.currentTime;
-      this.masterGain.gain.cancelScheduledValues(now);
-      this.masterGain.gain.setValueAtTime(this.masterGain.gain.value || 0.52, now);
-      this.masterGain.gain.linearRampToValueAtTime(0.52, now + 1.5);
-      this.triggerChime(440, 3.2);
-    }
-
-    bindAutoplayUnlock() {
-      // Sound is auto-off by default as requested. Audio only starts on explicit user click.
-    }
-
-    toggle() {
-      this.init();
-      if (!this.ctx) return false;
-      this.isPlaying = !this.isPlaying;
-      const now = this.ctx.currentTime;
-      if (this.isPlaying) {
-        if (this.ctx.state === 'suspended') {
-          this.ctx.resume().catch(() => {});
-        }
-        this.masterGain.gain.cancelScheduledValues(now);
-        this.masterGain.gain.setValueAtTime(this.masterGain.gain.value || 0, now);
-        this.masterGain.gain.linearRampToValueAtTime(0.52, now + 1.6);
-        this.triggerChime(440, 3.0); // Greeting temple bell
-      } else {
-        this.masterGain.gain.cancelScheduledValues(now);
-        this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
-        this.masterGain.gain.linearRampToValueAtTime(0, now + 0.8);
-      }
-      return this.isPlaying;
-    }
-
-    triggerChime(freq = 440, decay = 2.6) {
-      if (!this.ctx || !this.isPlaying) return;
-      try {
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-
-        const overtone = this.ctx.createOscillator();
-        overtone.type = 'triangle';
-        overtone.frequency.setValueAtTime(freq * 2.756, now);
-
-        const ovGain = this.ctx.createGain();
-        ovGain.gain.setValueAtTime(0.1, now);
-        ovGain.gain.exponentialRampToValueAtTime(0.0001, now + decay * 0.6);
-
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
-
-        osc.connect(gain);
-        overtone.connect(ovGain);
-        ovGain.connect(gain);
-        gain.connect(this.masterGain);
-
-        osc.start(now);
-        overtone.start(now);
-        osc.stop(now + decay);
-        overtone.stop(now + decay);
-      } catch (e) {}
-    }
-
-    playChimeForChapter(idx) {
-      if (!this.isPlaying) return;
-      const now = performance.now();
-      if (now - this.lastChime < 1600) return;
-      this.lastChime = now;
-      const note = this.pentatonic[idx % this.pentatonic.length];
-      this.triggerChime(note, 3.2);
-    }
-  }
-
-  const zenAudio = new ZenAudioEngine();
-  window.__zenAudio = zenAudio;
-
-  function updateAudioUI(isOn) {
-    const navWave = document.getElementById('navSoundWave');
-    const navLabel = document.getElementById('navSoundLabel');
-    const navBtn = document.getElementById('navSoundBtn');
-    const dockTip = document.getElementById('dockSoundTip');
-    const dockBtn = document.getElementById('dockSound');
-
-    if (navWave) navWave.classList.toggle('playing', isOn);
-    if (navLabel) navLabel.textContent = isOn ? 'Sound: ON' : 'Sound: OFF';
-    if (navBtn) navBtn.classList.toggle('is-active', isOn);
-    if (dockTip) dockTip.textContent = isOn ? 'Sound: ON' : 'Sound: OFF';
-    if (dockBtn) dockBtn.classList.toggle('is-active', isOn);
-  }
-
-  // Set default sound state to OFF
-  updateAudioUI(false);
-
-  const soundToggle = () => {
-    const isOn = zenAudio.toggle();
-    updateAudioUI(isOn);
-  };
-
-  const navSoundBtn = document.getElementById('navSoundBtn');
-  if (navSoundBtn) navSoundBtn.addEventListener('click', soundToggle);
-
-  const dockSoundBtn = document.getElementById('dockSound');
-  if (dockSoundBtn) dockSoundBtn.addEventListener('click', soundToggle);
-
-  const dockButtons = document.querySelectorAll('.dock-item[data-dock]');
-  dockButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const idx = parseInt(btn.dataset.dock, 10);
-      const anchors = (window.__kage && window.__kage.anchors) ? window.__kage.anchors() : [];
-      let targetTop = 0;
-      if (anchors[idx] !== undefined && anchors[idx] > 0) {
-        targetTop = anchors[idx];
-      } else {
-        const secs = document.querySelectorAll('[data-cam]');
-        if (secs[idx]) targetTop = secs[idx].offsetTop;
-      }
-      window.scrollTo({ top: targetTop, behavior: 'smooth' });
-      if (zenAudio.isPlaying) zenAudio.playChimeForChapter(idx);
-    });
-  });
-
-  window.__updateDock = function(secIndex) {
-    dockButtons.forEach(btn => {
-      const bIdx = parseInt(btn.dataset.dock, 10);
-      btn.classList.toggle('is-active', bIdx === secIndex);
-    });
-  };
-
-  // Initialize portrait interactive card
-  initPortraitInteractive();
+  try { initPortraitInteractive(); } catch(e) {}
 }
 
 function initPortraitInteractive() {
@@ -7771,10 +7502,10 @@ function start() {
   scheduleCardCloth();
   window.__kage = window.__secret = { RIG: RIG, WORLD: WORLD, WORD: WORD, CAM: CAM, POST: POST, renderer: renderer, scene: scene, camera: camera, anchors: () => anchors };
   try {
-    initInteractiveSystems();
+    initPortraitInteractive();
   } catch(e) {
     window.__initError = e.message + '\n' + e.stack;
-    console.error('[kage] initInteractiveSystems failed:', e);
+    console.error('[kage] initPortraitInteractive failed:', e);
   }
 }
 
