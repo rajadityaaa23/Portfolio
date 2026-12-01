@@ -1,0 +1,5 @@
+node_modules/
+.next/
+out/
+public/
+_backup_legacy_portfolio/
