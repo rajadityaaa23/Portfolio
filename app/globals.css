@@ -1,16 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500&family=Chakra+Petch:wght@500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --accent: #FF5C00;
-  --bg: #0a0a0a;
-  --surface: #111111;
-  --border: #1e1e1e;
-  --text: #e0e0e0;
-  --muted: #555555;
+  --bg: #05070a;
+  --text: #dfe7e0;
+  --accent: #e0231c;
 }
 
 * {
@@ -19,256 +14,19 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: auto; /* Lenis handles this */
-}
-
+html,
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: 'DM Sans', sans-serif;
   overflow: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Custom cursor */
-.cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99999;
-  mix-blend-mode: difference;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 36px;
-  height: 36px;
-  border: 1px solid rgba(255, 92, 0, 0.5);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99998;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-
-/* Avengers Metallic A Logo */
-.avengers-logo {
-  position: relative;
-  font-size: 2.8rem;
-  font-weight: 900;
-  font-family: 'Arial Black', sans-serif;
-  line-height: 1;
-  background: linear-gradient(
-    145deg,
-    #0b4ea8 0%,
-    #1e73d8 20%,
-    #0d3c89 40%,
-    #4ba3ff 60%,
-    #0f5fcc 80%,
-    #072b63 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.7));
-}
-
-.avengers-logo::before {
-  content: "A";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  color: transparent;
-  -webkit-text-stroke: 3px #d89a32;
-  filter:
-    drop-shadow(0 0 3px rgba(255,190,80,0.5))
-    drop-shadow(0 0 8px rgba(255,170,0,0.35));
-}
-
-.avengers-logo::after {
-  content: "A";
-  position: absolute;
-  inset: 0;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255,220,150,0.9);
-  mix-blend-mode: screen;
-  opacity: 0.9;
-}
-
-.avengers-logo-wrap {
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.avengers-shine {
-  position: absolute;
-  width: 20px;
-  height: 120%;
-  top: -10%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,255,255,0.4),
-    transparent
-  );
-  transform: skewX(-20deg);
-  animation: avengers-shine 4s linear infinite;
-  filter: blur(3px);
-  pointer-events: none;
-}
-
-@keyframes avengers-shine {
-  0% { left: -30%; }
-  100% { left: 130%; }
-}
-
-/* Scrollbar */
 ::-webkit-scrollbar {
   display: none;
 }
 
-/* Selection */
 ::selection {
   background: var(--accent);
-  color: #000;
+  color: #fff;
 }
-
-/* Section label style */
-.section-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-/* Skill bar */
-.skill-bar-fill {
-  height: 1px;
-  background: var(--accent);
-  transform-origin: left;
-}
-
-/* Noise texture overlay */
-.noise {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9998;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 128px 128px;
-}
-
-/* Horizontal line divider */
-.divider {
-  height: 1px;
-  background: var(--border);
-  width: 100%;
-}
-
-/* Orange glow */
-.glow-accent {
-  text-shadow: 0 0 20px rgba(255, 92, 0, 0.8), 0 0 45px rgba(255, 92, 0, 0.45), 0 0 80px rgba(255, 92, 0, 0.25);
-}
-
-.glow-accent-subtle {
-  text-shadow: 0 0 15px rgba(255, 92, 0, 0.4);
-}
-
-.glow-border {
-  box-shadow: 0 0 25px rgba(255, 92, 0, 0.3), inset 0 0 15px rgba(255, 92, 0, 0.15);
-}
-
-.glow-box-intense {
-  box-shadow: 0 0 35px rgba(255, 92, 0, 0.35), 0 0 80px rgba(255, 92, 0, 0.18);
-}
-
-/* Watermark text */
-.watermark {
-  font-family: 'Bebas Neue', cursive;
-  position: absolute;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.04);
-  user-select: none;
-  pointer-events: none;
-  line-height: 1;
-}
-
-/* Hide Next.js dev indicator */
-[data-nextjs-dialog-overlay],
-[data-nextjs-toast],
-nextjs-portal {
-  display: none !important;
-}
-
-/* Hero entrance animations */
-@keyframes slideInFromLeft {
-  0% {
-    transform: translateX(-100vw);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-@keyframes slideInFromRight {
-  0% {
-    transform: translateX(100vw);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-.hero-slide-left {
-  animation: slideInFromLeft 1.4s cubic-bezier(0.25, 0.1, 0.25, 1) 0.1s both;
-  will-change: transform, opacity;
-}
-
-.hero-slide-right {
-  animation: slideInFromRight 1.4s cubic-bezier(0.25, 0.1, 0.25, 1) 0.3s both;
-  will-change: transform, opacity;
-}
-
-/* Atmospheric Ambient Glow Pulsing */
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.2;
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  50% {
-    opacity: 0.38;
-    transform: scale(1.1) translate3d(0, -15px, 0);
-  }
-}
-
-.ambient-glow-mesh {
-  animation: pulseGlow 10s ease-in-out infinite alternate;
-  will-change: transform, opacity;
-}
-
-/* Hardware acceleration for butter-smooth 60/120fps motion */
-.gpu-accelerate {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  perspective: 1000px;
-  will-change: transform, opacity;
-}
-

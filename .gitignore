@@ -12,6 +12,9 @@ dist/
 _backup_legacy_portfolio/
 scratch/
 *.zip
+.agents/
+AGENTS.md
+CLAUDE.md
 
 
 # Environment Variables
