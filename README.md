@@ -1,6 +1,5 @@
 # Aditya Portfolio
 
-Pixel-accurate Next.js 15 of anjicodes.co/cv
 
 ## Stack
 
