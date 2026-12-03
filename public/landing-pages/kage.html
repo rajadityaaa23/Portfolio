@@ -133,7 +133,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   text-shadow: 0 2px 14px rgba(0,0,0,0.85), 0 0 32px rgba(254, 240, 138, 0.7);
 }
 
-/* ============================================================= Hero Left Name Bold Animated Red Styles (Zero background box, pure character crimson) */
+/* ====================================================== hero display type */
 @keyframes crimson-sheen-sweep {
   0% {
     background-position: 0% 50%;
@@ -214,9 +214,8 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 [data-rv].rv-in{ opacity:1; transform:none;
   transition:opacity .9s var(--ease-out), transform 1.05s var(--ease-out); }
 .mask-line{ display:block; overflow:hidden; }
-.mask-line:not(.word-reveal) > span{ display:block; transform:translate3d(0,110%,0); }
+.mask-line:not(.word-reveal) > span{ display:block; transform:translate3d(0,110%,0); transition:transform 1.05s var(--ease-out); }
 .rv-in .mask-line:not(.word-reveal) > span, .mask-line:not(.word-reveal).rv-in > span{ transform:none; }
-.mask-line:not(.word-reveal) > span{ transition:transform 1.05s var(--ease-out); }
 .word-mask{ display:inline-block; overflow:hidden; vertical-align:top; }
 .word{
   display:inline-block; opacity:0; transform:translate3d(0,112%,0); will-change:transform,opacity;
@@ -900,7 +899,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 #eternity::before{ background:radial-gradient(82% 58% at 50% 46%, rgba(4,7,10,.26), rgba(4,7,10,.66) 56%, rgba(4,7,10,.90) 82%, rgba(4,7,10,0)); }
 .foot::before{
   content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:linear-gradient(rgba(4,7,10,.14), rgba(4,7,10,.62) 50%, rgba(4,7,10,.88));
+  background:linear-gradient(rgba(4,7,10,.06), rgba(4,7,10,.34) 44%, rgba(4,7,10,.74) 76%, rgba(4,7,10,.90));
 }
 .sec-head{ display:flex; align-items:baseline; gap:16px; margin-bottom:clamp(30px,5vh,66px); }
 .sec-head .k{ font-size:10px; font-weight:500; letter-spacing:.24em; text-transform:uppercase; color:var(--muted); }
@@ -1233,17 +1232,17 @@ a.les.les-cert-link:hover .cert-view-pill{ color:#a7f3d0; }
 }
 
 /* — footer */
-.foot{ position:relative; padding:clamp(50px,8vh,96px) var(--pad) clamp(26px,4vh,40px);
+.foot{ position:relative; padding:clamp(50px,8vh,96px) var(--pad) 12px;
   border-top:1px solid var(--line-soft); }
 .foot-grid,.foot-base{ position:relative; }
 .foot-grid{ display:grid; grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,.6fr)); gap:clamp(22px,4vw,60px); }
-.foot h3{ margin:0 0 16px; font-size:10px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); }
-.foot ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
-.foot li a{ font-size:13px; color:#8f9a93; opacity:.9; transition:opacity .35s var(--ease); }
+.foot h3{ margin:0 0 6px; font-size:10px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); }
+.foot ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; }
+.foot li a{ font-size:12.5px; line-height:1.25; color:#8f9a93; opacity:.9; transition:opacity .35s var(--ease); }
 .foot li a:hover{ color:var(--bone); opacity:1; }
 .foot-brand p{ margin:16px 0 0; max-width:34ch; font-size:13px; color:#79847e; }
 .foot-base{ display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;
-  margin-top:clamp(38px,6vh,74px); padding-top:20px; border-top:1px solid var(--line-soft);
+  margin-top:10px; padding-top:10px; border-top:1px solid var(--line-soft);
   font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
 
 /* ============================================================= progress rail */
@@ -1253,13 +1252,6 @@ a.les.les-cert-link:hover .cert-view-pill{ color:#a7f3d0; }
 .rail i{ display:block; width:22px; height:1px; background:rgba(223,231,224,.75); transform:scaleX(.62); opacity:.4; transform-origin:right; transition:transform .5s var(--ease-out), opacity .4s var(--ease); }
 .rail button.on i{ transform:scaleX(1); opacity:1; background:var(--bone); }
 .rail button:hover i{ transform:scaleX(1); opacity:.85; }
-
-/* ============================================================= cursor */
-.cur-dot{ position:fixed; z-index:80; top:0; left:0; width:26px; height:26px; margin:-13px 0 0 -13px;
-  border:1px solid rgba(223,231,224,.42); border-radius:50%; pointer-events:none;
-  transition:transform .35s var(--ease-out), opacity .3s; opacity:0; }
-.cur-dot.act{ transform:scale(2); background:rgba(223,231,224,.07); border-color:rgba(223,231,224,.6); }
-@media (hover:hover) and (pointer:fine){ .cur-dot{ opacity:1 } }
 
 /* ============================================================= responsive */
 @media (max-width:1080px){
@@ -1472,14 +1464,14 @@ body[data-layout-closing="b"] .fin .incubator-card{ max-width:1080px; }
 
 /* — footer B · manifesto: the statement leads, the navigation becomes a
      compact ruled index beneath it. */
-body[data-layout-footer="b"] .foot-grid{ grid-template-columns:repeat(3,1fr); }
+body[data-layout-footer="b"] .foot-grid{ grid-template-columns:repeat(3,1fr); row-gap:10px; }
 body[data-layout-footer="b"] .foot-brand{
   grid-column:1 / -1; display:grid; grid-template-columns:70px minmax(0,1fr); align-items:center;
-  padding-bottom:34px; margin-bottom:8px; border-bottom:1px solid var(--line-soft);
+  padding-bottom:10px; margin-bottom:0; border-bottom:1px solid var(--line-soft);
 }
 body[data-layout-footer="b"] .foot-brand svg{ width:54px; height:54px; }
 body[data-layout-footer="b"] .foot-brand p{
-  margin:0; max-width:48ch; font-size:clamp(18px,2vw,30px); line-height:1.35; color:var(--bone-dim);
+  margin:0; max-width:48ch; font-size:clamp(14px,1.25vw,19px); line-height:1.28; color:var(--bone-dim);
 }
 body[data-layout-footer="b"] .foot-grid > div:nth-child(n+3){
   padding-left:clamp(18px,2.2vw,34px); border-left:1px solid var(--line-soft);
@@ -1733,7 +1725,6 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="vignette"></div>
 <div id="grain"></div>
-<div class="cur-dot" id="cursor"></div>
 
 <!-- ============================================================ preloader -->
 <div id="pre">
@@ -1756,7 +1747,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
 <!-- ============================================================ nav -->
 <header class="nav" id="nav">
-  <a class="brand" href="#top" data-cursor aria-label="Aditya Raj — Top">
+  <a class="brand" href="#top" aria-label="Aditya Raj — Top">
     <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
       <polygon points="22,4 36,10 40,22 36,34 22,40 8,34 4,22 8,10" stroke="#dfe7e0" stroke-opacity=".3" stroke-width="1.2"/>
       <circle cx="22" cy="22" r="10.5" fill="#e0231c" fill-opacity=".24" stroke="#e0231c" stroke-width="1.3"/>
@@ -1766,14 +1757,14 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
     <span class="brand-tx"><b>ADITYA RAJ</b><i>SOFTWARE & AI/ML ENGINEER</i></span>
   </a>
   <nav class="nav-links" id="navlinks">
-    <a class="nav-link" href="#gate" data-cursor><span>Roadmap</span><span class="alt">01</span></a>
-    <a class="nav-link" href="#pathways" data-cursor><span>Skills</span><span class="alt">02</span></a>
-    <a class="nav-link" href="#lessons" data-cursor><span>Azure</span><span class="alt">03</span></a>
-    <a class="nav-link" href="#eternity" data-cursor><span>Projects</span><span class="alt">04</span></a>
-    <a class="nav-link" href="#contact" data-cursor><span>Contact</span><span class="alt">05</span></a>
-    <a class="nav-cta" href="/Resume_ADITYA_RAJ.pdf" target="_blank" rel="noopener noreferrer" title="View Resume (Resume_ADITYA_RAJ.pdf)" data-cursor><span>Resume ↗</span></a>
+    <a class="nav-link" href="#gate"><span>Roadmap</span><span class="alt">01</span></a>
+    <a class="nav-link" href="#pathways"><span>Skills</span><span class="alt">02</span></a>
+    <a class="nav-link" href="#lessons"><span>Azure</span><span class="alt">03</span></a>
+    <a class="nav-link" href="#eternity"><span>Projects</span><span class="alt">04</span></a>
+    <a class="nav-link" href="#contact"><span>Contact</span><span class="alt">05</span></a>
+    <a class="nav-cta" href="/Resume_ADITYA_RAJ.pdf" target="_blank" rel="noopener noreferrer" title="View Resume (Resume_ADITYA_RAJ.pdf)"><span>Resume ↗</span></a>
   </nav>
-  <button class="nav-burger" type="button" aria-label="Menu" data-cursor><i></i><i></i></button>
+  <button class="nav-burger" type="button" aria-label="Menu"><i></i><i></i></button>
 </header>
 
 <div class="page" id="top">
@@ -1799,15 +1790,15 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   <div class="hero-foot">
     <div class="hero-cue" data-rv="fade"><span>Scroll to explore</span><span class="track"><i></i></span></div>
     <div class="chapters" id="chips">
-      <div class="chip" data-chip="0" data-rv="up" data-cursor><span class="num">01</span>
+      <div class="chip" data-chip="0" data-rv="up"><span class="num">01</span>
         <span class="tx"><b>Foundations</b><p>B.Tech CSE (AI/ML) with Microsoft at Chandigarh University.</p></span></div>
-      <div class="chip" data-chip="1" data-rv="up" data-cursor><span class="num">02</span>
+      <div class="chip" data-chip="1" data-rv="up"><span class="num">02</span>
         <span class="tx"><b>Technical Skills</b><p>Python, C++, Java, Full-Stack and Azure Cloud systems.</p></span></div>
-      <div class="chip" data-chip="2" data-rv="up" data-cursor><span class="num">03</span>
+      <div class="chip" data-chip="2" data-rv="up"><span class="num">03</span>
         <span class="tx"><b>Certifications</b><p>Azure AI, Data Fundamentals & DevOps certification roadmap.</p></span></div>
-      <div class="chip" data-chip="3" data-rv="up" data-cursor><span class="num">04</span>
+      <div class="chip" data-chip="3" data-rv="up"><span class="num">04</span>
         <span class="tx"><b>Projects &amp; Work</b><p>Client builds, AI hackathon apps, weather UI, and C coursework.</p></span></div>
-      <div class="chip" data-chip="4" data-rv="up" data-cursor><span class="num">05</span>
+      <div class="chip" data-chip="4" data-rv="up"><span class="num">05</span>
         <span class="tx"><b>Social & Contact</b><p>Direct Email, LinkedIn, GitHub & competitive coding profiles.</p></span></div>
     </div>
   </div>
@@ -1832,13 +1823,13 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
           <span class="portrait-tag">GenAI</span>
         </div>
         <div style="display:flex; gap:10px; margin-top:14px; align-items:center; flex-wrap:wrap;">
-          <a class="portrait-resume-badge" href="/Resume_ADITYA_RAJ.pdf" target="_blank" rel="noopener noreferrer" title="View Resume (Resume_ADITYA_RAJ.pdf)" data-cursor>
+          <a class="portrait-resume-badge" href="/Resume_ADITYA_RAJ.pdf" target="_blank" rel="noopener noreferrer" title="View Resume (Resume_ADITYA_RAJ.pdf)">
             <span>View Resume ↗</span>
           </a>
-          <a class="portrait-download-link" href="/Resume_ADITYA_RAJ.pdf" download="Resume_ADITYA_RAJ.pdf" title="Download Resume_ADITYA_RAJ.pdf" data-cursor>
+          <a class="portrait-download-link" href="/Resume_ADITYA_RAJ.pdf" download="Resume_ADITYA_RAJ.pdf" title="Download Resume_ADITYA_RAJ.pdf">
             Download ↓
           </a>
-          <a href="mailto:23rajaditya@gmail.com" data-cursor style="font-size:10px; color:#8e9992; text-decoration:none; letter-spacing:.1em;">
+          <a href="mailto:23rajaditya@gmail.com" style="font-size:10px; color:#8e9992; text-decoration:none; letter-spacing:.1em;">
             Contact →
           </a>
         </div>
@@ -1870,7 +1861,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
     <div class="gate-copy">
       <p class="lead" data-rv="up">Dedicated to building a career in Software Engineering and AI/ML through continuous learning and relentless practice. Building strong core foundations in computer science, mathematics, and systems.</p>
       <p class="body" data-rv="up">Pursuing B.Tech Computer Science Engineering (AI/ML) with Microsoft at Chandigarh University (2026 — 2030). Self-teaching Python and foundational concepts in full-stack engineering and machine learning.</p>
-      <a class="arrowlink" href="#pathways" data-rv="fade" data-cursor>
+      <a class="arrowlink" href="#pathways" data-rv="fade">
         <span>Explore Technical Skills</span>
         <span class="ar"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
       </a>
@@ -2662,7 +2653,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
     <p class="body-lg" data-rv="up">Targeted Microsoft certifications aligning academic curriculum with real-world enterprise engineering capabilities.</p>
   </div>
   <div class="cur" id="cur">
-    <a class="les les-cert-link" href="/AZ-900_ADITYA_RAJ.pdf" target="_blank" rel="noopener noreferrer" data-les="0" data-cursor>
+    <a class="les les-cert-link" href="/AZ-900_ADITYA_RAJ.pdf" target="_blank" rel="noopener noreferrer" data-les="0">
       <span class="k">01</span>
       <div>
         <h3>AZ-900: Azure Fundamentals<span class="cert-level cert-beginner">Certified</span><span class="cert-stars">★☆☆☆☆</span></h3>
@@ -2671,7 +2662,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
       <p>Cloud Core · Verified ID: adxr-sF7K</p>
       <span class="t cert-view-pill">Certified · View PDF ↗</span><i class="bar"></i>
     </a>
-    <div class="les" data-les="1" data-cursor>
+    <div class="les" data-les="1">
       <span class="k">02</span>
       <div>
         <h3>AI-900: Azure AI Fundamentals<span class="cert-level cert-beginner">Beginner</span><span class="cert-stars">★★☆☆☆</span></h3>
@@ -2680,7 +2671,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
       <p>Foundation AI</p>
       <span class="t">Sem 2 End</span><i class="bar"></i>
     </div>
-    <div class="les" data-les="2" data-cursor>
+    <div class="les" data-les="2">
       <span class="k">03</span>
       <div>
         <h3>DP-900: Azure Data Fundamentals<span class="cert-level cert-beginner">Beginner</span><span class="cert-stars">★★☆☆☆</span></h3>
@@ -2689,7 +2680,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
       <p>Data Systems</p>
       <span class="t">Sem 3 End</span><i class="bar"></i>
     </div>
-    <div class="les" data-les="3" data-cursor>
+    <div class="les" data-les="3">
       <span class="k">04</span>
       <div>
         <h3>AI-102: Azure AI Engineer Associate<span class="cert-level cert-associate">Associate</span><span class="cert-stars">★★★★☆</span></h3>
@@ -2698,7 +2689,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
       <p>AI Engineering</p>
       <span class="t">Sem 5 — 6</span><i class="bar"></i>
     </div>
-    <div class="les" data-les="4" data-cursor>
+    <div class="les" data-les="4">
       <span class="k">05</span>
       <div>
         <h3>DP-203: Azure Data Engineer Associate<span class="cert-level cert-associate">Associate</span><span class="cert-stars">★★★★☆</span></h3>
@@ -2707,7 +2698,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
       <p>Data at Scale</p>
       <span class="t">Sem 7</span><i class="bar"></i>
     </div>
-    <div class="les" data-les="5" data-cursor>
+    <div class="les" data-les="5">
       <span class="k">06</span>
       <div>
         <h3>AZ-400: DevOps Engineer Expert<span class="cert-level cert-expert">Expert</span><span class="cert-stars">★★★★★</span></h3>
@@ -2768,8 +2759,8 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
           <span class="project-tag">MySQL</span>
         </div>
         <div class="project-links">
-          <a class="project-link project-link--primary" href="https://galaxygreen.in" target="_blank" rel="noopener noreferrer" data-cursor>galaxygreen.in ↗</a>
-          <a class="project-link" href="https://github.com/aditiwary/Galaxy-Green" target="_blank" rel="noopener noreferrer" data-cursor>GitHub Repo ↗</a>
+          <a class="project-link project-link--primary" href="https://galaxygreen.in" target="_blank" rel="noopener noreferrer">galaxygreen.in ↗</a>
+          <a class="project-link" href="https://github.com/aditiwary/Galaxy-Green" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
         </div>
       </article>
 
@@ -2789,7 +2780,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
           <span class="project-tag">Zod</span>
         </div>
         <div class="project-links">
-          <a class="project-link project-link--primary" href="https://github.com/rajadityaaa23/AICCM" target="_blank" rel="noopener noreferrer" data-cursor>GitHub Repo ↗</a>
+          <a class="project-link project-link--primary" href="https://github.com/rajadityaaa23/AICCM" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
         </div>
       </article>
 
@@ -2809,7 +2800,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
           <span class="project-tag">Netlify Functions</span>
         </div>
         <div class="project-links">
-          <a class="project-link project-link--primary" href="https://github.com/rajadityaaa23/india-weather-app" target="_blank" rel="noopener noreferrer" data-cursor>GitHub Repo ↗</a>
+          <a class="project-link project-link--primary" href="https://github.com/rajadityaaa23/india-weather-app" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
         </div>
       </article>
 
@@ -2822,21 +2813,21 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
         <h3 class="project-title">College Assignments Stack</h3>
         <p class="project-desc">Three academic coursework implementations stacked together—covering console systems programming in C and foundational browser scripting in JavaScript.</p>
         <div class="assignments-stack">
-          <a class="assignment-item" href="https://github.com/rajadityaaa23/hospital-pharmacy-stock-system" target="_blank" rel="noopener noreferrer" data-cursor>
+          <a class="assignment-item" href="https://github.com/rajadityaaa23/hospital-pharmacy-stock-system" target="_blank" rel="noopener noreferrer">
             <span class="assignment-row">
               <span class="assignment-name">Hospital Pharmacy Stock System</span>
               <span class="assignment-lang">C · GitHub ↗</span>
             </span>
             <span class="assignment-desc">Console inventory manager for medicine IDs, batch/expiry tracking, dispensing, search, and low-stock alerts.</span>
           </a>
-          <a class="assignment-item" href="https://github.com/rajadityaaa23/atm-program" target="_blank" rel="noopener noreferrer" data-cursor>
+          <a class="assignment-item" href="https://github.com/rajadityaaa23/atm-program" target="_blank" rel="noopener noreferrer">
             <span class="assignment-row">
               <span class="assignment-name">ATM Banking Program</span>
               <span class="assignment-lang">C · GitHub ↗</span>
             </span>
             <span class="assignment-desc">Console ATM simulator with 3-attempt PIN lock, balance checks, deposit/withdrawal validation, and 5-tx session limit.</span>
           </a>
-          <a class="assignment-item" href="https://github.com/rajadityaaa23/area-calculator" target="_blank" rel="noopener noreferrer" data-cursor>
+          <a class="assignment-item" href="https://github.com/rajadityaaa23/area-calculator" target="_blank" rel="noopener noreferrer">
             <span class="assignment-row">
               <span class="assignment-name">Area Calculator</span>
               <span class="assignment-lang">JavaScript · GitHub ↗</span>
@@ -2848,23 +2839,23 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
     </div>
 
     <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; align-items:center;">
-      <a class="cta cta-resume" href="/Resume_ADITYA_RAJ.pdf" target="_blank" rel="noopener noreferrer" data-rv="fade" data-cursor style="margin-top:0; padding:10px 18px;">
+      <a class="cta cta-resume" href="/Resume_ADITYA_RAJ.pdf" target="_blank" rel="noopener noreferrer" data-rv="fade" style="margin-top:0; padding:10px 18px;">
         <i></i><span>View Resume</span>
         <svg viewBox="0 0 14 14" fill="none" width="12" height="12" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.3"/></svg>
       </a>
-      <a class="cta" href="/Resume_ADITYA_RAJ.pdf" download="Resume_ADITYA_RAJ.pdf" data-rv="fade" data-cursor style="margin-top:0; padding:10px 18px; background:rgba(223,231,224,0.06); border:1px solid rgba(223,231,224,0.2);">
+      <a class="cta" href="/Resume_ADITYA_RAJ.pdf" download="Resume_ADITYA_RAJ.pdf" data-rv="fade" style="margin-top:0; padding:10px 18px; background:rgba(223,231,224,0.06); border:1px solid rgba(223,231,224,0.2);">
         <i></i><span>Download Resume</span>
         <svg viewBox="0 0 14 14" fill="none" width="12" height="12" aria-hidden="true"><path d="M7 2v8M3.5 6.5 7 10l3.5-3.5M2.5 12h9" stroke="currentColor" stroke-width="1.3"/></svg>
       </a>
-      <a class="cta" href="https://github.com/rajadityaaa23?tab=repositories" target="_blank" rel="noopener noreferrer" data-rv="fade" data-cursor style="margin-top:0; padding:10px 18px; background:rgba(223,231,224,0.06); border:1px solid rgba(223,231,224,0.2);">
+      <a class="cta" href="https://github.com/rajadityaaa23?tab=repositories" target="_blank" rel="noopener noreferrer" data-rv="fade" style="margin-top:0; padding:10px 18px; background:rgba(223,231,224,0.06); border:1px solid rgba(223,231,224,0.2);">
         <i></i><span>All GitHub Repos</span>
         <svg viewBox="0 0 14 14" fill="none" width="12" height="12" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg>
       </a>
-      <a class="cta" href="mailto:23rajaditya@gmail.com" data-rv="fade" data-cursor style="margin-top:0; padding:10px 18px; background:rgba(223,231,224,0.06); border:1px solid rgba(223,231,224,0.2);">
+      <a class="cta" href="mailto:23rajaditya@gmail.com" data-rv="fade" style="margin-top:0; padding:10px 18px; background:rgba(223,231,224,0.06); border:1px solid rgba(223,231,224,0.2);">
         <i></i><span>Email: 23rajaditya@gmail.com</span>
         <svg viewBox="0 0 14 14" fill="none" width="12" height="12" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg>
       </a>
-      <a class="cta" href="https://www.linkedin.com/in/rajadityaaa23/" target="_blank" rel="noopener noreferrer" data-rv="fade" data-cursor style="margin-top:0; padding:10px 18px; background:rgba(224,35,28,0.15); border:1px solid rgba(224,35,28,0.4);">
+      <a class="cta" href="https://www.linkedin.com/in/rajadityaaa23/" target="_blank" rel="noopener noreferrer" data-rv="fade" style="margin-top:0; padding:10px 18px; background:rgba(224,35,28,0.15); border:1px solid rgba(224,35,28,0.4);">
         <i></i><span>LinkedIn Profile</span>
         <svg viewBox="0 0 14 14" fill="none" width="12" height="12" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg>
       </a>
@@ -2880,7 +2871,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
   <div class="contact-grid" data-rv="up">
     <!-- Direct Email Card -->
-    <a href="mailto:23rajaditya@gmail.com" class="contact-card contact-card-highlight" data-cursor>
+    <a href="mailto:23rajaditya@gmail.com" class="contact-card contact-card-highlight">
       <div class="contact-icon">
         <svg viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <rect x="2" y="4" width="20" height="16" rx="3"></rect>
@@ -2896,7 +2887,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
     </a>
 
     <!-- LinkedIn Card -->
-    <a href="https://www.linkedin.com/in/rajadityaaa23/" target="_blank" rel="noopener noreferrer" class="contact-card" data-cursor>
+    <a href="https://www.linkedin.com/in/rajadityaaa23/" target="_blank" rel="noopener noreferrer" class="contact-card">
       <div class="contact-icon">
         <svg viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
@@ -2913,7 +2904,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
     </a>
 
     <!-- GitHub Card -->
-    <a href="https://github.com/rajadityaaa23" target="_blank" rel="noopener noreferrer" class="contact-card" data-cursor>
+    <a href="https://github.com/rajadityaaa23" target="_blank" rel="noopener noreferrer" class="contact-card">
       <div class="contact-icon">
         <svg viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
@@ -2939,10 +2930,10 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
         <span class="contact-label">Algorithmic Problem Solving</span>
         <b class="contact-val">Competitive Programming Profiles</b>
         <div class="contact-pill-links">
-          <a href="https://leetcode.com/u/rajadityaaa23/" target="_blank" rel="noopener noreferrer" data-cursor>LeetCode ↗</a>
-          <a href="https://codeforces.com/profile/23rajaditya" target="_blank" rel="noopener noreferrer" data-cursor>Codeforces ↗</a>
-          <a href="https://codechef.com/users/rajadityaaa23" target="_blank" rel="noopener noreferrer" data-cursor>CodeChef ↗</a>
-          <a href="https://hackerrank.com/profile/rajadityaaa23" target="_blank" rel="noopener noreferrer" data-cursor>HackerRank ↗</a>
+          <a href="https://leetcode.com/u/rajadityaaa23/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a>
+          <a href="https://codeforces.com/profile/23rajaditya" target="_blank" rel="noopener noreferrer">Codeforces ↗</a>
+          <a href="https://codechef.com/users/rajadityaaa23" target="_blank" rel="noopener noreferrer">CodeChef ↗</a>
+          <a href="https://hackerrank.com/profile/rajadityaaa23" target="_blank" rel="noopener noreferrer">HackerRank ↗</a>
         </div>
       </div>
     </div>
@@ -2973,26 +2964,26 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
       <p>Aditya Raj — Aspiring Software Engineer &amp; AI/ML Student at Chandigarh University. "Every expert was once a beginner."</p>
     </div>
     <div><h3>Navigation</h3><ul>
-      <li><a href="#hero" data-cursor>00 // Identity</a></li>
-      <li><a href="#gate" data-cursor>01 // Education &amp; Roadmap</a></li>
-      <li><a href="#pathways" data-cursor>02 // Technical Skills</a></li>
-      <li><a href="#lessons" data-cursor>03 // Azure Certifications</a></li>
-      <li><a href="#eternity" data-cursor>04 // Projects &amp; Repos</a></li>
-      <li><a href="#contact" data-cursor>05 // Contact &amp; Connect</a></li>
+      <li><a href="#hero">00 // Identity</a></li>
+      <li><a href="#gate">01 // Education &amp; Roadmap</a></li>
+      <li><a href="#pathways">02 // Technical Skills</a></li>
+      <li><a href="#lessons">03 // Azure Certifications</a></li>
+      <li><a href="#eternity">04 // Projects &amp; Repos</a></li>
+      <li><a href="#contact">05 // Contact &amp; Connect</a></li>
     </ul></div>
     <div><h3>Coding Profiles</h3><ul>
-      <li><a href="https://leetcode.com/u/rajadityaaa23/" target="_blank" rel="noopener noreferrer" data-cursor>LeetCode ↗</a></li>
-      <li><a href="https://codeforces.com/profile/23rajaditya" target="_blank" rel="noopener noreferrer" data-cursor>Codeforces ↗</a></li>
-      <li><a href="https://www.codechef.com/users/rajadityaaa23" target="_blank" rel="noopener noreferrer" data-cursor>CodeChef ↗</a></li>
-      <li><a href="https://www.hackerrank.com/profile/rajadityaaa23" target="_blank" rel="noopener noreferrer" data-cursor>HackerRank ↗</a></li>
+      <li><a href="https://leetcode.com/u/rajadityaaa23/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a></li>
+      <li><a href="https://codeforces.com/profile/23rajaditya" target="_blank" rel="noopener noreferrer">Codeforces ↗</a></li>
+      <li><a href="https://www.codechef.com/users/rajadityaaa23" target="_blank" rel="noopener noreferrer">CodeChef ↗</a></li>
+      <li><a href="https://www.hackerrank.com/profile/rajadityaaa23" target="_blank" rel="noopener noreferrer">HackerRank ↗</a></li>
     </ul></div>
     <div><h3>Social &amp; Contact</h3><ul>
-      <li><a href="https://github.com/rajadityaaa23" target="_blank" rel="noopener noreferrer" data-cursor>GitHub ↗</a></li>
-      <li><a href="https://www.linkedin.com/in/rajadityaaa23/" target="_blank" rel="noopener noreferrer" data-cursor>LinkedIn ↗</a></li>
-      <li><a href="https://x.com/rajadityaaa23" target="_blank" rel="noopener noreferrer" data-cursor>X (Twitter) ↗</a></li>
-      <li><a href="https://www.instagram.com/rajadityaaa23" target="_blank" rel="noopener noreferrer" data-cursor>Instagram ↗</a></li>
-      <li><a href="mailto:23rajaditya@gmail.com" data-cursor>Email ↗</a></li>
-      <li><a href="/Resume_ADITYA_RAJ.pdf" target="_blank" rel="noopener noreferrer" data-cursor>Resume (PDF) ↗</a></li>
+      <li><a href="https://github.com/rajadityaaa23" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+      <li><a href="https://www.linkedin.com/in/rajadityaaa23/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+      <li><a href="https://x.com/rajadityaaa23" target="_blank" rel="noopener noreferrer">X (Twitter) ↗</a></li>
+      <li><a href="https://www.instagram.com/rajadityaaa23" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+      <li><a href="mailto:23rajaditya@gmail.com">Email ↗</a></li>
+      <li><a href="/Resume_ADITYA_RAJ.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF) ↗</a></li>
     </ul></div>
   </div>
   <div class="foot-base">
@@ -4448,6 +4439,105 @@ function buildShell() {
   const cope = new THREE.Mesh(new THREE.BoxGeometry(43, .34, 25), wallMat);
   cope.position.set(0, PODIUM - .17, -45); cope.receiveShadow = true; scene.add(cope);
 
+  /* Dedicated cloned material for the flight so ADITYA & RAJ are projected
+     directly onto the stepped treads and risers without affecting platMat. */
+  const stairMat = platMat.clone();
+  stairMat.customProgramCacheKey = () => 'kage-stair-print-v5';
+  const placeholderTex = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1, THREE.RGBAFormat);
+  placeholderTex.minFilter = THREE.LinearFilter;
+  placeholderTex.magFilter = THREE.LinearFilter;
+  placeholderTex.generateMipmaps = false;
+  placeholderTex.needsUpdate = true;
+
+  const STAIR_PROJ_ALPHA = 0.44;
+  const STAIR_COS_A = Math.cos(STAIR_PROJ_ALPHA);
+  const STAIR_SIN_A = Math.sin(STAIR_PROJ_ALPHA);
+  const STAIR_X_HALF = 3.55;
+  const STAIR_S_MIN = 26.0 * STAIR_COS_A + 4.91 * STAIR_SIN_A;
+  const STAIR_S_MAX = 32.5 * STAIR_COS_A + 6.96 * STAIR_SIN_A;
+  const stairUniforms = {
+    uStairTex:         { value: placeholderTex },
+    uStairAlpha:       { value: 0 },
+    uStairScrollShift: { value: 0 },
+    uStairProj:        { value: new THREE.Vector4(STAIR_X_HALF, STAIR_S_MIN, STAIR_S_MAX, STAIR_COS_A) },
+    uStairSinA:        { value: STAIR_SIN_A },
+    uStairGlyphs:      { value: Array.from({ length: 9 }, () => new THREE.Vector3()) }
+  };
+
+  stairMat.onBeforeCompile = sh => {
+    sh.uniforms.uStairTex         = stairUniforms.uStairTex;
+    sh.uniforms.uStairAlpha       = stairUniforms.uStairAlpha;
+    sh.uniforms.uStairScrollShift = stairUniforms.uStairScrollShift;
+    sh.uniforms.uStairProj        = stairUniforms.uStairProj;
+    sh.uniforms.uStairSinA        = stairUniforms.uStairSinA;
+    sh.uniforms.uStairGlyphs      = stairUniforms.uStairGlyphs;
+    sh.vertexShader =
+      'varying vec3 vStairPos;\n' +
+      'varying vec3 vStairNrm;\n' +
+      sh.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\n' +
+        'vStairPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\n' +
+        'vStairNrm = normalize(mat3(modelMatrix) * objectNormal);\n'
+      );
+    sh.fragmentShader =
+      'uniform sampler2D uStairTex;\n' +
+      'uniform float uStairAlpha;\n' +
+      'uniform float uStairScrollShift;\n' +
+      'uniform vec4 uStairProj;\n' +
+      'uniform float uStairSinA;\n' +
+      'uniform vec3 uStairGlyphs[9];\n' +
+      'varying vec3 vStairPos;\n' +
+      'varying vec3 vStairNrm;\n' +
+      sh.fragmentShader
+        .replace(
+          '#include <map_fragment>',
+          '#include <map_fragment>\n' +
+          'float stS = (-vStairPos.z) * uStairProj.w + vStairPos.y * uStairSinA - uStairScrollShift;\n' +
+          'float stFaceMask = smoothstep(0.10, 0.35, vStairNrm.y + vStairNrm.z);\n' +
+          'vec3 stAccumRgb = vec3(0.0);\n' +
+          'float stMask = 0.0;\n' +
+          'if (uStairAlpha > 0.002 && stFaceMask > 0.001 && abs(vStairPos.x) < 3.65 && stS > 27.0 && stS < 32.35) {\n' +
+          '  for (int i = 0; i < 6; i++) {\n' +
+          '    vec3 gp = uStairGlyphs[i];\n' +
+          '    float u = (vStairPos.x - (gp.x - 0.53)) / 1.06;\n' +
+          '    float v = (stS - (gp.y - 0.80)) / 1.60;\n' +
+          '    if (u > 0.005 && u < 0.995 && v > 0.005 && v < 0.995) {\n' +
+          '      float glyphU = (float(i) + u) / 6.0;\n' +
+          '      float glyphV = mix(0.5, 1.0, v);\n' +
+          '      vec4 stCol = texture2D(uStairTex, vec2(glyphU, glyphV));\n' +
+          '      float a = stCol.a * uStairAlpha * stFaceMask;\n' +
+          '      if (a > stMask) {\n' +
+          '        stMask = a;\n' +
+          '        stAccumRgb = stCol.rgb * gp.z;\n' +
+          '      }\n' +
+          '    }\n' +
+          '  }\n' +
+          '  for (int i = 0; i < 3; i++) {\n' +
+          '    vec3 gp = uStairGlyphs[6 + i];\n' +
+          '    float u = (vStairPos.x - (gp.x - 0.50)) / 1.00;\n' +
+          '    float v = (stS - (gp.y - 0.75)) / 1.50;\n' +
+          '    if (u > 0.005 && u < 0.995 && v > 0.005 && v < 0.995) {\n' +
+          '      float glyphU = (float(i) + u) / 6.0;\n' +
+          '      float glyphV = mix(0.0, 0.5, v);\n' +
+          '      vec4 stCol = texture2D(uStairTex, vec2(glyphU, glyphV));\n' +
+          '      float a = stCol.a * uStairAlpha * stFaceMask;\n' +
+          '      if (a > stMask) {\n' +
+          '        stMask = a;\n' +
+          '        stAccumRgb = stCol.rgb * gp.z;\n' +
+          '      }\n' +
+          '    }\n' +
+          '  }\n' +
+          '}\n' +
+          'diffuseColor.rgb = mix(diffuseColor.rgb, stAccumRgb, stMask * 0.82);\n'
+        )
+        .replace(
+          '#include <emissivemap_fragment>',
+          '#include <emissivemap_fragment>\n' +
+          'totalEmissiveRadiance += stAccumRgb * stMask * 1.10;\n'
+        );
+  };
+
   /* The flight. Twenty-six risers merged into one buffer — as separate meshes
      it is twenty-six draw calls for a shape nobody ever gets close to. */
   const treads = [], cheeks = [];
@@ -4459,8 +4549,17 @@ function buildShell() {
     [-1, 1].forEach(s => cheeks.push(new THREE.BoxGeometry(.9, 1.5, STAIR_RUN + .06)
       .translate(s * (w / 2 + .45), y - .3, z)));
   }
-  const stair = new THREE.Mesh(mergeGeos(treads), platMat);
+  const stair = new THREE.Mesh(mergeGeos(treads), stairMat);
   stair.receiveShadow = true; stair.castShadow = true; scene.add(stair);
+  WORLD.stairPrint = {
+    mesh: stair,
+    tex: placeholderTex,
+    uniforms: stairUniforms,
+    layout: {
+      adityaCx: [-1.654, -0.932, -0.371, 0.190, 0.897, 1.654],
+      rajCx: [-0.645, 0.053, 0.698]
+    }
+  };
   const rail = new THREE.Mesh(mergeGeos(cheeks), wallMat);
   rail.receiveShadow = true; rail.castShadow = true; scene.add(rail);
 }
@@ -4937,7 +5036,7 @@ let wordmarkBuiltWithFont = false;
 function isWordmarkFontReady(style) {
   if (!document.fonts || !document.fonts.check) return true;
   const fam = style === 2 ? '700 40px "Cinzel"' : '400 40px "ZCOOL QingKe HuangYou"';
-  return document.fonts.check(fam, 'ADITYA');
+  return document.fonts.check(fam, 'ADITYA RAJ');
 }
 
 function getWordmarkFont(style, sz) {
@@ -5044,59 +5143,145 @@ function buildWordmark(themeStyle = 1) {
   WORD.ink = { xMin: xMin, xMax: xMax, cx: (xMin + xMax) / 2, w: xMax - xMin, asc: ascMax };
 }
 
-function buildStairWordmark(themeStyle = 1) {
-  const fontStr = getWordmarkFont(themeStyle, 260);
-  const c = cvs(1024, 384), x = c.getContext('2d');
-  x.clearRect(0, 0, c.width, c.height);
-  x.font = fontStr;
-  x.textAlign = 'center';
-  x.textBaseline = 'middle';
-  const cx = c.width / 2, cy = c.height / 2;
-
-  /* 1. Soft stone-inlaid ambient shadow */
-  x.save();
-  x.shadowColor = 'rgba(224, 35, 28, 0.95)';
-  x.shadowBlur = 28;
-  x.fillStyle = 'rgba(224, 35, 28, 0.55)';
-  x.fillText('R A J', cx, cy);
-  x.restore();
-
-  /* 2. Luminous crimson-gold gradient matching ADITYA wordmark */
-  const grad = x.createLinearGradient(0, cy - 110, 0, cy + 110);
-  grad.addColorStop(0.00, 'rgba(255, 214, 188, 0.98)');
-  grad.addColorStop(0.32, 'rgba(244, 63, 94, 0.92)');
-  grad.addColorStop(0.72, 'rgba(185, 28, 28, 0.84)');
-  grad.addColorStop(1.00, 'rgba(105, 14, 28, 0.68)');
-  x.fillStyle = grad;
-  x.fillText('R A J', cx, cy);
-
-  /* 3. Crisp ember rim outline so letters stand out over granite steps */
-  x.strokeStyle = 'rgba(254, 226, 210, 0.82)';
-  x.lineWidth = 2.4;
-  x.strokeText('R A J', cx, cy);
-
-  const slope = Math.atan2(PODIUM, STEPS * STAIR_RUN);
-  const mesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(7.2, 2.7),
-    new THREE.MeshBasicMaterial({
-      map: tx(c, { aniso: 16 }),
-      transparent: true,
-      depthWrite: false,
-      depthTest: true,
-      side: THREE.DoubleSide,
-      fog: true,
-      opacity: 0
-    })
-  );
-  mesh.position.set(0, 5.42, -27.4);
-  mesh.rotation.x = -Math.PI / 2 + slope;
-  mesh.renderOrder = 3;
-  mesh.visible = false;
-  mesh.layers.set(2);
-  if (typeof scene !== 'undefined' && scene && typeof scene.add === 'function') {
-    scene.add(mesh);
+function updateStairGlyphUniforms(su, t) {
+  const arr = su.uStairGlyphs.value;
+  const layout = WORLD.stairPrint.layout;
+  const adityaCx = layout.adityaCx;
+  const rajCx = layout.rajCx;
+  for (let i = 0; i < 6; i++) {
+    const zig = (i & 1) === 0 ? 0.16 : -0.16;
+    const cx = adityaCx[i];
+    const cs = 30.88 - i * 0.10 + zig + Math.sin(t * 2.0 - i * 0.85) * 0.12;
+    const pulse = t > 0.001 ? 0.94 + 0.24 * (0.5 + 0.5 * Math.sin(t * 2.2 - i * 0.75)) : 1.0;
+    arr[i].set(cx, cs, pulse);
   }
-  STAIR_WORD.mesh = mesh;
+  for (let i = 0; i < 3; i++) {
+    const zig = (i & 1) === 0 ? 0.14 : -0.14;
+    const cx = rajCx[i];
+    const cs = 28.56 - i * 0.11 + zig + Math.sin(t * 2.0 - (i + 3) * 0.85) * 0.11;
+    const pulse = t > 0.001 ? 0.94 + 0.24 * (0.5 + 0.5 * Math.sin(t * 2.2 - (i + 3) * 0.75)) : 1.0;
+    arr[6 + i].set(cx, cs, pulse);
+  }
+}
+
+function buildStairWordmark(themeStyle = 1) {
+  if (!WORLD.stairPrint || !WORLD.stairPrint.uniforms) return;
+  const c = cvs(1024, 512), x = c.getContext('2d');
+  x.clearRect(0, 0, c.width, c.height);
+
+  const COLS = 6, ROWS = 2;
+  const CW = c.width / COLS, CH = c.height / ROWS;
+  const rows = [
+    ['A', 'D', 'I', 'T', 'Y', 'A'],
+    ['R', 'A', 'J']
+  ];
+  const baseSize = 216;
+  const fontStr = getWordmarkFont(themeStyle, baseSize);
+  const maxW = CW * 0.82;
+  const maxH = CH * 0.80;
+  const cellWs = [1.06, 1.00];
+  const gaps = [0.14, 0.15];
+  if (!WORLD.stairPrint.layout) {
+    WORLD.stairPrint.layout = {
+      adityaCx: [-1.654, -0.932, -0.371, 0.190, 0.897, 1.654],
+      rajCx: [-0.645, 0.053, 0.698]
+    };
+  }
+  const layoutTargets = [WORLD.stairPrint.layout.adityaCx, WORLD.stairPrint.layout.rajCx];
+
+  for (let row = 0; row < ROWS; row++) {
+    const letters = rows[row];
+    x.font = fontStr;
+    x.textBaseline = 'alphabetic';
+    x.textAlign = 'left';
+
+    const metrics = [];
+    let maxRowGw = 1, maxRowGh = 1;
+    for (let col = 0; col < letters.length; col++) {
+      const ch = letters[col];
+      const t = x.measureText(ch);
+      const asc = t.actualBoundingBoxAscent || baseSize * 0.72;
+      const desc = t.actualBoundingBoxDescent || baseSize * 0.18;
+      const l = t.actualBoundingBoxLeft !== undefined ? t.actualBoundingBoxLeft : 0;
+      const r = t.actualBoundingBoxRight !== undefined ? t.actualBoundingBoxRight : Math.max(1, t.width);
+      const gw = Math.max(1, l + r);
+      const gh = Math.max(1, asc + desc);
+      maxRowGw = Math.max(maxRowGw, gw);
+      maxRowGh = Math.max(maxRowGh, gh);
+      metrics.push({ ch, asc, desc, l, r, gw, gh });
+    }
+    const wordScale = Math.min(1, maxW / maxRowGw, maxH / maxRowGh);
+
+    const pxToWorldX = cellWs[row] / CW;
+    const gap = gaps[row];
+    let totalW = (letters.length - 1) * gap;
+    for (let col = 0; col < letters.length; col++) {
+      totalW += metrics[col].gw * wordScale * pxToWorldX;
+    }
+    let penX = -totalW * 0.5;
+    const targetCx = layoutTargets[row];
+
+    for (let col = 0; col < letters.length; col++) {
+      const m = metrics[col];
+      const inkW = m.gw * wordScale * pxToWorldX;
+      targetCx[col] = penX + inkW * 0.5;
+      penX += inkW + gap;
+
+      const cellX = col * CW;
+      const cellY = row * CH;
+      const cellCx = cellX + CW * 0.5;
+      const cellCy = cellY + CH * 0.5;
+
+      x.save();
+      x.beginPath();
+      x.rect(cellX + 2, cellY + 2, CW - 4, CH - 4);
+      x.clip();
+
+      x.font = fontStr;
+      x.textBaseline = 'alphabetic';
+      x.textAlign = 'left';
+      x.translate(cellCx, cellCy);
+      x.scale(wordScale, wordScale);
+      const drawX = (m.l - m.r) * 0.5;
+      const drawY = (m.asc - m.desc) * 0.5;
+
+      /* 1. Outer crimson-ember glow */
+      x.save();
+      x.shadowColor = 'rgba(224, 35, 28, 0.88)';
+      x.shadowBlur = 14;
+      x.fillStyle = 'rgba(224, 35, 28, 0.55)';
+      x.fillText(m.ch, drawX, drawY);
+      x.restore();
+
+      /* 2. Rich vertical linear gradient matching hero wordmark palette */
+      const grad = x.createLinearGradient(0, drawY - m.asc, 0, drawY + m.desc);
+      grad.addColorStop(0.00, '#ffe8da');
+      grad.addColorStop(0.32, '#ff5a6e');
+      grad.addColorStop(0.70, '#d4222c');
+      grad.addColorStop(1.00, '#881620');
+      x.fillStyle = grad;
+      x.fillText(m.ch, drawX, drawY);
+
+      /* 3. Crisp warm-ivory outline stroke for high contrast against wet granite */
+      x.strokeStyle = 'rgba(255, 232, 218, 0.92)';
+      x.lineWidth = 2.6;
+      x.strokeText(m.ch, drawX, drawY);
+
+      x.restore();
+    }
+  }
+
+  const newTex = tx(c, { aniso: 16, srgb: true });
+  newTex.minFilter = THREE.LinearFilter;
+  newTex.magFilter = THREE.LinearFilter;
+  newTex.generateMipmaps = false;
+  newTex.needsUpdate = true;
+
+  const oldTex = WORLD.stairPrint.tex;
+  WORLD.stairPrint.tex = newTex;
+  WORLD.stairPrint.uniforms.uStairTex.value = newTex;
+  updateStairGlyphUniforms(WORLD.stairPrint.uniforms, 0);
+  if (oldTex && oldTex !== newTex) oldTex.dispose();
 }
 
 function rebuildWordmark(themeStyle = currentWordTheme) {
@@ -5113,21 +5298,11 @@ function rebuildWordmark(themeStyle = currentWordTheme) {
     }
     WORD.glyphs = [];
   }
-  if (STAIR_WORD.mesh) {
-    if (STAIR_WORD.mesh.geometry) STAIR_WORD.mesh.geometry.dispose();
-    if (STAIR_WORD.mesh.material) {
-      if (STAIR_WORD.mesh.material.map) STAIR_WORD.mesh.material.map.dispose();
-      STAIR_WORD.mesh.material.dispose();
-    }
-    scene.remove(STAIR_WORD.mesh);
-    STAIR_WORD.mesh = null;
-  }
   buildWordmark(themeStyle);
   buildStairWordmark(themeStyle);
   layoutWord();
 }
 const WORD = { glyphs: [], group: null, ink: null, reveal: 0 };
-const STAIR_WORD = { mesh: null };
 
 /* --------------------------------------------------------- atmospherics */
 function buildAtmosphere() {
@@ -6005,6 +6180,7 @@ const GRAPH_CARDS_DATA = [
   }
 ];
 
+const _measureCtx = cvs(1, 1).getContext('2d');
 function renderGraphCardPlate(cardIdx, w, h) {
   const data = GRAPH_CARDS_DATA[cardIdx];
   if (!data) return cvs(w, h);
@@ -6014,8 +6190,7 @@ function renderGraphCardPlate(cardIdx, w, h) {
   const maxW = w - (padX * 2);
 
   // Pre-calculate minimum vertical height required to avoid any truncation
-  const dummyCvs = cvs(1, 1);
-  const dummyCtx = dummyCvs.getContext('2d');
+  const dummyCtx = _measureCtx;
   dummyCtx.font = `${Math.round(12.5 * dpr)}px "Onest", system-ui, sans-serif`;
   const words = data.desc.split(' ');
   let line = '';
@@ -6843,11 +7018,12 @@ function wireHeroExit() {
       /* these carry the reveal's own .9s opacity transition, which would
          animate every value written here — the fade would then trail the
          scroll by most of a second and stop reading as scroll-driven */
-      o.el.style.transition = 'none';
       const a = 1 - smooth(o.at, o.at + o.span, t);
+      if (a === o.lastA) return;
+      o.lastA = a;
+      o.el.style.transition = 'none';
       o.el.style.opacity = a.toFixed(3);
       if (o.shift) o.el.style.transform = 'translate3d(0,' + ((1 - a) * 15).toFixed(1) + 'px,0)';
-      if (o.blur) o.el.style.filter = a > .999 ? '' : 'blur(' + ((1 - a) * o.blur).toFixed(1) + 'px)';
       o.el.style.pointerEvents = a < .05 ? 'none' : '';
     });
   };
@@ -6941,11 +7117,12 @@ function wireNav() {
 function wireFocus() {
   const set = i => { RIG.focus = i; };
   const chipTargets = ['#gate', '#pathways', '#lessons', '#eternity', '#contact'];
-  $$('[data-chip]').forEach(el => {
+  const chips = $$('[data-chip]');
+  chips.forEach(el => {
     const chipIdx = parseInt(el.dataset.chip, 10);
     el.addEventListener('mouseenter', () => {
       set(chipIdx);
-      $$('[data-chip]').forEach(o => o.classList.toggle('on', o === el));
+      chips.forEach(o => o.classList.toggle('on', o === el));
     });
     el.addEventListener('mouseleave', () => {
       set(-1);
@@ -6972,49 +7149,12 @@ function wireFocus() {
   });
 }
 
-function wireCursor() {
-  const dot = $('#cursor');
-  if (COARSE || matchMedia('(pointer: coarse)').matches) {
-    if (dot) dot.style.display = 'none';
-    return;
-  }
-  let x = vpW() / 2, y = vpH() / 2, tx2 = x, ty = y;
-  let running = false;
-  let rafId = null;
-
-  function tick() {
-    const dx = Math.abs(x - tx2);
-    const dy = Math.abs(y - ty);
-    x = lerp(x, tx2, .18); y = lerp(y, ty, .18);
-    dot.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
-    if (dx < 0.15 && dy < 0.15) {
-      running = false;
-      rafId = null;
-      return;
-    }
-    rafId = requestAnimationFrame(tick);
-  }
-
-  function startTick() {
-    if (!running) {
-      running = true;
-      rafId = requestAnimationFrame(tick);
-    }
-  }
-
+function wirePointerParallax() {
+  if (COARSE || matchMedia('(pointer: coarse)').matches) return;
   addEventListener('pointermove', e => {
-    tx2 = e.clientX; ty = e.clientY;
     RIG.tmx = (e.clientX / vpW()) * 2 - 1;
     RIG.tmy = -((e.clientY / vpH()) * 2 - 1);
-    startTick();
   }, { passive: true });
-
-  $$('[data-cursor]').forEach(el => {
-    el.addEventListener('mouseenter', () => dot.classList.add('act'));
-    el.addEventListener('mouseleave', () => dot.classList.remove('act'));
-  });
-
-  startTick();
 }
 
 function makeGrain() {
@@ -7099,52 +7239,62 @@ function updateWorld(dt) {
   });
 
   /* The monumental type rises at the torii gate, surges forward toward the viewer on early scroll,
-     then glides back to rest high above the temple stairs while "RAJ" illuminates directly onto
+     then glides back to rest high above the temple stairs while ADITYA & RAJ print directly onto
      the granite steps at the very end of the page. */
+  const N = CAM.length - 1;
+  const smoothScroll = clamp(RIG.smooth / N, 0, 1);
+
   if (WORD.group && WORD.glyphs && WORD.glyphs.length) {
-    const N = CAM.length - 1;
-    const smoothScroll = clamp(RIG.smooth / N, 0, 1);
+    const heroScrollFade = 1.0 - smooth(0.52, 0.78, smoothScroll);
+    WORD.group.visible = heroScrollFade > 0.003;
 
-    if (WORD.basePos) {
-      const surge = Math.sin(clamp(smoothScroll / 0.34, 0, 1) * Math.PI);
-      const backZ = lerp(WORD.basePos.z, -33.2, Math.pow(smooth(0.18, 0.96, smoothScroll), 0.92));
-      const depthZ = backZ + surge * 5.6;
-      const depthY = lerp(WORD.basePos.y, 7.12, Math.pow(smooth(0.08, 0.96, smoothScroll), 0.85));
-      const depthScale = WORD.basePos.s * lerp(1.0 + surge * 0.20, 0.56, smooth(0.35, 1.0, smoothScroll));
-      WORD.group.position.x = -WORD.ink.cx * depthScale;
-      WORD.group.position.z = depthZ;
-      WORD.group.position.y = depthY;
-      WORD.group.scale.setScalar(depthScale);
+    if (WORD.group.visible) {
+      if (WORD.basePos) {
+        const surge = Math.sin(clamp(smoothScroll / 0.34, 0, 1) * Math.PI);
+        const backZ = lerp(WORD.basePos.z, -33.2, Math.pow(smooth(0.18, 0.96, smoothScroll), 0.92));
+        const depthZ = backZ + surge * 5.6;
+        const depthY = lerp(WORD.basePos.y, 7.12, Math.pow(smooth(0.08, 0.96, smoothScroll), 0.85));
+        const depthScale = WORD.basePos.s * lerp(1.0 + surge * 0.20, 0.56, smooth(0.35, 1.0, smoothScroll));
+        WORD.group.position.x = -WORD.ink.cx * depthScale;
+        WORD.group.position.z = depthZ;
+        WORD.group.position.y = depthY;
+        WORD.group.scale.setScalar(depthScale);
+      }
+
+      const wavePhase = smoothScroll * Math.PI * 2.0;
+      WORD.glyphs.forEach((g, i) => {
+        const st = clamp((WORD.reveal - i * 0.08) / 0.65, 0, 1);
+        const e = easeOut(st);
+
+        const scrollWaveY = Math.sin(wavePhase + i * 0.45) * (WORD.ink.asc * 0.05);
+        const scrollWaveZ = Math.cos(wavePhase * 0.8 + i * 0.35) * 0.04;
+        const slowIdleFloat = Math.sin(clock * 0.75 + i * 0.4) * (WORD.ink.asc * 0.015);
+        const slowRotZ = Math.sin(wavePhase + i * 0.4) * 0.014;
+
+        g.position.y = g.userData.baseY - (1 - e) * (WORD.ink.asc * 1.15) + scrollWaveY + slowIdleFloat;
+        g.position.z = scrollWaveZ;
+        g.rotation.z = slowRotZ;
+
+        const userAlpha = (g.userData.baseAlpha !== undefined) ? g.userData.baseAlpha : (window.currentWordAlpha || 0.75);
+        g.material.opacity = e * userAlpha * heroScrollFade;
+        g.visible = g.material.opacity > 0.003;
+      });
     }
-
-    const wavePhase = smoothScroll * Math.PI * 2.0;
-    const topSettleFade = lerp(1.0, 0.92, smooth(0.84, 1.0, smoothScroll));
-
-    WORD.glyphs.forEach((g, i) => {
-      const st = clamp((WORD.reveal - i * 0.08) / 0.65, 0, 1);
-      const e = easeOut(st);
-
-      const scrollWaveY = Math.sin(wavePhase + i * 0.45) * (WORD.ink.asc * 0.05);
-      const scrollWaveZ = Math.cos(wavePhase * 0.8 + i * 0.35) * 0.04;
-      const slowIdleFloat = Math.sin(clock * 0.75 + i * 0.4) * (WORD.ink.asc * 0.015);
-      const slowRotZ = Math.sin(wavePhase + i * 0.4) * 0.014;
-
-      g.position.y = g.userData.baseY - (1 - e) * (WORD.ink.asc * 1.15) + scrollWaveY + slowIdleFloat;
-      g.position.z = scrollWaveZ;
-      g.rotation.z = slowRotZ;
-
-      const userAlpha = (g.userData.baseAlpha !== undefined) ? g.userData.baseAlpha : (window.currentWordAlpha || 0.75);
-      g.material.opacity = e * userAlpha * topSettleFade;
-      g.visible = g.material.opacity > 0.003;
-    });
   }
 
-  if (STAIR_WORD.mesh) {
-    const N = CAM.length - 1;
-    const smoothScroll = clamp(RIG.smooth / N, 0, 1);
-    const rajReveal = smooth(0.85, 0.985, smoothScroll);
-    STAIR_WORD.mesh.material.opacity = rajReveal * 0.95;
-    STAIR_WORD.mesh.visible = rajReveal > 0.004;
+  if (WORLD.stairPrint && WORLD.stairPrint.uniforms) {
+    const su = WORLD.stairPrint.uniforms;
+    const stairAlpha = smooth(0.68, 0.84, smoothScroll);
+    su.uStairAlpha.value = stairAlpha;
+    if (stairAlpha > 0.002) {
+      const progNorm = clamp(RIG.prog / N, 0, 1);
+      const stairT = clamp((progNorm - 0.82) / 0.18, 0, 1);
+      const targetShift = lerp(-3.5, 0.0, stairT);
+      su.uStairScrollShift.value = REDUCE
+        ? targetShift
+        : damp(su.uStairScrollShift.value, targetShift, 14, dt);
+      updateStairGlyphUniforms(su, REDUCE ? 0 : clock);
+    }
   }
   /* the cut-out layers dissolve as the camera reaches them, so the path can
      walk straight through the garden instead of steering around the veil */
@@ -7273,7 +7423,7 @@ function wireAnimationCulling() {
 
 function boot() {
   makeGrain();
-  wireReveals(); wireForegroundStages(); wireNav(); wireHeroExit(); wireFocus(); wireCursor();
+  wireReveals(); wireForegroundStages(); wireNav(); wireHeroExit(); wireFocus(); wirePointerParallax();
   wireAnimationCulling();
   try { initPortraitInteractive(); } catch(e) {}
   document.body.classList.add('is-locked');
@@ -7281,11 +7431,26 @@ function boot() {
   /* Kick off font loading non-blocking; if wordmark builds before ZCOOL arrives, cleanly rebuild once ready */
   try {
     if (document.fonts && document.fonts.load) {
-      document.fonts.load('400 256px "ZCOOL QingKe HuangYou"', 'ADITYA').then(() => {
+      const tryRebuildWordmarkOnFontReady = () => {
         if (WORD.group && !wordmarkBuiltWithFont && isWordmarkFontReady(currentWordTheme)) {
           rebuildWordmark(currentWordTheme);
+          return true;
         }
+        return false;
+      };
+      document.fonts.load('400 256px "ZCOOL QingKe HuangYou"', 'ADITYA RAJ').then(() => {
+        tryRebuildWordmarkOnFontReady();
       }).catch(() => {});
+      if (document.fonts.addEventListener) {
+        const onFontLoadingDone = () => {
+          if (tryRebuildWordmarkOnFontReady() || wordmarkBuiltWithFont) {
+            if (document.fonts.removeEventListener) {
+              document.fonts.removeEventListener('loadingdone', onFontLoadingDone);
+            }
+          }
+        };
+        document.fonts.addEventListener('loadingdone', onFontLoadingDone);
+      }
     }
   } catch (e) {}
 
@@ -7482,6 +7647,14 @@ function start() {
     layoutWord();
     scrollTo(0, anchors[n]);
     RIG.smooth = RIG.prog = progressFor(anchors[n]);
+    if (WORLD.stairPrint && WORLD.stairPrint.uniforms) {
+      const N = CAM.length - 1;
+      const progNorm = clamp(RIG.prog / N, 0, 1);
+      const smoothScroll = clamp(RIG.smooth / N, 0, 1);
+      WORLD.stairPrint.uniforms.uStairAlpha.value = smooth(0.68, 0.84, smoothScroll);
+      WORLD.stairPrint.uniforms.uStairScrollShift.value = lerp(-3.5, 0.0, clamp((progNorm - 0.82) / 0.18, 0, 1));
+      updateStairGlyphUniforms(WORLD.stairPrint.uniforms, 0);
+    }
     $$('[data-rv], .mask-line').forEach(e => e.classList.add('rv-in'));
     preEl.classList.add('done');
   } else {
