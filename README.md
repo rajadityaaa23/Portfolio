@@ -41,9 +41,11 @@ public/
   Resume_ADITYA_RAJ.pdf
   profile_new.webp / profile_new.png
 netlify.toml                        # Netlify static deploy configuration
+vercel.json                         # Vercel static export configuration
 ```
 
 ## Deployment
 
+- **Vercel:** configured in `vercel.json` (`npm run build`, serves `out/`).
 - **Netlify:** configured in `netlify.toml` (`npm run build`, publishes `out/`).
 - **Apache / cPanel:** run `npm run export:zip` and upload `cpanel-upload.zip`.
