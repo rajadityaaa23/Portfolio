@@ -15,9 +15,35 @@
 <meta property="og:url" content="https://rajadityaaa23.dev/">
 <meta property="og:image" content="https://rajadityaaa23.dev/profile_new.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@rajadityaaa23">
 <meta name="twitter:title" content="Aditya Raj — Aspiring Software &amp; AI/ML Engineer | 3D Portfolio">
 <meta name="twitter:description" content="Interactive 3D Kyoto Temple Walk &amp; Portfolio of Aditya Raj — Aspiring Software Engineer and AI/ML Student at Chandigarh University.">
 <meta name="twitter:image" content="https://rajadityaaa23.dev/profile_new.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Aditya Raj",
+  "url": "https://rajadityaaa23.dev/",
+  "image": "https://rajadityaaa23.dev/profile_new.png",
+  "email": "23rajaditya@gmail.com",
+  "jobTitle": "Aspiring Software & AI/ML Engineer",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Chandigarh University"
+  },
+  "sameAs": [
+    "https://github.com/rajadityaaa23",
+    "https://www.linkedin.com/in/rajadityaaa23/",
+    "https://x.com/rajadityaaa23",
+    "https://www.instagram.com/rajadityaaa23",
+    "https://leetcode.com/u/rajadityaaa23/",
+    "https://codeforces.com/profile/23rajaditya",
+    "https://www.codechef.com/users/rajadityaaa23",
+    "https://www.hackerrank.com/profile/rajadityaaa23"
+  ]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='9' fill='%2305070a'/%3E%3Cpolygon points='22,4 36,10 40,22 36,34 22,40 8,34 4,22 8,10' fill='none' stroke='%23dfe7e0' stroke-opacity='.3' stroke-width='1.3'/%3E%3Ccircle cx='22' cy='22' r='10.5' fill='%23e0231c' fill-opacity='.26' stroke='%23e0231c' stroke-width='1.3'/%3E%3Ccircle cx='33.5' cy='10.5' r='2.2' fill='%23ff5a3c'/%3E%3Cpath d='M11.5 29.5L17 14.5L22 29.5M13.6 24.5H19.9M24 29.5V14.5H29C31.8 14.5 31.8 22 29 22H24M27.6 22L32.2 29.5' fill='none' stroke='%23dfe7e0' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
@@ -88,6 +114,10 @@ body:not(.no-webgl) #grain{ display:none; }
   background:radial-gradient(125% 95% at 50% 42%, transparent 40%, rgba(2,4,6,.55) 100%);
 }
 .page{ position:relative; z-index:10; width:100%; max-width:100%; overflow-x:hidden; }
+#scroll-particles{
+  position:fixed; inset:0; width:100%; height:100%;
+  z-index:48; pointer-events:none; display:block;
+}
 
 /* ============================================================= type */
 .eyebrow{
@@ -223,6 +253,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   transition-delay:var(--word-delay,0ms);
 }
 .word-reveal.rv-in .word{ opacity:1; transform:none; }
+.sec .word-reveal.rv-in .word{ opacity:1; transform:none; transition:none; }
 
 /* ============================================================= preloader */
 #pre{
@@ -317,10 +348,10 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .nav-burger:hover i:nth-child(1){ width:17px; }
 
 /* ============================================================= hero */
-.hero{ position:relative; min-height:100svh; padding:0 var(--pad); display:flex; flex-direction:column; justify-content:space-between; }
+.hero{ position:relative; min-height:100svh; padding:0 var(--pad); display:flex; flex-direction:column; justify-content:space-between; overflow-x:clip; }
 .hero::before{ content:''; position:absolute; left:0; right:0; top:0; height:46%; pointer-events:none;
   background:linear-gradient(rgba(3,6,9,.72), rgba(3,6,9,.34) 46%, transparent); }
-.hero-top{ padding-top:calc(var(--nav-h) + clamp(8px,1.6vh,22px)); max-width:min(560px,46vw); position:relative; z-index:2; }
+.hero-top{ padding-top:calc(var(--nav-h) + clamp(8px,1.6vh,22px)); max-width:min(560px,46vw); position:relative; z-index:2; will-change:transform,opacity; }
 .hero-top .eyebrow{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
 .hero-top .eyebrow .dot{ width:5px; height:5px; border-radius:50%; background:var(--vermilion); box-shadow:0 0 10px var(--vermilion); }
 .hero h1{ margin-bottom:14px; }
@@ -374,12 +405,17 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 
 /* ============================================================= portrait (25% Enlarged + Hybrid Breath/3D Tilt) */
-.portrait-box{
-  position:absolute; z-index:2; right:clamp(28px, 3.2vw, 64px); top:calc(var(--nav-h) + clamp(4px, 1.2vh, 16px));
+.portrait-exit-wrap{
+  position:absolute; z-index:2; right:clamp(28px, 3.2vw, 64px); top:calc(var(--nav-h) + clamp(40px, 5.4vh, 58px));
   width:clamp(370px, 29vw, 475px); display:block;
-  touch-action:manipulation;
+  will-change:transform, opacity;
+}
+.portrait-box{
+  position:relative; width:100%; display:block;
+  touch-action:pan-y;
   cursor:default;
   transition:transform .65s cubic-bezier(.16,1,.3,1);
+  animation: portrait-breathe-float 4.0s ease-in-out infinite;
   --glow-x: 50%;
   --glow-y: 50%;
   --glow-angle: 90deg;
@@ -396,24 +432,19 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 
 /* Backlight Breathing Rhythm - GPU Composited */
-.portrait-box:not(.is-tilting):not(:hover) .portrait-backlight {
-  animation: portrait-backlight-breathe-darkred 5.4s ease-in-out infinite alternate;
+.portrait-box:not(.is-tilting) .portrait-backlight {
+  animation: portrait-backlight-breathe-darkred 4.0s ease-in-out infinite;
 }
 
 /* Backlight on Touch/Hover: Deepening Dark Red Aura */
 .portrait-box.is-tilting .portrait-backlight,
-.portrait-box:hover .portrait-backlight,
 .portrait-box:active .portrait-backlight{
   opacity:0.88;
   transform:scale(1.10);
   animation-play-state: paused;
 }
 
-/* Idle State: Ambient Luminous Breath Float */
-.portrait-box:not(.is-tilting):not(:hover){
-  animation: portrait-breathe-float 6.5s ease-in-out infinite alternate;
-}
-.portrait-box:hover,
+/* Pause levitation smoothly at current height while actively hovered/touched */
 .portrait-box.is-tilting {
   animation-play-state: paused;
 }
@@ -423,6 +454,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   border:1px solid rgba(220, 38, 38, 0.30);
   box-shadow:0 34px 90px -20px rgba(0,0,0,.98);
   padding:16px;
+  transform-origin:50% 36%;
   transform-style:preserve-3d;
   will-change:transform;
   transition:transform .65s cubic-bezier(.16,1,.3,1);
@@ -444,12 +476,11 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   z-index: 1;
 }
 
-.portrait-box:not(.is-tilting):not(:hover) .portrait-card::after {
+.portrait-box:not(.is-tilting) .portrait-card::after {
   animation: portrait-breathe-glow 5.4s ease-in-out infinite alternate;
 }
 
 .portrait-box.is-tilting .portrait-card::after,
-.portrait-box:hover .portrait-card::after,
 .portrait-box:active .portrait-card::after {
   opacity: 0.95;
   animation-play-state: paused;
@@ -472,7 +503,6 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   z-index: 5;
 }
 .portrait-box.is-tilting .portrait-card::before,
-.portrait-box:hover .portrait-card::before,
 .portrait-box:active .portrait-card::before {
   opacity: 0.90;
 }
@@ -496,10 +526,16 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   backface-visibility: hidden;
   will-change: transform;
 }
-.portrait-box:hover .portrait-img,
 .portrait-box:active .portrait-img,
 .portrait-box.is-tilting .portrait-img{
   transform:scale(1.03) translateZ(0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .portrait-box:hover { animation-play-state: paused; }
+  .portrait-box:hover .portrait-backlight { opacity:0.88; transform:scale(1.10); animation-play-state: paused; }
+  .portrait-box:hover .portrait-card::after { opacity:0.95; animation-play-state: paused; }
+  .portrait-box:hover .portrait-card::before { opacity:0.90; }
+  .portrait-box:hover .portrait-img { transform:scale(1.03) translateZ(0); }
 }
 
 /* Corner-Only Black Shading for Depth (Leaves Face Crystal Clear) */
@@ -511,59 +547,6 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
     radial-gradient(circle at 0% 100%, rgba(0, 0, 0, 0.90) 0%, rgba(0, 0, 0, 0.48) 28%, transparent 52%),
     radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 0.90) 0%, rgba(0, 0, 0, 0.48) 28%, transparent 52%),
     linear-gradient(to top, rgba(6, 9, 13, 0.82) 0%, transparent 20%);
-}
-
-/* Golden Shining Effect: Luxurious 24K & Champagne Gold Radiance Sweeping from Top-Left to Bottom-Right across Full Image */
-.portrait-upper-shimmer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 18px;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 3;
-}
-.portrait-upper-shimmer::after {
-  content: '';
-  position: absolute;
-  top: -35%;
-  left: -35%;
-  width: 170%;
-  height: 170%;
-  background: linear-gradient(
-    135deg,
-    transparent 28%,
-    rgba(217, 119, 6, 0.12) 38%,
-    rgba(245, 158, 11, 0.38) 44%,
-    rgba(251, 191, 36, 0.72) 48%,
-    rgba(255, 248, 220, 0.95) 50%,
-    rgba(254, 240, 138, 0.82) 51.5%,
-    rgba(245, 158, 11, 0.40) 55%,
-    rgba(217, 119, 6, 0.14) 60%,
-    transparent 70%
-  );
-  mix-blend-mode: screen;
-  will-change: transform, opacity;
-  transform: translate3d(-55%, -55%, 0);
-  animation: golden-shimmer-sweep 4.8s cubic-bezier(0.25, 1, 0.5, 1) infinite;
-}
-@keyframes golden-shimmer-sweep {
-  0% {
-    transform: translate3d(-55%, -55%, 0);
-    opacity: 0;
-  }
-  6% {
-    opacity: 1;
-  }
-  42% {
-    transform: translate3d(40%, 40%, 0);
-    opacity: 1;
-  }
-  50%, 100% {
-    transform: translate3d(40%, 40%, 0);
-    opacity: 0;
-  }
 }
 
 .portrait-badge{
@@ -580,25 +563,25 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 @keyframes pulse-dot{ 0%,100%{transform:scale(1); opacity:1;} 50%{transform:scale(1.4); opacity:0.6;} }
 
-/* Ambient Breathing Animations: Float & Dark Red Atmosphere */
+/* Ambient Levitation Animations: Buoyant Air Float & Dark Red Atmosphere */
 @keyframes portrait-breathe-float {
-  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(0, -11px, 0) rotate(0.4deg); }
-  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  0%   { transform: translate3d(0, 22px, 0) rotate(-0.65deg); }
+  50%  { transform: translate3d(0, -10px, 0) rotate(0.75deg); }
+  100% { transform: translate3d(0, 22px, 0) rotate(-0.65deg); }
 }
 
 @keyframes portrait-backlight-breathe-darkred {
   0% {
-    opacity: 0.45;
-    transform: scale(0.96) translate3d(0, 0, 0);
+    opacity: 0.42;
+    transform: scale(0.95) translate3d(0, 11px, 0);
   }
   50% {
-    opacity: 0.72;
-    transform: scale(1.06) translate3d(0, -4px, 0);
+    opacity: 0.76;
+    transform: scale(1.09) translate3d(0, -7px, 0);
   }
   100% {
-    opacity: 0.45;
-    transform: scale(0.96) translate3d(0, 0, 0);
+    opacity: 0.42;
+    transform: scale(0.95) translate3d(0, 11px, 0);
   }
 }
 
@@ -637,8 +620,8 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   color:#aab4ad;
 }
 @media (max-width:960px){
-  .portrait-box{
-    position:relative; right:auto; top:auto; margin:32px 0 24px; width:min(420px, 92vw);
+  .portrait-exit-wrap{
+    position:relative; right:auto; top:auto; margin:36px 0 28px; width:min(420px, 92vw);
   }
 }
 
@@ -1165,11 +1148,12 @@ a.les.les-cert-link:hover .cert-view-pill{ color:#a7f3d0; }
 /* ============================================================= Chapter 05 Contact Section */
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 20px;
   margin-top: 36px;
 }
 .contact-card {
+  grid-column: span 2;
   display: flex; flex-direction: column; gap: 14px;
   background: rgba(14, 18, 26, 0.86);
   border: 1px solid rgba(223, 231, 224, 0.12);
@@ -1214,6 +1198,9 @@ a.les.les-cert-link:hover .cert-view-pill{ color:#a7f3d0; }
   transition: transform .3s var(--ease-out);
 }
 .contact-card:hover .contact-arrow { transform: translate3d(4px, 0, 0); color: #fef08a; }
+.contact-card-social {
+  grid-column: span 3;
+}
 .contact-card-wide {
   grid-column: 1 / -1;
 }
@@ -1230,6 +1217,15 @@ a.les.les-cert-link:hover .cert-view-pill{ color:#a7f3d0; }
   background: rgba(245, 158, 11, 0.16);
   color: #fef08a; opacity: 1; transform: translate3d(0, -1px, 0);
 }
+@media (max-width:960px){
+  .contact-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .contact-card{ grid-column:span 1; }
+  .contact-card-highlight, .contact-card-wide{ grid-column:1 / -1; }
+}
+@media (max-width:600px){
+  .contact-grid{ grid-template-columns:1fr; }
+  .contact-card, .contact-card-social, .contact-card-highlight, .contact-card-wide{ grid-column:auto; }
+}
 
 /* — footer */
 .foot{ position:relative; padding:clamp(50px,8vh,96px) var(--pad) 12px;
@@ -1244,14 +1240,6 @@ a.les.les-cert-link:hover .cert-view-pill{ color:#a7f3d0; }
 .foot-base{ display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;
   margin-top:10px; padding-top:10px; border-top:1px solid var(--line-soft);
   font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
-
-/* ============================================================= progress rail */
-.rail{ position:fixed; right:clamp(10px, 1.2vw, 20px); top:50%; transform:translateY(-50%); z-index:45;
-  display:flex; flex-direction:column; gap:12px; align-items:center; }
-.rail button{ width:22px; height:10px; display:grid; place-items:center; }
-.rail i{ display:block; width:22px; height:1px; background:rgba(223,231,224,.75); transform:scaleX(.62); opacity:.4; transform-origin:right; transition:transform .5s var(--ease-out), opacity .4s var(--ease); }
-.rail button.on i{ transform:scaleX(1); opacity:1; background:var(--bone); }
-.rail button:hover i{ transform:scaleX(1); opacity:.85; }
 
 /* ============================================================= responsive */
 @media (max-width:1080px){
@@ -1297,7 +1285,6 @@ a.les.les-cert-link:hover .cert-view-pill{ color:#a7f3d0; }
   .nav-burger.active i:nth-child(1){ top:7px; width:26px; transform:rotate(45deg); }
   .nav-burger.active i:nth-child(2){ top:7px; width:26px; transform:rotate(-45deg); }
   html.nav-open,html.nav-open body{ overflow:hidden; }
-  .rail{ display:none; }
   .chapters{ grid-template-columns:repeat(2,1fr); gap:18px 14px; }
   .chip p{ font-size:10px; }
   .cards{ grid-template-columns:1fr; gap:14px; }
@@ -1492,7 +1479,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
       2   headings, copy, links, cards, stats, CTA
       3   .fg                            the cut-outs: aria-hidden, inert
    .page caps everything it holds at tier 10, which is under the fixed
-   furniture (rail 45, nav 50), so the chapter's live near plane is moved out
+   furniture (#scroll-particles 48, nav 50), so the chapter's live near plane is moved out
    to #fg-sky at 52 — over the layout and the navigation both, and still under
    the passes that treat the frame as one image: vignette 55, grain 60,
    cursor 80.
@@ -1651,6 +1638,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   .fg-el--sway > img{ animation:none; }
   .fg.fg-retiring .fg-el{ transition:none !important; filter:none !important; }
   .mask-name .word, .name-crimson-sheen, .mask-name:not(.word-reveal) > span{ animation:none; }
+  .portrait-box, .portrait-backlight, .portrait-card::after, .portrait-badge i{ animation:none !important; }
 }
 
 @media (max-width:1080px){
@@ -1803,14 +1791,14 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
     </div>
   </div>
 
-  <div class="portrait-box" id="portraitBox" data-rv="fade">
-    <div class="portrait-backlight" id="portraitBacklight" aria-hidden="true"></div>
-    <div class="portrait-card" id="portraitCard">
+  <div class="portrait-exit-wrap" id="portraitExitWrap">
+    <div class="portrait-box" id="portraitBox" data-rv="fade">
+      <div class="portrait-backlight" id="portraitBacklight" aria-hidden="true"></div>
+      <div class="portrait-card" id="portraitCard">
       <div class="portrait-badge"><i></i><span>AI/ML · Microsoft Track</span></div>
       <div class="portrait-img-wrap">
         <img src="/profile_new.webp" alt="Aditya Raj" class="portrait-img" id="portraitImg" width="500" height="500" fetchpriority="high" decoding="async" loading="eager" />
         <div class="portrait-glow"></div>
-        <div class="portrait-upper-shimmer" aria-hidden="true"></div>
       </div>
       <div class="portrait-meta">
         <b>ADITYA RAJ</b>
@@ -1833,6 +1821,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
             Contact →
           </a>
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -2918,6 +2907,39 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
       <span class="contact-arrow">View GitHub ↗</span>
     </a>
 
+    <!-- X (Twitter) Card -->
+    <a href="https://x.com/rajadityaaa23" target="_blank" rel="noopener noreferrer" class="contact-card contact-card-social">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+          <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+        </svg>
+      </div>
+      <div class="contact-info">
+        <span class="contact-label">X (Twitter)</span>
+        <b class="contact-val">x.com/rajadityaaa23</b>
+        <p class="contact-sub">Follow engineering updates, AI/ML learnings, and build logs.</p>
+      </div>
+      <span class="contact-arrow">Follow on X ↗</span>
+    </a>
+
+    <!-- Instagram Card -->
+    <a href="https://www.instagram.com/rajadityaaa23" target="_blank" rel="noopener noreferrer" class="contact-card contact-card-social">
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle>
+        </svg>
+      </div>
+      <div class="contact-info">
+        <span class="contact-label">Instagram</span>
+        <b class="contact-val">instagram.com/rajadityaaa23</b>
+        <p class="contact-sub">Campus life, behind-the-scenes work, and personal updates.</p>
+      </div>
+      <span class="contact-arrow">View Instagram ↗</span>
+    </a>
+
     <!-- Competitive Programming Card -->
     <div class="contact-card contact-card-wide">
       <div class="contact-icon">
@@ -2932,8 +2954,8 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
         <div class="contact-pill-links">
           <a href="https://leetcode.com/u/rajadityaaa23/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a>
           <a href="https://codeforces.com/profile/23rajaditya" target="_blank" rel="noopener noreferrer">Codeforces ↗</a>
-          <a href="https://codechef.com/users/rajadityaaa23" target="_blank" rel="noopener noreferrer">CodeChef ↗</a>
-          <a href="https://hackerrank.com/profile/rajadityaaa23" target="_blank" rel="noopener noreferrer">HackerRank ↗</a>
+          <a href="https://www.codechef.com/users/rajadityaaa23" target="_blank" rel="noopener noreferrer">CodeChef ↗</a>
+          <a href="https://www.hackerrank.com/profile/rajadityaaa23" target="_blank" rel="noopener noreferrer">HackerRank ↗</a>
         </div>
       </div>
     </div>
@@ -2995,12 +3017,12 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
 </div><!-- /.page -->
 
+<canvas id="scroll-particles" aria-hidden="true"></canvas>
+
 <!-- The near plane of the active chapter is parked here rather than inside its
      section: .page is a stacking context at z-index 10, so nothing living in it
      can rise past the nav. #fg-sky sits above the whole layout instead. -->
 <div id="fg-sky" aria-hidden="true"></div>
-
-<div class="rail" id="rail"></div>
 
 
 
@@ -6760,6 +6782,7 @@ function applyCamera() {
 /* ============================================== 9 · scroll ↔ chapters */
 const SECS = [].slice.call(document.querySelectorAll('[data-cam]'));
 let anchors = [], maxScroll = 1, activeSec = 0;
+let SCROLL_PARTICLES = null, HERO_EXIT = null;
 function measure() {
   const isLocked = document.body.classList.contains('is-locked');
   const scrollH = document.documentElement.scrollHeight;
@@ -6775,6 +6798,10 @@ function measure() {
     return clamp(el.offsetTop + el.offsetHeight * .5 - vh * .5, 0, maxScroll);
   });
   for (let i = 1; i < anchors.length; i++) anchors[i] = Math.max(anchors[i], anchors[i - 1] + 1);
+  if (SCROLL_PARTICLES) {
+    SCROLL_PARTICLES.syncBounds();
+    if (!isLocked) SCROLL_PARTICLES.apply(true);
+  }
 }
 window.measure = measure;
 
@@ -6860,7 +6887,579 @@ function wireReveals() {
       setTimeout(() => e.target.classList.add('rv-in'), REDUCE ? 0 : d);
     });
   }, { rootMargin: '0px 0px -4% 0px', threshold: .02 });
-  items.forEach(el => { if (!el.closest('#hero')) io.observe(el); });
+  items.forEach(el => {
+    if (el.closest('#hero')) io.observe(el);
+    else el.classList.add('rv-in');
+  });
+}
+
+function docRectOf(el) {
+  let x = 0, y = 0, cur = el;
+  while (cur && cur !== document.body && cur !== document.documentElement) {
+    x += cur.offsetLeft;
+    y += cur.offsetTop;
+    cur = cur.offsetParent;
+  }
+  return { left: x, top: y, width: el.offsetWidth, height: el.offsetHeight };
+}
+
+function wireScrollParticles() {
+  const spCanvas = document.getElementById('scroll-particles');
+  const spCtx = spCanvas ? spCanvas.getContext('2d', { alpha: true }) : null;
+  const POOL_SIZE = (LOW || LOW_GPU) ? 420 : 800;
+
+  const pKind  = new Uint8Array(POOL_SIZE);   /* 0 = disperse, 1 = construct */
+  const pTone  = new Uint8Array(POOL_SIZE);   /* 0 = bone, 1 = vermilion/ember, 2 = gold */
+  const pX     = new Float32Array(POOL_SIZE);
+  const pY     = new Float32Array(POOL_SIZE);
+  const pSx    = new Float32Array(POOL_SIZE);
+  const pSy    = new Float32Array(POOL_SIZE);
+  const pTx    = new Float32Array(POOL_SIZE);
+  const pTy    = new Float32Array(POOL_SIZE);
+  const pVx    = new Float32Array(POOL_SIZE);
+  const pVy    = new Float32Array(POOL_SIZE);
+  const pAge   = new Float32Array(POOL_SIZE);
+  const pLife  = new Float32Array(POOL_SIZE);
+  const pSize  = new Float32Array(POOL_SIZE);
+  const pSeed  = new Float32Array(POOL_SIZE);
+  let head = 0, activeCount = 0, rafId = 0, lastTs = 0;
+  let clearRafId = 0;
+  const pendingTransitionClear = new Set();
+
+  const SPRITE_SZ = 20;
+  const SPRITE_PALETTE = [
+    ['rgba(255,255,255,0.96)', 'rgba(223,231,224,0.84)', 'rgba(223,231,224,0.16)'],
+    ['rgba(255,224,204,0.98)', 'rgba(255,90,60,0.88)',   'rgba(224,35,28,0.22)'],
+    ['rgba(255,250,220,0.98)', 'rgba(245,158,11,0.88)',  'rgba(245,158,11,0.18)']
+  ];
+  const sprites = SPRITE_PALETTE.map(stops => {
+    const c = cvs(SPRITE_SZ, SPRITE_SZ), x = c.getContext('2d');
+    const half = SPRITE_SZ * 0.5;
+    const g = x.createRadialGradient(half, half, 0, half, half, half);
+    g.addColorStop(0.0, stops[0]);
+    g.addColorStop(0.32, stops[1]);
+    g.addColorStop(0.68, stops[2]);
+    g.addColorStop(1.0, 'rgba(0,0,0,0)');
+    x.fillStyle = g;
+    x.fillRect(0, 0, SPRITE_SZ, SPRITE_SZ);
+    x.fillStyle = stops[0];
+    x.beginPath();
+    x.moveTo(half, half - 2.6);
+    x.lineTo(half + 2.6, half);
+    x.lineTo(half, half + 2.6);
+    x.lineTo(half - 2.6, half);
+    x.closePath();
+    x.fill();
+    return c;
+  });
+
+  const UNIT_SELECTORS = [
+    '#gate .sec-head',
+    '#gate .gate-grid h2',
+    '#gate .gate-copy > p, #gate .gate-copy > .arrowlink',
+    '#gate .gate-stats > div',
+    '#gate .edu-grid .edu-card',
+    '#gate .roadmap-head',
+    '#gate .roadmap-grid .sem-card',
+    '#pathways .sec-head',
+    '#pathways .cur-head h2, #pathways .cur-head p',
+    '#pathways #cards .card',
+    '#lessons .sec-head',
+    '#lessons .cur-head h2, #lessons .cur-head p',
+    '#lessons #cur .les',
+    '#eternity > .eyebrow, #eternity > h2.display, #eternity > p.body-lg',
+    '#eternity .incubator-top',
+    '#eternity .projects-grid .project-card',
+    '#eternity .incubator-card > div:not(.incubator-top):not(.projects-grid)',
+    '#contact > .eyebrow, #contact > h2.display, #contact > p.body-lg',
+    '#contact .contact-grid .contact-card',
+    'footer.foot .foot-brand',
+    'footer.foot .foot-grid > div:nth-child(n+2)',
+    'footer.foot .foot-base'
+  ];
+
+  const unitByEl = new WeakMap();
+  let units = [];
+  let incubatorCard = null;
+  let incubatorChildren = [];
+  let incubatorDriven = false;
+  let docHeight = document.documentElement.scrollHeight || 1;
+  let prevScrollY = null;
+  let frameSpawnBudget = 60;
+  let targetsDirty = true;
+  let refreshRafId = 0;
+
+  function scheduleTransitionRestore() {
+    if (clearRafId || pendingTransitionClear.size === 0) return;
+    clearRafId = requestAnimationFrame(() => {
+      clearRafId = requestAnimationFrame(() => {
+        clearRafId = 0;
+        pendingTransitionClear.forEach(el => {
+          if (el.style.opacity === '') el.style.transition = '';
+        });
+        pendingTransitionClear.clear();
+      });
+    });
+  }
+
+  function collectUnits() {
+    targetsDirty = false;
+    const seen = new Set();
+    const nextUnits = [];
+    for (let s = 0; s < UNIT_SELECTORS.length; s++) {
+      const matched = document.querySelectorAll(UNIT_SELECTORS[s]);
+      for (let i = 0; i < matched.length; i++) {
+        const el = matched[i];
+        if (seen.has(el)) continue;
+        seen.add(el);
+        if (el.hasAttribute('data-rv') && !el.classList.contains('rv-in')) el.classList.add('rv-in');
+        const innerRv = el.querySelectorAll('[data-rv], .mask-line');
+        for (let r = 0; r < innerRv.length; r++) {
+          if (!innerRv[r].classList.contains('rv-in')) innerRv[r].classList.add('rv-in');
+        }
+        let u = unitByEl.get(el);
+        if (!u) {
+          u = { el: el, docLeft: 0, docTop: 0, docBottom: 0, width: 0, height: 0, areaFactor: 1, nearDocEnd: false, prevP: null, e: 1, driven: false };
+          unitByEl.set(el, u);
+        }
+        nextUnits.push(u);
+      }
+    }
+    units = nextUnits;
+    incubatorCard = document.querySelector('#eternity .incubator-card');
+    if (incubatorCard && !incubatorCard.classList.contains('rv-in')) incubatorCard.classList.add('rv-in');
+    incubatorChildren = incubatorCard ? units.filter(u => incubatorCard.contains(u.el) && u.el !== incubatorCard) : [];
+  }
+
+  let bufW = 0, bufH = 0, spDpr = 1;
+  function syncCanvasSize() {
+    if (!spCanvas || !spCtx) return;
+    const dpr = (LOW || LOW_GPU) ? 1 : Math.min(devicePixelRatio || 1, 1.5);
+    const vw = vpW(), vh = vpH();
+    const tw = Math.max(1, Math.round(vw * dpr));
+    const th = Math.max(1, Math.round(vh * dpr));
+    if (tw !== bufW || th !== bufH || dpr !== spDpr) {
+      bufW = tw; bufH = th; spDpr = dpr;
+      spCanvas.width = tw;
+      spCanvas.height = th;
+    }
+    spCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function syncBounds() {
+    syncCanvasSize();
+    const isLocked = document.body.classList.contains('is-locked');
+    const vh = vpH();
+    const sh = document.documentElement.scrollHeight;
+    if (isLocked && sh <= vh + 10) return;
+    if (targetsDirty) collectUnits();
+    docHeight = sh || 1;
+    const endCutoff = docHeight - vh * 0.95;
+    for (let i = 0; i < units.length; i++) {
+      const u = units[i];
+      const rect = docRectOf(u.el);
+      u.docLeft = rect.left;
+      u.docTop = rect.top;
+      u.width = rect.width;
+      u.height = rect.height;
+      u.docBottom = rect.top + rect.height;
+      u.areaFactor = clamp(Math.sqrt(Math.max(1, rect.width * rect.height)) / 220, 0.55, 1.85);
+      u.nearDocEnd = u.docBottom > endCutoff;
+    }
+  }
+
+  function refreshTargets() {
+    targetsDirty = true;
+    syncBounds();
+    apply(true);
+  }
+
+  function pickTone() {
+    const r = Math.random();
+    return r < 0.54 ? 0 : (r < 0.87 ? 1 : 2);
+  }
+
+  function pushParticle(kind, sx, sy, tx, ty, vx, vy, life, size) {
+    const idx = head;
+    head = (head + 1) % POOL_SIZE;
+    pKind[idx] = kind;
+    pTone[idx] = pickTone();
+    pX[idx] = sx;
+    pY[idx] = sy;
+    pSx[idx] = sx;
+    pSy[idx] = sy;
+    pTx[idx] = tx;
+    pTy[idx] = ty;
+    pVx[idx] = vx;
+    pVy[idx] = vy;
+    pAge[idx] = 0;
+    pLife[idx] = life;
+    pSize[idx] = size;
+    pSeed[idx] = Math.random();
+  }
+
+  function sampleEdgeOrInterior(x0, y0, x1, y1, edgeBiasY, edgeWeight) {
+    const w = Math.max(4, x1 - x0);
+    const h = Math.max(4, y1 - y0);
+    if (Math.random() < edgeWeight) {
+      const side = Math.random();
+      if (side < 0.45) {
+        const yEdge = edgeBiasY < 0 ? y0 + Math.random() * Math.min(22, h * 0.35) : y1 - Math.random() * Math.min(22, h * 0.35);
+        return [x0 + Math.random() * w, yEdge];
+      }
+      if (side < 0.72) return [x0 + Math.random() * Math.min(18, w * 0.16), y0 + Math.random() * h];
+      if (side < 0.90) return [x1 - Math.random() * Math.min(18, w * 0.16), y0 + Math.random() * h];
+      const yOther = edgeBiasY < 0 ? y1 - Math.random() * Math.min(20, h * 0.3) : y0 + Math.random() * Math.min(20, h * 0.3);
+      return [x0 + Math.random() * w, yOther];
+    }
+    return [x0 + Math.random() * w, y0 + Math.random() * h];
+  }
+
+  function spawnDisperseRect(vLeft, vTop, width, height, edge, dirX, count) {
+    if (!spCtx || REDUCE || count <= 0) return 0;
+    const vw = vpW(), vh = vpH();
+    const bx0 = clamp(vLeft, 0, vw);
+    const bx1 = clamp(vLeft + width, 0, vw);
+    if (bx1 - bx0 < 4) return 0;
+    let by0 = clamp(vTop, 0, vh);
+    let by1 = clamp(vTop + height, 0, vh);
+    if (by1 - by0 < 8) {
+      if (edge < 0) { by0 = 0; by1 = Math.min(vh, 36); }
+      else { by0 = Math.max(0, vh - 36); by1 = vh; }
+    }
+    const midX = (bx0 + bx1) * 0.5;
+    const halfW = Math.max(20, (bx1 - bx0) * 0.5);
+    let spawned = 0;
+    for (let i = 0; i < count; i++) {
+      const pt = sampleEdgeOrInterior(bx0, by0, bx1, by1, edge, 0.65);
+      const px = pt[0], py = pt[1];
+      const spreadX = ((px - midX) / halfW) * 42 + dirX * 52;
+      const vx = (Math.random() - 0.5) * 86 + spreadX;
+      const vy = edge * (56 + Math.random() * 126);
+      pushParticle(0, px, py, px, py, vx, vy, 0.38 + Math.random() * 0.30, 2.3 + Math.random() * 3.3);
+      spawned++;
+    }
+    return spawned;
+  }
+
+  function spawnConstructRect(vLeft, vTop, width, height, edge, dirX, count) {
+    if (!spCtx || REDUCE || count <= 0) return 0;
+    const vw = vpW(), vh = vpH();
+    const bx0 = clamp(vLeft, 0, vw);
+    const bx1 = clamp(vLeft + width, 0, vw);
+    if (bx1 - bx0 < 4) return 0;
+    let by0 = clamp(vTop, 0, vh);
+    let by1 = clamp(vTop + height, 0, vh);
+    if (by1 - by0 < 16) {
+      if (edge > 0) {
+        const botEndY = vh - 16;
+        by0 = Math.max(0, botEndY - 36);
+        by1 = botEndY;
+      } else {
+        const topEndY = 16;
+        by0 = topEndY;
+        by1 = Math.min(vh, topEndY + 36);
+      }
+    }
+    let spawned = 0;
+    for (let i = 0; i < count; i++) {
+      const pt = sampleEdgeOrInterior(bx0, by0, bx1, by1, edge, 0.70);
+      const tx = pt[0], ty = pt[1];
+      const sx = clamp(tx + (Math.random() - 0.5) * 140 + dirX * 90, -60, vw + 60);
+      const syRaw = ty + edge * (70 + Math.random() * 145);
+      const sy = edge > 0 ? Math.min(vh + 76, syRaw) : Math.max(-76, syRaw);
+      pushParticle(1, sx, sy, tx, ty, 0, 0, 0.38 + Math.random() * 0.28, 2.5 + Math.random() * 3.1);
+      spawned++;
+    }
+    return spawned;
+  }
+
+  function tick(now) {
+    if (!spCtx) { rafId = 0; return; }
+    const dt = lastTs ? Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000)) : (1 / 60);
+    lastTs = now;
+    const vw = vpW(), vh = vpH();
+    spCtx.clearRect(0, 0, vw, vh);
+    spCtx.globalCompositeOperation = 'lighter';
+    let alive = 0;
+    for (let i = 0; i < POOL_SIZE; i++) {
+      const life = pLife[i];
+      if (pAge[i] >= life) continue;
+      pAge[i] += dt;
+      if (pAge[i] >= life) continue;
+      alive++;
+      const u = pAge[i] / life;
+      let x, y, alpha, r;
+      if (pKind[i] === 0) {
+        const curl = Math.sin(pSeed[i] * TAU + u * 5.0) * 18;
+        pX[i] += (pVx[i] + curl) * dt;
+        pY[i] += pVy[i] * dt;
+        pVx[i] *= (1 - 1.1 * dt);
+        pVy[i] *= (1 - 0.7 * dt);
+        x = pX[i]; y = pY[i];
+        alpha = 1.0 - smooth(0.15, 1.0, u);
+        r = pSize[i] * (1.0 - 0.65 * u);
+      } else {
+        const k = easeOut(u);
+        const curl = (1 - k) * Math.sin(pSeed[i] * TAU + u * 6.0) * 22;
+        x = pSx[i] + (pTx[i] - pSx[i]) * k + curl;
+        y = pSy[i] + (pTy[i] - pSy[i]) * k;
+        pX[i] = x; pY[i] = y;
+        alpha = smooth(0.0, 0.2, u) * (1.0 - smooth(0.75, 1.0, u));
+        r = pSize[i] * (1.15 - 0.60 * u);
+      }
+      if (alpha > 0.01 && r > 0.3) {
+        spCtx.globalAlpha = Math.min(1, alpha * 0.92);
+        spCtx.drawImage(sprites[pTone[i]], x - r, y - r, r * 2, r * 2);
+      }
+    }
+    spCtx.globalAlpha = 1;
+    spCtx.globalCompositeOperation = 'source-over';
+    activeCount = alive;
+    if (alive === 0) {
+      spCtx.clearRect(0, 0, vw, vh);
+      rafId = 0;
+      lastTs = 0;
+      return;
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function scheduleTick() {
+    if (REDUCE || !spCtx || rafId) return;
+    lastTs = 0;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function apply(suppressParticles) {
+    if (targetsDirty) syncBounds();
+    const isLocked = document.body.classList.contains('is-locked');
+    const y = window.scrollY || window.pageYOffset || 0;
+    const vh = vpH();
+    const hadPrev = prevScrollY !== null;
+    const dyScroll = hadPrev ? (y - prevScrollY) : 0;
+    prevScrollY = y;
+
+    if (REDUCE) {
+      for (let i = 0; i < units.length; i++) {
+        const u = units[i];
+        if (u.driven) {
+          u.driven = false;
+          u.el.style.opacity = ''; u.el.style.translate = ''; u.el.style.scale = '';
+          u.el.style.pointerEvents = ''; u.el.style.transition = '';
+        }
+        u.prevP = 1;
+        u.e = 1;
+      }
+      if (incubatorCard && incubatorDriven) {
+        incubatorDriven = false;
+        incubatorCard.style.opacity = '';
+        incubatorCard.style.transition = '';
+      }
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; lastTs = 0; }
+      if (spCtx) spCtx.clearRect(0, 0, vpW(), vh);
+      activeCount = 0;
+      return;
+    }
+
+    if (isLocked) return;
+
+    const allowEmit = !suppressParticles && hadPrev && Math.abs(dyScroll) <= vh * 0.85;
+    if (!suppressParticles) frameSpawnBudget = 60;
+
+    const maxSpan = Math.max(40, vh * 0.38);
+    const topEndY = 16;
+    const botEndY = vh - 16;
+    const tailBand = Math.min(180, vh * 0.20);
+    const tailRest = smooth(Math.max(0, maxScroll - tailBand), maxScroll, y);
+    let newlySpawned = 0;
+
+    for (let i = 0; i < units.length; i++) {
+      const u = units[i];
+      const vTop = u.docTop - y;
+      const vBot = u.docBottom - y;
+      const span = clamp(u.height * 0.85 + 72, Math.min(160, maxSpan), maxSpan);
+      const pTop = sat((vBot - topEndY) / span);
+      let pBot = sat((botEndY - vTop) / span);
+      if (u.nearDocEnd) {
+        const tailVis = smooth(vh + 16, Math.min(vh - 16, u.docTop - maxScroll + 4), vTop);
+        pBot = Math.max(pBot, tailRest * tailVis);
+      }
+      const p = Math.min(pTop, pBot);
+      const edge = pTop <= pBot ? -1 : 1;
+      const e = p * p * (3 - 2 * p);
+      u.e = e;
+
+      if (p >= 0.999) {
+        if (u.driven) {
+          u.driven = false;
+          u.el.style.opacity = '';
+          u.el.style.translate = '';
+          u.el.style.scale = '';
+          u.el.style.pointerEvents = '';
+          pendingTransitionClear.add(u.el);
+          scheduleTransitionRestore();
+        }
+      } else {
+        u.driven = true;
+        pendingTransitionClear.delete(u.el);
+        if (u.el.hasAttribute('data-rv') && !u.el.classList.contains('rv-in')) u.el.classList.add('rv-in');
+        u.el.style.transition = 'none';
+        u.el.style.opacity = e.toFixed(3);
+        const dy = edge * (1 - e) * 22;
+        const sc = 0.965 + 0.035 * e;
+        u.el.style.translate = '0px ' + dy.toFixed(1) + 'px';
+        u.el.style.scale = sc.toFixed(4) + ' ' + sc.toFixed(4);
+        u.el.style.pointerEvents = e < 0.15 ? 'none' : '';
+      }
+
+      const prevP = u.prevP;
+      u.prevP = p;
+      if (allowEmit && prevP !== null && u.width > 0 && u.height > 0 && frameSpawnBudget > 0) {
+        const deltaP = p - prevP;
+        if (Math.abs(deltaP) > 0.002 && vBot > -60 && vTop < vh + 60) {
+          const count = Math.min(18, frameSpawnBudget, Math.ceil(Math.abs(deltaP) * u.areaFactor * 34));
+          if (count > 0) {
+            const spawned = deltaP < 0
+              ? spawnDisperseRect(u.docLeft, vTop, u.width, u.height, edge, 0, count)
+              : spawnConstructRect(u.docLeft, vTop, u.width, u.height, edge, 0, count);
+            frameSpawnBudget -= spawned;
+            newlySpawned += spawned;
+          }
+        }
+      }
+    }
+
+    if (incubatorCard && incubatorChildren.length) {
+      let eEnv = 0;
+      for (let k = 0; k < incubatorChildren.length; k++) {
+        if (incubatorChildren[k].e > eEnv) eEnv = incubatorChildren[k].e;
+      }
+      if (eEnv >= 0.999) {
+        if (incubatorDriven) {
+          incubatorDriven = false;
+          incubatorCard.style.opacity = '';
+          pendingTransitionClear.add(incubatorCard);
+          scheduleTransitionRestore();
+        }
+      } else {
+        incubatorDriven = true;
+        pendingTransitionClear.delete(incubatorCard);
+        if (!incubatorCard.classList.contains('rv-in')) incubatorCard.classList.add('rv-in');
+        incubatorCard.style.transition = 'none';
+        incubatorCard.style.opacity = eEnv.toFixed(3);
+      }
+    }
+
+    if (newlySpawned > 0) scheduleTick();
+  }
+
+  function emitHero(vLeft, vTop, width, height, deltaA, dirX) {
+    if (REDUCE || !spCtx || width <= 0 || height <= 0 || frameSpawnBudget <= 0) return;
+    if (Math.abs(deltaA) <= 0.002) return;
+    const areaFactor = clamp(Math.sqrt(Math.max(1, width * height)) / 220, 0.55, 1.85);
+    const count = Math.min(18, frameSpawnBudget, Math.ceil(Math.abs(deltaA) * areaFactor * 34));
+    if (count <= 0) return;
+    const spawned = deltaA < 0
+      ? spawnDisperseRect(vLeft, vTop, width, height, -1, dirX, count)
+      : spawnConstructRect(vLeft, vTop, width, height, -1, dirX, count);
+    frameSpawnBudget -= spawned;
+    if (spawned > 0) scheduleTick();
+  }
+
+  function clearParticles() {
+    for (let i = 0; i < POOL_SIZE; i++) { pAge[i] = 0; pLife[i] = 0; }
+    activeCount = 0;
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; lastTs = 0; }
+    if (spCtx) spCtx.clearRect(0, 0, vpW(), vpH());
+  }
+
+  function isFgOnlyMutation(m) {
+    for (let i = 0; i < m.addedNodes.length; i++) {
+      const n = m.addedNodes[i];
+      if (n.nodeType !== 1 || !n.classList || !n.classList.contains('fg')) return false;
+    }
+    for (let i = 0; i < m.removedNodes.length; i++) {
+      const n = m.removedNodes[i];
+      if (n.nodeType !== 1 || !n.classList || !n.classList.contains('fg')) return false;
+    }
+    return m.addedNodes.length + m.removedNodes.length > 0;
+  }
+
+  if (typeof MutationObserver !== 'undefined') {
+    const pageEl = document.querySelector('.page');
+    if (pageEl) {
+      const mo = new MutationObserver(mutations => {
+        let relevant = false;
+        for (let m = 0; m < mutations.length; m++) {
+          const mut = mutations[m];
+          const t = mut.target;
+          if (!t || !t.closest) continue;
+          if (t.closest('.card-fr, .word-reveal, .word-mask, .fg')) continue;
+          if (isFgOnlyMutation(mut)) continue;
+          relevant = true;
+          break;
+        }
+        if (relevant) {
+          targetsDirty = true;
+          if (!refreshRafId && !document.body.classList.contains('is-locked')) {
+            refreshRafId = requestAnimationFrame(() => {
+              refreshRafId = 0;
+              if (targetsDirty) refreshTargets();
+            });
+          }
+        }
+      });
+      mo.observe(pageEl, { childList: true, subtree: true });
+    }
+  }
+
+  addEventListener('scroll', () => {
+    frameSpawnBudget = 60;
+    apply(false);
+    if (HERO_EXIT) HERO_EXIT.apply(false);
+  }, { passive: true });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; lastTs = 0; }
+    } else {
+      let any = false;
+      for (let i = 0; i < POOL_SIZE; i++) { if (pAge[i] < pLife[i]) { any = true; break; } }
+      if (any) scheduleTick();
+    }
+  });
+
+  syncBounds();
+
+  return {
+    syncBounds: syncBounds,
+    refresh: refreshTargets,
+    apply: apply,
+    emitHero: emitHero,
+    clearParticles: clearParticles,
+    stats: () => ({
+      tracked: units.length,
+      active: activeCount,
+      rafRunning: rafId !== 0,
+      poolSize: POOL_SIZE
+    }),
+    inspectPool: () => {
+      let disperse = 0, construct = 0, disperseUp = 0, disperseDown = 0;
+      for (let i = 0; i < POOL_SIZE; i++) {
+        if (pAge[i] < pLife[i]) {
+          if (pKind[i] === 0) {
+            disperse++;
+            if (pVy[i] < 0) disperseUp++;
+            else if (pVy[i] > 0) disperseDown++;
+          } else {
+            construct++;
+          }
+        }
+      }
+      return { active: activeCount, disperse, construct, disperseUp, disperseDown, rafRunning: rafId !== 0 };
+    }
+  };
 }
 
 /* Word-level masks let every display heading arrive at a human reading pace.
@@ -6900,7 +7499,7 @@ function splitHeadingWords() {
 
    While it holds that plane the stage is re-parented into #fg-sky, which lives
    outside .page and so is not capped by its stacking context — that is the
-   only way a cut-out can pass in front of the nav and the chapter rail. The
+   only way a cut-out can pass in front of the nav and particle layer. The
    move costs nothing in layout: the stage is position:fixed either way, and
    its placement rules key off [data-fg], not off the section it came from. */
 function wireForegroundStages() {
@@ -6992,59 +7591,119 @@ function wireForegroundStages() {
    handed back the moment it returns: these elements carry the page's own
    entrance reveal, and an inline opacity set at rest would pre-empt it. */
 function wireHeroExit() {
-  const hero = $('#hero'); if (!hero) return;
+  const hero = $('#hero'); if (!hero) return null;
   /* at = where in the exit it starts, span = how long it takes to go */
+  const portraitWrap = $('#portraitExitWrap');
   const seq = [
-    { el: $('.hero-cue'),  at: .10, span: .30, shift: true },
+    { el: $('.hero-top'),         at: .00, span: .72, dir: -1 },
+    { el: portraitWrap,           at: .00, span: .72, dir:  1, mobileStacked: true },
+    { el: $('.hero-cue'),         at: .10, span: .30, shift: true },
     ...$$('.chip').map((el, i) => ({ el: el, at: .20 + i * .10, span: .30, shift: true })),
-    { el: $('.chapters'),  at: .60, span: .30 }  /* shifting it carries the chips twice */
+    { el: $('.chapters'),         at: .60, span: .30, noParticles: true }  /* shifting it carries the chips twice */
   ].filter(o => o.el);
   let on = false, atEnd = false;
-  const apply = () => {
-    const t = clamp(scrollY / Math.max(1, vpH() * .58), 0, 1);
-    if (t <= 0) {
+  let sideShift = REDUCE ? 0 : (vpW() * .55 + 220);
+  let stacked = vpW() <= 960;
+  let wrapStart = 0, wrapSpan = 1;
+  let prevHeroY = null;
+  const syncMetrics = () => {
+    sideShift = REDUCE ? 0 : (vpW() * .55 + 220);
+    stacked = vpW() <= 960;
+    if (stacked && portraitWrap) {
+      wrapStart = Math.max(vpH() * .72, portraitWrap.offsetTop - vpH() * .08);
+      wrapSpan = Math.max(240, portraitWrap.offsetHeight * .75);
+    }
+    seq.forEach(o => {
+      const r = docRectOf(o.el);
+      o.docLeft = r.left;
+      o.docTop = r.top;
+      o.w = r.width;
+      o.h = r.height;
+    });
+  };
+  syncMetrics();
+  const apply = (suppressParticles) => {
+    const y = scrollY;
+    const hadPrev = prevHeroY !== null;
+    const dyHero = hadPrev ? (y - prevHeroY) : 0;
+    prevHeroY = y;
+    const allowEmit = !suppressParticles && !REDUCE && hadPrev && !document.body.classList.contains('is-locked') && Math.abs(dyHero) <= vpH() * 0.85;
+    const tHero = clamp(y / Math.max(1, vpH() * .58), 0, 1);
+    const tWrap = stacked ? clamp((y - wrapStart) / Math.max(1, wrapSpan), 0, 1) : tHero;
+    const tMax = Math.max(tHero, tWrap);
+    const tMin = Math.min(tHero, tWrap);
+    if (tMax <= 0) {
       atEnd = false;
+      seq.forEach(o => {
+        const prevA = o.pVis;
+        o.pVis = 1;
+        if (allowEmit && !o.noParticles && prevA !== undefined && prevA < 1 && SCROLL_PARTICLES) {
+          SCROLL_PARTICLES.emitHero(o.docLeft, o.docTop - y, o.w, o.h, 1 - prevA, o.dir || 0);
+        }
+      });
       if (!on) return;
       seq.forEach(o => {
+        o.lastA = -1;
         o.el.style.opacity = ''; o.el.style.transform = ''; o.el.style.filter = '';
         o.el.style.pointerEvents = ''; o.el.style.transition = '';
       });
       on = false; return;
     }
-    if (t >= 1 && atEnd) return;
-    atEnd = t >= 1;
+    if (tMin >= 1 && atEnd) {
+      seq.forEach(o => { o.pVis = 0; });
+      return;
+    }
+    atEnd = tMin >= 1;
     on = true;
     seq.forEach(o => {
+      const progress = o.mobileStacked ? tWrap : tHero;
+      if (progress <= 0) {
+        const prevA = o.pVis;
+        o.pVis = 1;
+        if (allowEmit && !o.noParticles && prevA !== undefined && prevA < 1 && SCROLL_PARTICLES) {
+          SCROLL_PARTICLES.emitHero(o.docLeft, o.docTop - y, o.w, o.h, 1 - prevA, o.dir || 0);
+        }
+        if (o.lastA !== undefined && o.lastA !== -1) {
+          o.lastA = -1;
+          o.el.style.opacity = ''; o.el.style.transform = ''; o.el.style.filter = '';
+          o.el.style.pointerEvents = ''; o.el.style.transition = '';
+        }
+        return;
+      }
       /* these carry the reveal's own .9s opacity transition, which would
          animate every value written here — the fade would then trail the
          scroll by most of a second and stop reading as scroll-driven */
-      const a = 1 - smooth(o.at, o.at + o.span, t);
+      const a = 1 - smooth(o.at, o.at + o.span, progress);
+      const prevA = o.pVis;
+      o.pVis = a;
+      if (allowEmit && !o.noParticles && prevA !== undefined && Math.abs(a - prevA) > 0.002 && SCROLL_PARTICLES) {
+        const vLeft = o.docLeft + (o.dir ? (1 - a) * sideShift * o.dir : 0);
+        const vTop = o.docTop - y + (o.shift ? (1 - a) * 15 : 0);
+        SCROLL_PARTICLES.emitHero(vLeft, vTop, o.w, o.h, a - prevA, o.dir || 0);
+      }
       if (a === o.lastA) return;
       o.lastA = a;
       o.el.style.transition = 'none';
       o.el.style.opacity = a.toFixed(3);
-      if (o.shift) o.el.style.transform = 'translate3d(0,' + ((1 - a) * 15).toFixed(1) + 'px,0)';
+      if (!REDUCE && o.dir) o.el.style.transform = 'translate3d(' + (((1 - a) * sideShift * o.dir).toFixed(1)) + 'px,0,0)';
+      else if (!REDUCE && o.shift) o.el.style.transform = 'translate3d(0,' + ((1 - a) * 15).toFixed(1) + 'px,0)';
       o.el.style.pointerEvents = a < .05 ? 'none' : '';
     });
   };
-  addEventListener('scroll', apply, { passive: true });
-  addEventListener('resize', () => { syncViewport(); atEnd = false; apply(); }, { passive: true });
-  apply();
+  addEventListener('resize', () => {
+    syncViewport();
+    syncMetrics();
+    atEnd = false;
+    seq.forEach(o => { o.lastA = NaN; });
+    apply(true);
+  }, { passive: true });
+  addEventListener('load', () => { syncMetrics(); apply(true); }, { once: true });
+  apply(true);
+  return { apply: apply, syncMetrics: syncMetrics };
 }
 
 function wireNav() {
   let last = 0;
-  const rail = $('#rail');
-  const names = ['00 // Identity', '01 // Education & Roadmap', '02 // Technical Skills', '03 // Azure Certifications', '04 // Projects & Shipped Work', '05 // Contact & Connect', 'Footer // Profiles & Contact'];
-  SECS.forEach((s, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.innerHTML = '<i></i>'; b.title = names[i] || '';
-    b.setAttribute('aria-label', names[i] || 'section');
-    b.addEventListener('click', () => scrollTo({ top: anchors[i], behavior: REDUCE ? 'auto' : 'smooth' }));
-    rail.appendChild(b);
-  });
-  const dots = $$('#rail button');
   const links = $$('.nav-link');
   const burger = $('.nav-burger');
   const closeMenu = () => {
@@ -7099,7 +7758,6 @@ function wireNav() {
     const a = Math.round(progressFor(y));
     if (a !== activeSec) {
       activeSec = a;
-      dots.forEach((d, i) => d.classList.toggle('on', i === a));
       links.forEach((l, i) => l.classList.toggle('on', linkSec[i] === a));
     }
   }, { passive: true });
@@ -7423,7 +8081,11 @@ function wireAnimationCulling() {
 
 function boot() {
   makeGrain();
-  wireReveals(); wireForegroundStages(); wireNav(); wireHeroExit(); wireFocus(); wirePointerParallax();
+  wireReveals();
+  SCROLL_PARTICLES = wireScrollParticles();
+  wireForegroundStages(); wireNav();
+  HERO_EXIT = wireHeroExit();
+  wireFocus(); wirePointerParallax();
   wireAnimationCulling();
   try { initPortraitInteractive(); } catch(e) {}
   document.body.classList.add('is-locked');
@@ -7443,6 +8105,7 @@ function boot() {
       }).catch(() => {});
       if (document.fonts.addEventListener) {
         const onFontLoadingDone = () => {
+          if (!document.body.classList.contains('is-locked')) measure();
           if (tryRebuildWordmarkOnFontReady() || wordmarkBuiltWithFont) {
             if (document.fonts.removeEventListener) {
               document.fonts.removeEventListener('loadingdone', onFontLoadingDone);
@@ -7495,7 +8158,15 @@ function fallback(err) {
   document.body.classList.remove('is-locked');
   preEl.classList.add('done');
   $$('[data-rv], .mask-line').forEach(e => e.classList.add('rv-in'));
-  window.__kage = window.__secret = { fallback: true, error: String(err && err.message || err) };
+  measure();
+  if (HERO_EXIT) { HERO_EXIT.syncMetrics(); HERO_EXIT.apply(true); }
+  if (SCROLL_PARTICLES) { SCROLL_PARTICLES.clearParticles(); SCROLL_PARTICLES.apply(true); }
+  window.__kage = window.__secret = {
+    fallback: true,
+    error: String(err && err.message || err),
+    scrollParticles: SCROLL_PARTICLES,
+    refreshScrollParticles: () => { if (SCROLL_PARTICLES) SCROLL_PARTICLES.refresh(); }
+  };
   try { initPortraitInteractive(); } catch(e) {}
 }
 
@@ -7508,53 +8179,185 @@ function initPortraitInteractive() {
   pBox.__portraitInitDone = true;
 
   let rafId = null;
+  let lastFrameTs = 0;
   let targetRotX = 0;
   let targetRotY = 0;
   let currentRotX = 0;
   let currentRotY = 0;
+  let currentRotZ = 0;
+  let velX = 0;
+  let velY = 0;
+  let velZ = 0;
+  let posX = 0;
+  let posY = 0;
+  let windEnergy = 0;
+  let windPhase = 0;
+  let windDirX = 0.7;
+  let windDirY = -0.35;
+  let gustFlip = 1;
+  let lastClientX = null;
+  let lastClientY = null;
+  let lastTouchTs = -10000;
   let isHovered = false;
+  let isTouchActive = false;
+  let cardW = pCard.offsetWidth || 420;
+  let cardH = pCard.offsetHeight || 620;
+  const ORIGIN_Y_FRAC = 0.36;
+  const MAX_UPWARD_LIFT_PX = 12;
+  const DEG2RAD = Math.PI / 180;
 
-  const updateCardTilt = () => {
-    const destX = isHovered ? targetRotX : 0;
-    const destY = isHovered ? targetRotY : 0;
-    const diffX = Math.abs(destX - currentRotX);
-    const diffY = Math.abs(destY - currentRotY);
+  const syncCardDimensions = () => {
+    if (pCard.offsetWidth) cardW = pCard.offsetWidth;
+    if (pCard.offsetHeight) cardH = pCard.offsetHeight;
+  };
+  addEventListener('resize', syncCardDimensions, { passive: true });
 
-    if (!isHovered && diffX < 0.02 && diffY < 0.02) {
+  const computeMinSafePosY = (rxDeg, ryDeg, rzDeg, scale) => {
+    const oy = cardH * ORIGIN_Y_FRAC;
+    const halfW = cardW * 0.5;
+    const rx = rxDeg * DEG2RAD;
+    const ry = ryDeg * DEG2RAD;
+    const rz = rzDeg * DEG2RAD;
+    const cosX = Math.cos(rx), sinX = Math.sin(rx);
+    const cosY = Math.cos(ry), sinY = Math.sin(ry);
+    const cosZ = Math.cos(rz), sinZ = Math.sin(rz);
+    const y1 = -oy * scale;
+    let minTy = -Infinity;
+    for (let s = -1; s <= 1; s += 2) {
+      const x1 = s * halfW * scale;
+      const x2 = x1 * cosZ - y1 * sinZ;
+      const y2 = x1 * sinZ + y1 * cosZ;
+      const y3 = y2 * cosX;
+      const z3 = y2 * sinX;
+      const z4 = -x2 * sinY + z3 * cosY;
+      const denom = Math.max(200, 1000 - z4);
+      const reqTy = (-MAX_UPWARD_LIFT_PX - oy) * (denom / 1000) - y3;
+      if (reqTy > minTy) minTy = reqTy;
+    }
+    return minTy;
+  };
+
+  const scheduleTick = () => {
+    if (!rafId) {
+      lastFrameTs = 0;
+      rafId = requestAnimationFrame(updateCardTilt);
+    }
+  };
+
+  const updateCardTilt = (now) => {
+    const dt = lastFrameTs ? Math.min(0.04, Math.max(0.001, (now - lastFrameTs) / 1000)) : (1 / 60);
+    lastFrameTs = now;
+
+    if (REDUCE) {
+      const destX = isHovered ? targetRotX * 0.4 : 0;
+      const destY = isHovered ? targetRotY * 0.4 : 0;
+      const diffX = Math.abs(destX - currentRotX);
+      const diffY = Math.abs(destY - currentRotY);
+      if (!isHovered && diffX < 0.02 && diffY < 0.02) {
+        currentRotX = 0; currentRotY = 0; currentRotZ = 0;
+        pCard.style.transform = '';
+        pCard.style.transition = '';
+        rafId = null; lastFrameTs = 0;
+        return;
+      }
+      currentRotX += (destX - currentRotX) * 0.25;
+      currentRotY += (destY - currentRotY) * 0.25;
+      pCard.style.transform = `perspective(1000px) rotateY(${currentRotY.toFixed(2)}deg) rotateX(${currentRotX.toFixed(2)}deg)`;
+      if (isHovered && diffX < 0.02 && diffY < 0.02) {
+        rafId = null; lastFrameTs = 0;
+        return;
+      }
+      rafId = requestAnimationFrame(updateCardTilt);
+      return;
+    }
+
+    if (isHovered) {
+      const minBreeze = isTouchActive ? 0.48 : 0.26;
+      if (windEnergy < minBreeze) windEnergy = minBreeze;
+    }
+
+    const steps = dt > 0.02 ? 2 : 1;
+    const h = dt / steps;
+    const stiffness = 195;
+    const damping = 14.5;
+    for (let s = 0; s < steps; s++) {
+      windPhase += h * (9.5 + windEnergy * 3.5);
+      windEnergy *= Math.exp(-(isHovered ? 2.1 : 2.45) * h);
+
+      const w1 = Math.sin(windPhase);
+      const w2 = Math.sin(windPhase * 1.73 + 1.1);
+      const w3 = Math.cos(windPhase * 0.87 + 0.4);
+
+      const flutterRotY = windEnergy * (5.6 * w1 + 2.6 * w2 + 3.2 * windDirX * w3);
+      const flutterRotX = windEnergy * (4.4 * w3 + 2.1 * w1 - 2.4 * windDirY * w2);
+      const flutterRotZ = windEnergy * (1.35 * w2 + 0.65 * w1) + (isHovered ? targetRotY * 0.07 : 0);
+
+      const destX = (isHovered ? targetRotX : 0) + flutterRotX;
+      const destY = (isHovered ? targetRotY : 0) + flutterRotY;
+      const destZ = flutterRotZ;
+
+      const ax = (destX - currentRotX) * stiffness - velX * damping;
+      const ay = (destY - currentRotY) * stiffness - velY * damping;
+      const az = (destZ - currentRotZ) * stiffness - velZ * damping;
+
+      velX += ax * h;
+      velY += ay * h;
+      velZ += az * h;
+      currentRotX += velX * h;
+      currentRotY += velY * h;
+      currentRotZ += velZ * h;
+
+      const driftTargetX = windEnergy * (7.5 * w1 + 4.5 * windDirX * w3) + (isHovered ? targetRotY * 0.45 : 0);
+      const driftTargetY = windEnergy * (4.6 * w3 - 2.2 * w2 + 3.2) + (isHovered ? Math.max(-3.0, -targetRotX * 0.16) : 0);
+      const posFollow = 1 - Math.exp(-14 * h);
+      posX += (driftTargetX - posX) * posFollow;
+      posY += (driftTargetY - posY) * posFollow;
+    }
+
+    const diffX = Math.abs(0 - currentRotX);
+    const diffY = Math.abs(0 - currentRotY);
+
+    if (
+      !isHovered &&
+      windEnergy < 0.015 &&
+      diffX < 0.02 && diffY < 0.02 &&
+      Math.abs(currentRotZ) < 0.03 &&
+      Math.abs(velX) < 0.5 &&
+      Math.abs(velY) < 0.5 &&
+      Math.abs(posX) < 0.06 &&
+      Math.abs(posY) < 0.06
+    ) {
       currentRotX = 0;
       currentRotY = 0;
+      currentRotZ = 0;
+      velX = 0;
+      velY = 0;
+      velZ = 0;
+      posX = 0;
+      posY = 0;
+      windEnergy = 0;
       pCard.style.transform = '';
       pCard.style.transition = '';
       rafId = null;
+      lastFrameTs = 0;
       return;
     }
 
-    if (isHovered && diffX < 0.01 && diffY < 0.01) {
-      currentRotX = destX;
-      currentRotY = destY;
-      const scale = 1.025;
-      pCard.style.transform = `perspective(1000px) rotateY(${currentRotY.toFixed(2)}deg) rotateX(${currentRotX.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`;
-      rafId = null;
-      return;
-    }
-
-    currentRotX += (destX - currentRotX) * 0.18;
-    currentRotY += (destY - currentRotY) * 0.18;
-
-    const scale = isHovered ? 1.025 : 1;
-    pCard.style.transform = `perspective(1000px) rotateY(${currentRotY.toFixed(2)}deg) rotateX(${currentRotX.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`;
+    const scale = isHovered ? (isTouchActive ? 1.028 : 1.022) : (1 + Math.min(0.02, windEnergy * 0.016));
+    const minSafeTy = computeMinSafePosY(currentRotX, currentRotY, currentRotZ, scale);
+    const safePosY = Math.max(-5, posY, minSafeTy);
+    pCard.style.transform = `perspective(1000px) translate3d(${posX.toFixed(2)}px, ${safePosY.toFixed(2)}px, 0) rotateY(${currentRotY.toFixed(2)}deg) rotateX(${currentRotX.toFixed(2)}deg) rotateZ(${currentRotZ.toFixed(2)}deg) scale3d(${scale.toFixed(3)}, ${scale.toFixed(3)}, ${scale.toFixed(3)})`;
     rafId = requestAnimationFrame(updateCardTilt);
   };
 
-  const handleTiltMove = (clientX, clientY) => {
+  const updatePointerGlowAndTarget = (clientX, clientY, isTouch) => {
     const rect = pBox.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
+    if (!rect.width || !rect.height) return { x: 0, y: 0 };
     const rawX = (clientX - rect.left) / rect.width - 0.5;
     const rawY = (clientY - rect.top) / rect.height - 0.5;
     const x = Math.max(-0.5, Math.min(0.5, rawX));
     const y = Math.max(-0.5, Math.min(0.5, rawY));
 
-    // Dynamic side-to-side coordinate tracking (0% to 100%)
     const pctX = ((x + 0.5) * 100).toFixed(1);
     const pctY = ((y + 0.5) * 100).toFixed(1);
     const sweepAngle = Math.round(45 + (x + 0.5) * 90);
@@ -7563,70 +8366,138 @@ function initPortraitInteractive() {
     pBox.style.setProperty('--glow-y', `${pctY}%`);
     pBox.style.setProperty('--glow-angle', `${sweepAngle}deg`);
 
-    targetRotY = x * 15;
-    targetRotX = -y * 15;
-    if (!rafId) {
-      rafId = requestAnimationFrame(updateCardTilt);
-    }
-  };
+    const gainX = isTouch ? 42 : 34;
+    const gainY = isTouch ? 38 : 30;
+    targetRotY = Math.max(-20, Math.min(20, x * gainX));
+    targetRotX = Math.max(-14, Math.min(18, -y * gainY));
 
-  const enterTilt = () => {
-    if (!isHovered) {
-      isHovered = true;
-      pBox.classList.add('is-tilting');
-      pCard.style.transition = 'none';
-      if (!rafId) {
-        rafId = requestAnimationFrame(updateCardTilt);
+    if (lastClientX !== null && lastClientY !== null) {
+      const dx = clientX - lastClientX;
+      const dy = clientY - lastClientY;
+      const speed = Math.hypot(dx, dy);
+      if (speed > 0.4) {
+        const speedMult = isTouch ? 0.036 : 0.018;
+        windEnergy = Math.min(1.9, windEnergy + speed * speedMult);
+        const norm = Math.max(6, speed);
+        windDirX = Math.max(-1, Math.min(1, dx / norm));
+        windDirY = Math.max(-1, Math.min(1, dy / norm));
       }
     }
+    lastClientX = clientX;
+    lastClientY = clientY;
+    return { x, y };
   };
 
-  const leaveTilt = () => {
+  const triggerWindGust = (clientX, clientY, strength) => {
+    const { x, y } = updatePointerGlowAndTarget(clientX, clientY, strength > 1.1);
+    gustFlip = -gustFlip;
+    const dirX = Math.abs(x) > 0.06 ? Math.sign(x) : gustFlip;
+    const dirY = Math.abs(y) > 0.06 ? Math.sign(y) : -0.5;
+    windDirX = dirX;
+    windDirY = dirY;
+    windEnergy = Math.min(1.9, Math.max(windEnergy, 0.7) + 0.55 * strength);
+    velY += dirX * (135 * strength);
+    velX += -dirY * (120 * strength);
+    velZ += dirX * (48 * strength);
+    scheduleTick();
+  };
+
+  const handleTiltMove = (clientX, clientY, isTouch = false) => {
+    updatePointerGlowAndTarget(clientX, clientY, isTouch);
+    scheduleTick();
+  };
+
+  const enterTilt = (isTouch = false) => {
+    if (!isHovered) {
+      syncCardDimensions();
+      isHovered = true;
+      isTouchActive = isTouch;
+      pBox.classList.add('is-tilting');
+      pCard.style.transition = 'none';
+      scheduleTick();
+    } else if (isTouch) {
+      isTouchActive = true;
+    }
+  };
+
+  const leaveTilt = (isTouch = false) => {
     isHovered = false;
+    isTouchActive = false;
+    lastClientX = null;
+    lastClientY = null;
     pBox.classList.remove('is-tilting');
     targetRotX = 0;
     targetRotY = 0;
     pBox.style.removeProperty('--glow-x');
     pBox.style.removeProperty('--glow-y');
     pBox.style.removeProperty('--glow-angle');
-    // Allow rAF to finish returning to 0 smoothly
-    if (!rafId) {
-      rafId = requestAnimationFrame(updateCardTilt);
+    if (isTouch) {
+      windEnergy = Math.max(windEnergy, 0.78);
     }
+    scheduleTick();
   };
 
-  // Pure Hover-Driven Interactions via clean single-layer mouse events
-  pBox.addEventListener('mouseenter', (e) => {
-    enterTilt();
-    handleTiltMove(e.clientX, e.clientY);
+  // Desktop pointer hover + move + click gust (ignores touch / emulated mouse events)
+  pBox.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'touch' || performance.now() - lastTouchTs < 900) return;
+    lastClientX = e.clientX;
+    lastClientY = e.clientY;
+    enterTilt(false);
+    triggerWindGust(e.clientX, e.clientY, 0.85);
   });
 
-  pBox.addEventListener('mousemove', (e) => {
-    if (!isHovered) enterTilt();
-    handleTiltMove(e.clientX, e.clientY);
+  pBox.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch' || performance.now() - lastTouchTs < 900) return;
+    if (!isHovered) enterTilt(false);
+    handleTiltMove(e.clientX, e.clientY, false);
   });
 
-  pBox.addEventListener('mouseleave', (e) => {
+  pBox.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'touch') return;
     if (e.relatedTarget && pBox.contains(e.relatedTarget)) return;
-    leaveTilt();
+    leaveTilt(false);
   });
 
-  // Mobile / Touchscreen Support
+  pBox.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch' || performance.now() - lastTouchTs < 900) return;
+    lastClientX = e.clientX;
+    lastClientY = e.clientY;
+    enterTilt(false);
+    triggerWindGust(e.clientX, e.clientY, 1.15);
+  });
+
+  // High-sensitivity Mobile / Touchscreen Support
   pBox.addEventListener('touchstart', (e) => {
-    enterTilt();
-    if (e.touches && e.touches[0]) {
-      handleTiltMove(e.touches[0].clientX, e.touches[0].clientY);
+    lastTouchTs = performance.now();
+    const t = e.touches && e.touches[0];
+    if (t) {
+      lastClientX = t.clientX;
+      lastClientY = t.clientY;
+      enterTilt(true);
+      const onAction = e.target && e.target.closest && e.target.closest('a, button');
+      triggerWindGust(t.clientX, t.clientY, onAction ? 0.55 : 1.45);
+    } else {
+      enterTilt(true);
     }
   }, { passive: true });
 
   pBox.addEventListener('touchmove', (e) => {
-    if (e.touches && e.touches[0]) {
-      handleTiltMove(e.touches[0].clientX, e.touches[0].clientY);
+    lastTouchTs = performance.now();
+    const t = e.touches && e.touches[0];
+    if (t) {
+      if (!isHovered) enterTilt(true);
+      handleTiltMove(t.clientX, t.clientY, true);
     }
   }, { passive: true });
 
-  pBox.addEventListener('touchend', leaveTilt, { passive: true });
-  pBox.addEventListener('touchcancel', leaveTilt, { passive: true });
+  pBox.addEventListener('touchend', () => {
+    lastTouchTs = performance.now();
+    leaveTilt(true);
+  }, { passive: true });
+  pBox.addEventListener('touchcancel', () => {
+    lastTouchTs = performance.now();
+    leaveTilt(true);
+  }, { passive: true });
 }
 
 function start() {
@@ -7656,13 +8527,21 @@ function start() {
       updateStairGlyphUniforms(WORLD.stairPrint.uniforms, 0);
     }
     $$('[data-rv], .mask-line').forEach(e => e.classList.add('rv-in'));
+    if (HERO_EXIT) { HERO_EXIT.syncMetrics(); HERO_EXIT.apply(true); }
+    if (SCROLL_PARTICLES) { SCROLL_PARTICLES.clearParticles(); SCROLL_PARTICLES.apply(true); }
     preEl.classList.add('done');
   } else {
     preEl.classList.add('done');
     document.body.classList.remove('is-locked');
     measure();
     layoutWord();
-    setTimeout(measure, 120);
+    if (HERO_EXIT) { HERO_EXIT.syncMetrics(); HERO_EXIT.apply(true); }
+    if (SCROLL_PARTICLES) { SCROLL_PARTICLES.clearParticles(); SCROLL_PARTICLES.apply(true); }
+    setTimeout(() => {
+      measure();
+      if (HERO_EXIT) { HERO_EXIT.syncMetrics(); HERO_EXIT.apply(true); }
+      if (SCROLL_PARTICLES) SCROLL_PARTICLES.apply(true);
+    }, 120);
     $('#hero').querySelectorAll('[data-rv], .mask-line').forEach((e, i) => {
       const delay = e.id === 'portraitBox' ? 30 : 30 + i * 60;
       setTimeout(() => e.classList.add('rv-in'), REDUCE ? 0 : delay);
@@ -7673,7 +8552,12 @@ function start() {
   queue();
   /* Defer cloth hydration so it never sits on the critical boot path */
   scheduleCardCloth();
-  window.__kage = window.__secret = { RIG: RIG, WORLD: WORLD, WORD: WORD, CAM: CAM, POST: POST, renderer: renderer, scene: scene, camera: camera, anchors: () => anchors };
+  window.__kage = window.__secret = {
+    RIG: RIG, WORLD: WORLD, WORD: WORD, CAM: CAM, POST: POST,
+    renderer: renderer, scene: scene, camera: camera, anchors: () => anchors,
+    scrollParticles: SCROLL_PARTICLES,
+    refreshScrollParticles: () => { if (SCROLL_PARTICLES) SCROLL_PARTICLES.refresh(); }
+  };
   try {
     initPortraitInteractive();
   } catch(e) {
