@@ -25,7 +25,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^(.*)$ $1.html [NC,L]
 </IfModule>
 
-# 3. Security Headers (matching netlify.toml)
+# 3. Security Headers
 <IfModule mod_headers.c>
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set X-Content-Type-Options "nosniff"

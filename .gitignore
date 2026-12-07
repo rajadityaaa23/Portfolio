@@ -9,12 +9,8 @@ out/
 build/
 dist/
 *.tsbuildinfo
-_backup_legacy_portfolio/
 scratch/
 *.zip
-.agents/
-AGENTS.md
-CLAUDE.md
 
 
 # Environment Variables & Local Secrets
