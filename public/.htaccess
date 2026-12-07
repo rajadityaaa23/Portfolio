@@ -14,6 +14,11 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP_HOST} !^127\.0\.0\.1(:[0-9]+)?$ [NC]
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Block direct HTTP access to cron scripts, SQL schema, config files, and sync lock
+  RewriteRule ^cron/ - [F,L]
+  RewriteRule ^api/(\.heatmap-config\.php|schema\.sql|heatmap-config\.example\.php)$ - [F,L]
+  RewriteRule ^data/\.sync\.lock$ - [F,L]
+
   # Redirect clean URLs to .html files if they exist
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}\.html -f

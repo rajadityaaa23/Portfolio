@@ -862,6 +862,182 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   .incubator-card{ padding:22px 18px; }
 }
 
+/* ============================================================= universal coding heatmap */
+#activity::before{
+  background:radial-gradient(88% 60% at 50% 48%, rgba(4,7,10,.30), rgba(4,7,10,.68) 58%, rgba(4,7,10,.90) 84%, rgba(4,7,10,0));
+}
+.hm-head{
+  max-width:1080px; margin:0 auto; text-align:center;
+}
+.hm-head h2{
+  font-size:clamp(30px, 4.4vw, 58px); line-height:1.06; letter-spacing:-.02em;
+}
+.hm-head p.body-lg{
+  max-width:60ch; margin:16px auto 0;
+}
+.heatmap-panel{
+  margin-top:34px; background:rgba(12,16,22,.88); border:1px solid var(--line-soft);
+  border-radius:16px; padding:clamp(22px, 3vw, 34px);
+  max-width:1080px; width:100%; margin-left:auto; margin-right:auto;
+  position:relative; overflow:hidden; text-align:left;
+}
+.heatmap-panel::after{
+  content:''; position:absolute; top:-90px; left:-90px; width:240px; height:240px;
+  background:radial-gradient(circle, rgba(245,158,11,.12), transparent 70%); pointer-events:none;
+}
+.hm-top{
+  display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.hm-title-wrap{
+  display:flex; flex-direction:column; gap:5px;
+}
+.hm-live-pill{
+  display:inline-flex; align-items:center; gap:7px; font-size:10px; font-weight:600;
+  letter-spacing:.18em; text-transform:uppercase; color:#ff8a70;
+}
+.hm-card-title{
+  margin:0; font-size:clamp(18px, 1.9vw, 24px); font-weight:500; color:var(--bone); letter-spacing:-.01em;
+}
+.hm-controls-right{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.hm-range-select{
+  appearance:none; -webkit-appearance:none;
+  background:rgba(223,231,224,.06); border:1px solid var(--line);
+  color:var(--bone); border-radius:8px; padding:7px 28px 7px 12px;
+  font-size:12px; font-weight:500; font-family:inherit; letter-spacing:.04em;
+  cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' stroke='%23dfe7e0' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 9px center;
+}
+.hm-range-select option{
+  background:#0a0e14; color:#dfe7e0;
+}
+.hm-tabs{
+  display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;
+}
+.hm-tab{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:8px 13px; border-radius:999px;
+  background:rgba(255,255,255,.03); border:1px solid var(--line-soft);
+  color:#aab4ad; font-size:11.5px; font-weight:500; font-family:inherit;
+  letter-spacing:.05em; cursor:pointer;
+  transition:transform .2s var(--ease-out), opacity .2s ease;
+}
+.hm-tab:hover{
+  transform:translate3d(0,-1px,0); color:var(--bone);
+  border-color:rgba(223,231,224,.28);
+}
+.hm-tab.is-active{
+  background:rgba(224,35,28,.16); border-color:rgba(255,90,60,.52);
+  color:#fffdf0;
+}
+.hm-tab-dot{
+  width:7px; height:7px; border-radius:50%; background:currentColor; opacity:.75;
+}
+.hm-tab-count{
+  font-size:10.5px; font-family:ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  padding:1px 6px; border-radius:999px; background:rgba(223,231,224,.08); color:#dfe7e0;
+}
+.hm-tab.is-active .hm-tab-count{
+  background:rgba(245,158,11,.22); color:#fef08a;
+}
+.hm-kpis{
+  display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin-bottom:20px;
+}
+.hm-kpi{
+  background:rgba(255,255,255,.025); border:1px solid var(--line-soft);
+  border-radius:10px; padding:12px 14px;
+}
+.hm-kpi-label{
+  display:block; font-size:10px; font-weight:500; letter-spacing:.14em;
+  text-transform:uppercase; color:#8e9992; margin-bottom:4px;
+}
+.hm-kpi-val{
+  display:block; font-size:clamp(18px, 2vw, 24px); font-weight:600;
+  color:var(--bone); font-variant-numeric:tabular-nums; letter-spacing:-.01em;
+}
+.hm-kpi-sub{
+  display:block; font-size:11px; color:#9aa69e; margin-top:2px;
+}
+.hm-scroll{
+  width:100%; overflow-x:auto; overflow-y:hidden; padding-bottom:6px;
+  scrollbar-width:thin; scrollbar-color:rgba(223,231,224,.22) transparent;
+}
+.hm-board{
+  min-width:748px; display:flex; flex-direction:column; gap:6px;
+}
+.hm-months-row{
+  display:grid; grid-template-columns:30px 1fr; gap:6px; align-items:end;
+}
+.hm-months{
+  display:grid; grid-template-columns:repeat(53, minmax(11px, 1fr)); gap:3.5px;
+  font-size:10px; color:#8e9992; letter-spacing:.06em;
+}
+.hm-month-label{
+  white-space:nowrap; overflow:visible;
+}
+.hm-body-row{
+  display:grid; grid-template-columns:30px 1fr; gap:6px; align-items:stretch;
+}
+.hm-weekdays{
+  display:grid; grid-template-rows:repeat(7, 1fr); gap:3.5px;
+  font-size:9.5px; color:#8e9992; align-items:center; line-height:1;
+}
+.hm-grid{
+  display:grid; grid-template-columns:repeat(53, minmax(11px, 1fr));
+  grid-template-rows:repeat(7, 1fr); grid-auto-flow:column; gap:3.5px;
+}
+.hm-cell{
+  display:block; width:100%; aspect-ratio:1 / 1; min-width:11px; min-height:11px;
+  border-radius:3px; border:1px solid rgba(223,231,224,.06);
+  background:rgba(223,231,224,.045); cursor:pointer;
+  transition:transform .16s var(--ease-out), opacity .16s ease;
+}
+.hm-cell:hover{
+  transform:scale(1.25); opacity:1;
+}
+.hm-cell.is-selected{
+  outline:1.5px solid #fef08a; outline-offset:1px;
+}
+.hm-cell[data-level="0"]{ background:rgba(223,231,224,.045); border-color:rgba(223,231,224,.06); }
+.hm-cell[data-level="1"]{ background:rgba(224,35,28,.34); border-color:rgba(224,35,28,.45); }
+.hm-cell[data-level="2"]{ background:rgba(224,35,28,.64); border-color:rgba(255,90,60,.62); }
+.hm-cell[data-level="3"]{ background:rgba(255,90,60,.88); border-color:rgba(255,140,92,.78); }
+.hm-cell[data-level="4"]{ background:#f59e0b; border-color:#fef08a; }
+.hm-footer{
+  display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+  margin-top:14px; padding-top:14px; border-top:1px solid var(--line-soft);
+}
+.hm-inspector{
+  font-size:12px; color:#dfe7e0; line-height:1.45; min-height:18px;
+}
+.hm-inspector b{
+  color:#fef08a; font-weight:600;
+}
+.hm-legend-wrap{
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+}
+.hm-legend{
+  display:inline-flex; align-items:center; gap:5px; font-size:10.5px; color:#8e9992;
+}
+.hm-legend .hm-cell{
+  width:11px; height:11px; min-width:11px; min-height:11px; cursor:default;
+}
+.hm-legend .hm-cell:hover{ transform:none; }
+.hm-ext-link{
+  font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+  color:#ff8a70; text-decoration:none;
+  transition:transform .2s var(--ease-out), opacity .2s ease;
+}
+.hm-ext-link:hover{ color:#fef08a; transform:translate3d(2px,0,0); opacity:1; }
+@media (max-width:820px){
+  .heatmap-panel{ padding:20px 16px; }
+  .hm-kpis{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .hm-top{ align-items:flex-start; }
+}
+
 @keyframes cue{ 0%{transform:scaleX(0)} 42%{transform:scaleX(1)} 100%{transform:scaleX(1) translateX(100%)} }
 
 /* ============================================================= sections */
@@ -2852,6 +3028,111 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   </div>
 </section>
 
+<!-- ============================================================ 04.5 coding activity heat map -->
+<section class="sec" id="activity" aria-labelledby="hmHeading">
+  <div class="sec-head" data-rv="fade">
+    <span class="k"><b>04.5</b> — Cross-Platform Coding Activity</span><span class="rule"></span><span class="k">Live Heat Map</span>
+  </div>
+  <div class="hm-head">
+    <h2 class="display" id="hmHeading" data-rv="up">Universal Activity Heat Map</h2>
+    <p class="body-lg" data-rv="up">Synchronized daily commit and competitive coding cadence across GitHub, LeetCode, Codeforces, CodeChef, and HackerRank—combined into one unified timeline or inspected per platform.</p>
+  </div>
+
+  <div class="heatmap-panel" data-rv="up">
+    <div class="hm-top">
+      <div class="hm-title-wrap">
+        <div class="hm-live-pill">
+          <span class="incubator-dot"></span>
+          <span id="hmSyncStatus">Auto-Sync Active · Baseline Snapshot</span>
+        </div>
+        <h3 class="hm-card-title" id="hmPanelTitle">Overall Activity Across 5 Platforms</h3>
+      </div>
+      <div class="hm-controls-right">
+        <select id="hmRangeSelect" class="hm-range-select" aria-label="Select activity timeframe">
+          <option value="rolling">Last 12 Months</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="hm-tabs" id="hmTabs" role="tablist" aria-label="Filter heat map by coding platform">
+      <button type="button" class="hm-tab is-active" role="tab" aria-selected="true" data-hm-tab="overall">
+        <span class="hm-tab-dot"></span><span>Overall</span><span class="hm-tab-count" data-hm-count="overall">0</span>
+      </button>
+      <button type="button" class="hm-tab" role="tab" aria-selected="false" data-hm-tab="github">
+        <span class="hm-tab-dot"></span><span>GitHub</span><span class="hm-tab-count" data-hm-count="github">0</span>
+      </button>
+      <button type="button" class="hm-tab" role="tab" aria-selected="false" data-hm-tab="leetcode">
+        <span class="hm-tab-dot"></span><span>LeetCode</span><span class="hm-tab-count" data-hm-count="leetcode">0</span>
+      </button>
+      <button type="button" class="hm-tab" role="tab" aria-selected="false" data-hm-tab="codeforces">
+        <span class="hm-tab-dot"></span><span>Codeforces</span><span class="hm-tab-count" data-hm-count="codeforces">0</span>
+      </button>
+      <button type="button" class="hm-tab" role="tab" aria-selected="false" data-hm-tab="codechef">
+        <span class="hm-tab-dot"></span><span>CodeChef</span><span class="hm-tab-count" data-hm-count="codechef">0</span>
+      </button>
+      <button type="button" class="hm-tab" role="tab" aria-selected="false" data-hm-tab="hackerrank">
+        <span class="hm-tab-dot"></span><span>HackerRank</span><span class="hm-tab-count" data-hm-count="hackerrank">0</span>
+      </button>
+    </div>
+
+    <div class="hm-kpis">
+      <div class="hm-kpi">
+        <span class="hm-kpi-label">Total Activity</span>
+        <b class="hm-kpi-val" id="hmKpiTotal">0</b>
+        <span class="hm-kpi-sub" id="hmKpiUnit">combined events</span>
+      </div>
+      <div class="hm-kpi">
+        <span class="hm-kpi-label">Active Days</span>
+        <b class="hm-kpi-val" id="hmKpiDays">0</b>
+        <span class="hm-kpi-sub" id="hmKpiWindow">in selected window</span>
+      </div>
+      <div class="hm-kpi">
+        <span class="hm-kpi-label">Current Streak</span>
+        <b class="hm-kpi-val" id="hmKpiStreak">0d</b>
+        <span class="hm-kpi-sub">consecutive days</span>
+      </div>
+      <div class="hm-kpi">
+        <span class="hm-kpi-label">Longest Streak</span>
+        <b class="hm-kpi-val" id="hmKpiBest">0d</b>
+        <span class="hm-kpi-sub" id="hmKpiPeak">peak day: 0</span>
+      </div>
+    </div>
+
+    <div class="hm-scroll">
+      <div class="hm-board">
+        <div class="hm-months-row" aria-hidden="true">
+          <span></span>
+          <div class="hm-months" id="hmMonths"></div>
+        </div>
+        <div class="hm-body-row">
+          <div class="hm-weekdays" aria-hidden="true">
+            <span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span>
+          </div>
+          <div class="hm-grid" id="hmGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hm-footer">
+      <div class="hm-inspector" id="hmInspector" aria-live="polite">
+        Loading cross-platform coding activity timeline...
+      </div>
+      <div class="hm-legend-wrap">
+        <a id="hmProfileLink" class="hm-ext-link" href="https://github.com/rajadityaaa23" target="_blank" rel="noopener noreferrer">View GitHub Profile ↗</a>
+        <div class="hm-legend" aria-hidden="true">
+          <span>Less</span>
+          <i class="hm-cell" data-level="0"></i>
+          <i class="hm-cell" data-level="1"></i>
+          <i class="hm-cell" data-level="2"></i>
+          <i class="hm-cell" data-level="3"></i>
+          <i class="hm-cell" data-level="4"></i>
+          <span>More</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============================================================ 05 contact -->
 <section class="sec" id="contact" data-cam="5">
   <div class="eyebrow" data-rv="fade">Chapter 05 — Contact &amp; Connect</div>
@@ -2991,6 +3272,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
       <li><a href="#pathways">02 // Technical Skills</a></li>
       <li><a href="#lessons">03 // Azure Certifications</a></li>
       <li><a href="#eternity">04 // Projects &amp; Repos</a></li>
+      <li><a href="#activity">04.5 // Activity Heat Map</a></li>
       <li><a href="#contact">05 // Contact &amp; Connect</a></li>
     </ul></div>
     <div><h3>Coding Profiles</h3><ul>
@@ -6782,7 +7064,7 @@ function applyCamera() {
 /* ============================================== 9 · scroll ↔ chapters */
 const SECS = [].slice.call(document.querySelectorAll('[data-cam]'));
 let anchors = [], maxScroll = 1, activeSec = 0;
-let SCROLL_PARTICLES = null, HERO_EXIT = null;
+let SCROLL_PARTICLES = null, HERO_EXIT = null, HEAT_MAP = null;
 function measure() {
   const isLocked = document.body.classList.contains('is-locked');
   const scrollH = document.documentElement.scrollHeight;
@@ -6971,6 +7253,9 @@ function wireScrollParticles() {
     '#eternity .incubator-top',
     '#eternity .projects-grid .project-card',
     '#eternity .incubator-card > div:not(.incubator-top):not(.projects-grid)',
+    '#activity .sec-head',
+    '#activity .hm-head h2, #activity .hm-head p',
+    '#activity .heatmap-panel',
     '#contact > .eyebrow, #contact > h2.display, #contact > p.body-lg',
     '#contact .contact-grid .contact-card',
     'footer.foot .foot-brand',
@@ -8073,10 +8358,433 @@ function wireAnimationCulling() {
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => e.target.classList.toggle('is-offscreen', !e.isIntersecting));
   }, { rootMargin: '100px 0px' });
-  const targets = ['.mask-name', '.portrait-box', '.cards', '.incubator-card', '.hero-cue'];
+  const targets = ['.mask-name', '.portrait-box', '.cards', '.incubator-card', '.heatmap-panel', '.hero-cue'];
   targets.forEach(sel => {
     document.querySelectorAll(sel).forEach(el => io.observe(el));
   });
+}
+
+function wireHeatMap() {
+  const panel = document.querySelector('#activity .heatmap-panel');
+  const grid = document.getElementById('hmGrid');
+  const monthsEl = document.getElementById('hmMonths');
+  const tabsWrap = document.getElementById('hmTabs');
+  const rangeSel = document.getElementById('hmRangeSelect');
+  const titleEl = document.getElementById('hmPanelTitle');
+  const syncEl = document.getElementById('hmSyncStatus');
+  const totalEl = document.getElementById('hmKpiTotal');
+  const unitEl = document.getElementById('hmKpiUnit');
+  const daysEl = document.getElementById('hmKpiDays');
+  const winEl = document.getElementById('hmKpiWindow');
+  const streakEl = document.getElementById('hmKpiStreak');
+  const bestEl = document.getElementById('hmKpiBest');
+  const peakEl = document.getElementById('hmKpiPeak');
+  const inspectorEl = document.getElementById('hmInspector');
+  const linkEl = document.getElementById('hmProfileLink');
+  if (!panel || !grid || !monthsEl || !tabsWrap || !rangeSel) return null;
+
+  const ORDER = ['github', 'leetcode', 'codeforces', 'codechef', 'hackerrank'];
+  const DEFAULT_META = {
+    github:     { label: 'GitHub',     unit: 'contributions', url: 'https://github.com/rajadityaaa23',                 days: {} },
+    leetcode:   { label: 'LeetCode',   unit: 'submissions',   url: 'https://leetcode.com/u/rajadityaaa23/',           days: {} },
+    codeforces: { label: 'Codeforces', unit: 'submissions',   url: 'https://codeforces.com/profile/23rajaditya',      days: {} },
+    codechef:   { label: 'CodeChef',   unit: 'submissions',   url: 'https://www.codechef.com/users/rajadityaaa23',    days: {} },
+    hackerrank: { label: 'HackerRank', unit: 'submissions',   url: 'https://www.hackerrank.com/profile/rajadityaaa23',days: {} }
+  };
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  const istToday = () => {
+    try {
+      const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      if (/^\d{4}-\d{2}-\d{2}$/.test(fmt)) return fmt;
+    } catch (e) {}
+    return new Date().toISOString().slice(0, 10);
+  };
+  const parseUtc = iso => {
+    const p = iso.split('-');
+    return Date.UTC(+p[0], +p[1] - 1, +p[2]);
+  };
+  const fmtIso = ms => new Date(ms).toISOString().slice(0, 10);
+  const addDaysIso = (iso, n) => fmtIso(parseUtc(iso) + n * 86400000);
+  const prettyDate = iso => {
+    const d = new Date(parseUtc(iso));
+    return MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear();
+  };
+
+  let state = {
+    tab: 'overall',
+    range: 'rolling',
+    selectedDate: null,
+    payload: { generatedAt: new Date().toISOString(), syncMode: 'initializing', platforms: DEFAULT_META }
+  };
+
+  const normalizeDayKey = raw => {
+    const m = String(raw || '').trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    return m ? (m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0')) : null;
+  };
+
+  const getPlatforms = () => (state.payload && state.payload.platforms) || DEFAULT_META;
+
+  const getYearsList = () => {
+    const yrs = new Set([istToday().slice(0, 4)]);
+    const plats = getPlatforms();
+    ORDER.forEach(k => {
+      const days = plats[k] && plats[k].days;
+      if (!days) return;
+      Object.keys(days).forEach(d => {
+        if ((Number(days[d]) || 0) > 0 && /^\d{4}/.test(d)) yrs.add(d.slice(0, 4));
+      });
+    });
+    return Array.from(yrs).sort((a, b) => b.localeCompare(a));
+  };
+
+  const getBounds = () => {
+    const today = istToday();
+    if (state.range === 'rolling') {
+      return { start: addDaysIso(today, -364), end: today, label: 'Last 12 Months' };
+    }
+    const yr = state.range;
+    const yrEnd = yr + '-12-31';
+    return { start: yr + '-01-01', end: yrEnd > today ? today : yrEnd, label: 'Year ' + yr };
+  };
+
+  const countMapForTab = (tab, bounds) => {
+    const plats = getPlatforms();
+    const out = {};
+    const keys = tab === 'overall' ? ORDER : [tab];
+    keys.forEach(k => {
+      const days = (plats[k] && plats[k].days) || {};
+      Object.keys(days).forEach(rawD => {
+        const d = normalizeDayKey(rawD);
+        const v = Number(days[rawD]) || 0;
+        if (!d || v <= 0) return;
+        if (bounds && (d < bounds.start || d > bounds.end)) return;
+        out[d] = (out[d] || 0) + v;
+      });
+    });
+    return out;
+  };
+
+  const levelFor = (val, peak) => {
+    if (!val || val <= 0) return 0;
+    const denom = Math.max(4, peak);
+    const ratio = val / denom;
+    if (val === 1 && denom > 3) return 1;
+    if (ratio <= 0.25) return 1;
+    if (ratio <= 0.50) return 2;
+    if (ratio <= 0.75) return 3;
+    return 4;
+  };
+
+  const renderInspector = iso => {
+    if (!inspectorEl || !iso) return;
+    const plats = getPlatforms();
+    const dateLabel = prettyDate(iso);
+    if (state.tab === 'overall') {
+      let total = 0;
+      const parts = [];
+      ORDER.forEach(k => {
+        const val = Number((plats[k] && plats[k].days && plats[k].days[iso]) || 0);
+        if (val > 0) {
+          total += val;
+          parts.push((plats[k].label || k) + ': ' + val);
+        }
+      });
+      if (total <= 0) {
+        inspectorEl.innerHTML = '<b>' + dateLabel + '</b> — 0 recorded activities across all platforms.';
+      } else {
+        const word = total === 1 ? 'activity' : 'activities';
+        inspectorEl.innerHTML = '<b>' + dateLabel + '</b> — <b>' + total + ' ' + word + '</b> (' + parts.join(' · ') + ')';
+      }
+    } else {
+      const info = plats[state.tab] || DEFAULT_META[state.tab];
+      const val = Number((info && info.days && info.days[iso]) || 0);
+      const unitRaw = (info && info.unit) || 'activities';
+      const unit = val === 1 ? unitRaw.replace(/s$/, '') : unitRaw;
+      inspectorEl.innerHTML = '<b>' + dateLabel + '</b> — <b>' + val + ' ' + unit + '</b> on ' + (info.label || state.tab);
+    }
+  };
+
+  const syncRanges = () => {
+    const yrs = getYearsList();
+    const curVal = state.range;
+    rangeSel.innerHTML = '';
+    const optRoll = document.createElement('option');
+    optRoll.value = 'rolling';
+    optRoll.textContent = 'Last 12 Months';
+    rangeSel.appendChild(optRoll);
+    yrs.forEach(yr => {
+      const o = document.createElement('option');
+      o.value = yr;
+      o.textContent = yr;
+      rangeSel.appendChild(o);
+    });
+    rangeSel.value = (curVal === 'rolling' || yrs.indexOf(curVal) !== -1) ? curVal : 'rolling';
+    state.range = rangeSel.value;
+  };
+
+  const render = () => {
+    const plats = getPlatforms();
+    const bounds = getBounds();
+    const today = istToday();
+
+    // Update tab badges for current window
+    const overallTotals = countMapForTab('overall', bounds);
+    let overallSum = 0;
+    Object.keys(overallTotals).forEach(d => { overallSum += overallTotals[d]; });
+    const badgeOverall = tabsWrap.querySelector('[data-hm-count="overall"]');
+    if (badgeOverall) badgeOverall.textContent = String(overallSum);
+
+    ORDER.forEach(k => {
+      const m = countMapForTab(k, bounds);
+      let s = 0;
+      Object.keys(m).forEach(d => { s += m[d]; });
+      const b = tabsWrap.querySelector('[data-hm-count="' + k + '"]');
+      if (b) b.textContent = String(s);
+    });
+
+    // Update tab active states
+    tabsWrap.querySelectorAll('.hm-tab').forEach(btn => {
+      const active = btn.dataset.hmTab === state.tab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    // Header + external profile link
+    const curMeta = state.tab === 'overall' ? null : (plats[state.tab] || DEFAULT_META[state.tab]);
+    if (titleEl) {
+      titleEl.textContent = state.tab === 'overall'
+        ? 'Overall Activity Across 5 Platforms (' + bounds.label + ')'
+        : ((curMeta.label || state.tab) + ' Activity — @' + (curMeta.handle || 'rajadityaaa23'));
+    }
+    if (linkEl) {
+      if (curMeta && curMeta.url) {
+        linkEl.href = curMeta.url;
+        linkEl.textContent = 'View ' + (curMeta.label || state.tab) + ' Profile ↗';
+      } else {
+        linkEl.href = 'https://github.com/rajadityaaa23';
+        linkEl.textContent = 'View GitHub Profile ↗';
+      }
+    }
+    if (syncEl && state.payload) {
+      const modeMap = {
+        'mysql+cron': 'Live cPanel DB Sync',
+        'json-cache': 'Live Server Cache Sync',
+        'baseline-snapshot': 'Baseline Snapshot Ready',
+        'initializing': 'Loading Activity Timeline'
+      };
+      const label = modeMap[state.payload.syncMode] || 'Auto-Synced';
+      const stamp = state.payload.generatedAt ? (' · ' + state.payload.generatedAt.slice(0, 10)) : '';
+      syncEl.textContent = label + stamp;
+    }
+
+    // Active map + KPI stats
+    const dayMap = state.tab === 'overall' ? overallTotals : countMapForTab(state.tab, bounds);
+    let total = 0, activeDays = 0, peakCount = 0, peakDate = bounds.end;
+    let bestStreak = 0, runStreak = 0;
+    const totalSpanDays = Math.round((parseUtc(bounds.end) - parseUtc(bounds.start)) / 86400000);
+    for (let i = 0; i <= totalSpanDays; i++) {
+      const d = addDaysIso(bounds.start, i);
+      const c = dayMap[d] || 0;
+      total += c;
+      if (c > 0) {
+        activeDays++;
+        runStreak++;
+        if (runStreak > bestStreak) bestStreak = runStreak;
+        if (c > peakCount) { peakCount = c; peakDate = d; }
+      } else {
+        runStreak = 0;
+      }
+    }
+
+    let curStreak = 0;
+    if (state.range === 'rolling' || bounds.end === today) {
+      let cursor = today;
+      if ((dayMap[cursor] || 0) === 0) cursor = addDaysIso(today, -1);
+      while (cursor >= bounds.start && (dayMap[cursor] || 0) > 0) {
+        curStreak++;
+        cursor = addDaysIso(cursor, -1);
+      }
+    }
+
+    if (totalEl) totalEl.textContent = String(total);
+    if (unitEl) unitEl.textContent = state.tab === 'overall' ? 'combined events' : ((curMeta && curMeta.unit) || 'events');
+    if (daysEl) daysEl.textContent = String(activeDays);
+    if (winEl) winEl.textContent = bounds.label;
+    if (streakEl) streakEl.textContent = curStreak + 'd';
+    if (bestEl) bestEl.textContent = bestStreak + 'd';
+    if (peakEl) peakEl.textContent = peakCount > 0 ? ('peak: ' + peakCount + ' (' + prettyDate(peakDate).replace(/,\s*\d{4}$/, '') + ')') : 'peak day: 0';
+
+    // Calendar grid columns (Sunday..Saturday)
+    const startMs = parseUtc(bounds.start);
+    const startDow = new Date(startMs).getUTCDay();
+    const gridStart = fmtIso(startMs - startDow * 86400000);
+    const endMs = parseUtc(bounds.end);
+    const endDow = new Date(endMs).getUTCDay();
+    const gridEnd = fmtIso(endMs + (6 - endDow) * 86400000);
+    const numWeeks = Math.max(1, Math.round((parseUtc(gridEnd) - parseUtc(gridStart)) / (7 * 86400000)) + 1);
+
+    monthsEl.style.gridTemplateColumns = 'repeat(' + numWeeks + ', minmax(11px, 1fr))';
+    grid.style.gridTemplateColumns = 'repeat(' + numWeeks + ', minmax(11px, 1fr))';
+
+    const selected = (state.selectedDate && state.selectedDate >= bounds.start && state.selectedDate <= bounds.end)
+      ? state.selectedDate
+      : (peakCount > 0 ? peakDate : bounds.end);
+    state.selectedDate = selected;
+
+    const frag = document.createDocumentFragment();
+    const mFrag = document.createDocumentFragment();
+    let lastMonth = -1;
+    let cursorMs = parseUtc(gridStart);
+    for (let w = 0; w < numWeeks; w++) {
+      let colMonth = null;
+      for (let r = 0; r < 7; r++) {
+        const dIso = fmtIso(cursorMs);
+        cursorMs += 86400000;
+        const inRange = dIso >= bounds.start && dIso <= bounds.end;
+        if (inRange && colMonth === null) {
+          const dt = new Date(parseUtc(dIso));
+          if (dt.getUTCDate() <= 7 || (w === 0 && r === startDow)) {
+            colMonth = dt.getUTCMonth();
+          }
+        }
+        const cell = document.createElement('span');
+        cell.className = 'hm-cell';
+        if (!inRange) {
+          cell.style.visibility = 'hidden';
+          cell.style.pointerEvents = 'none';
+          cell.setAttribute('data-level', '0');
+        } else {
+          const count = dayMap[dIso] || 0;
+          cell.setAttribute('data-level', String(levelFor(count, peakCount)));
+          cell.setAttribute('data-d', dIso);
+          if (dIso === selected) cell.classList.add('is-selected');
+        }
+        frag.appendChild(cell);
+      }
+      if (colMonth !== null && colMonth !== lastMonth) {
+        lastMonth = colMonth;
+        const mLabel = document.createElement('span');
+        mLabel.className = 'hm-month-label';
+        mLabel.style.gridColumnStart = String(w + 1);
+        mLabel.textContent = MONTHS[colMonth];
+        mFrag.appendChild(mLabel);
+      }
+    }
+    monthsEl.innerHTML = '';
+    monthsEl.appendChild(mFrag);
+    grid.innerHTML = '';
+    grid.appendChild(frag);
+    renderInspector(selected);
+  };
+
+  const applyPayload = data => {
+    if (!data || !data.platforms) return;
+    const normalized = {};
+    ORDER.forEach(k => {
+      const src = data.platforms[k] || {};
+      const base = DEFAULT_META[k];
+      const days = {};
+      if (src.days && typeof src.days === 'object') {
+        Object.keys(src.days).forEach(rawD => {
+          const d = normalizeDayKey(rawD);
+          const v = Number(src.days[rawD]) || 0;
+          if (d && v > 0) days[d] = v;
+        });
+      }
+      normalized[k] = {
+        label: src.label || base.label,
+        unit: src.unit || base.unit,
+        handle: src.handle || base.handle,
+        url: src.url || base.url,
+        ok: src.ok !== false,
+        syncedAt: src.syncedAt || data.generatedAt || null,
+        days
+      };
+    });
+    state.payload = {
+      generatedAt: data.generatedAt || new Date().toISOString(),
+      syncMode: data.syncMode || 'api',
+      platforms: normalized
+    };
+    state.selectedDate = null;
+    syncRanges();
+    render();
+    requestAnimationFrame(() => {
+      const scrollBox = grid.closest('.hm-scroll');
+      if (scrollBox && scrollBox.scrollWidth > scrollBox.clientWidth) {
+        scrollBox.scrollLeft = scrollBox.scrollWidth;
+      }
+    });
+    if (window.measure) window.measure();
+    if (window.__kage && window.__kage.refreshScrollParticles) window.__kage.refreshScrollParticles();
+  };
+
+  tabsWrap.addEventListener('click', e => {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-hm-tab]') : null;
+    if (!btn) return;
+    const nextTab = btn.dataset.hmTab;
+    if (!nextTab || nextTab === state.tab) return;
+    state.tab = nextTab;
+    state.selectedDate = null;
+    render();
+  });
+
+  rangeSel.addEventListener('change', () => {
+    state.range = rangeSel.value || 'rolling';
+    state.selectedDate = null;
+    render();
+  });
+
+  const selectCell = el => {
+    const d = el && el.getAttribute && el.getAttribute('data-d');
+    if (!d) return;
+    const prev = grid.querySelector('.hm-cell.is-selected');
+    if (prev && prev !== el) prev.classList.remove('is-selected');
+    el.classList.add('is-selected');
+    state.selectedDate = d;
+    renderInspector(d);
+  };
+  grid.addEventListener('pointerover', e => {
+    if (e.pointerType === 'touch') return;
+    const cell = e.target && e.target.closest ? e.target.closest('.hm-cell[data-d]') : null;
+    if (cell) selectCell(cell);
+  });
+  grid.addEventListener('click', e => {
+    const cell = e.target && e.target.closest ? e.target.closest('.hm-cell[data-d]') : null;
+    if (cell) selectCell(cell);
+  });
+
+  // Initial synchronous calendar paint (ensures zero layout shift & active DOM rules on boot)
+  syncRanges();
+  render();
+
+  // Async live sync: cPanel PHP/MySQL on rajadityaaa23.dev, local fallback + CORS live refresh on Vercel
+  const apiOverride = Q.get('heatmapApi');
+  const host = (location && location.hostname) || '';
+  const onOwnHost = /(^|\.)rajadityaaa23\.dev$/i.test(host);
+  const onVercel = /\.vercel\.app$/i.test(host);
+  const fetchJson = url => fetch(url).then(r => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))));
+
+  if (apiOverride) {
+    fetchJson(apiOverride).then(applyPayload).catch(() => fetchJson('/data/heatmap-fallback.json').then(applyPayload).catch(() => {}));
+  } else if (onOwnHost) {
+    fetchJson('/api/heatmap.php').then(applyPayload).catch(() => fetchJson('/data/heatmap-fallback.json').then(applyPayload).catch(() => {}));
+  } else {
+    fetchJson('/data/heatmap-fallback.json').then(data => {
+      applyPayload(data);
+      if (onVercel) {
+        fetchJson('https://rajadityaaa23.dev/api/heatmap.php').then(applyPayload).catch(() => {});
+      }
+    }).catch(() => {});
+  }
+
+  return {
+    setPlatform: t => { if (t === 'overall' || ORDER.indexOf(t) !== -1) { state.tab = t; state.selectedDate = null; render(); } },
+    setRange: r => { state.range = String(r || 'rolling'); syncRanges(); state.selectedDate = null; render(); },
+    applyPayload: applyPayload,
+    getState: () => ({ tab: state.tab, range: state.range, selectedDate: state.selectedDate, syncMode: state.payload.syncMode })
+  };
 }
 
 function boot() {
@@ -8087,6 +8795,7 @@ function boot() {
   HERO_EXIT = wireHeroExit();
   wireFocus(); wirePointerParallax();
   wireAnimationCulling();
+  HEAT_MAP = wireHeatMap();
   try { initPortraitInteractive(); } catch(e) {}
   document.body.classList.add('is-locked');
 
@@ -8165,6 +8874,7 @@ function fallback(err) {
     fallback: true,
     error: String(err && err.message || err),
     scrollParticles: SCROLL_PARTICLES,
+    heatMap: HEAT_MAP,
     refreshScrollParticles: () => { if (SCROLL_PARTICLES) SCROLL_PARTICLES.refresh(); }
   };
   try { initPortraitInteractive(); } catch(e) {}
@@ -8556,6 +9266,7 @@ function start() {
     RIG: RIG, WORLD: WORLD, WORD: WORD, CAM: CAM, POST: POST,
     renderer: renderer, scene: scene, camera: camera, anchors: () => anchors,
     scrollParticles: SCROLL_PARTICLES,
+    heatMap: HEAT_MAP,
     refreshScrollParticles: () => { if (SCROLL_PARTICLES) SCROLL_PARTICLES.refresh(); }
   };
   try {

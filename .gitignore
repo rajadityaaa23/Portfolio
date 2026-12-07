@@ -17,9 +17,12 @@ AGENTS.md
 CLAUDE.md
 
 
-# Environment Variables
+# Environment Variables & Local Secrets
 .env
 .env*.local
+public/api/.heatmap-config.php
+public/data/.sync.lock
+public/data/heatmap-cache.json
 
 # Logs
 npm-debug.log*
