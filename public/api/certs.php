@@ -32,7 +32,7 @@ $cachePath = isset($cfg['certs_cache_file']) ? $cfg['certs_cache_file'] : '';
 $payload = null;
 if (!$forceRefresh && $cachePath && is_file($cachePath) && is_readable($cachePath)) {
   $decoded = json_decode((string) file_get_contents($cachePath), true);
-  if (is_array($decoded) && isset($decoded['certifications'])) {
+  if (is_array($decoded) && isset($decoded['certifications']) && !empty($decoded['schemaVersion']) && (int) $decoded['schemaVersion'] >= 2) {
     $payload = $decoded;
   }
 }

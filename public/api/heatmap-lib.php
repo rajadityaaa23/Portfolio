@@ -84,6 +84,116 @@ function hm_pdo($cfg) {
   }
 }
 
+function hm_baseline_certs($defaultProfile = 'https://www.linkedin.com/in/rajadityaaa23/details/certifications/') {
+  return array(
+    array(
+      'slug' => 'salesforce-ai-data-cloud-master',
+      'title' => 'Salesforce AI and Data Cloud Master',
+      'issuer' => 'nasscom',
+      'issued_label' => 'Nov 2026',
+      'issued_date' => '2026-11-01',
+      'credential_id' => 'FSP/2026/11/10542463',
+      'verify_url' => '',
+      'linkedin_post_url' => '',
+      'linkedin_embed_urn' => '',
+      'linkedin_profile_url' => $defaultProfile,
+      'pdf_url' => '',
+      'badge_label' => 'Gold · Verified',
+      'sort_order' => 10,
+    ),
+    array(
+      'slug' => 'az-900-azure-fundamentals',
+      'title' => 'AZ-900: Azure Fundamentals',
+      'issuer' => 'Microsoft',
+      'issued_label' => 'Nov 25, 2026',
+      'issued_date' => '2026-11-25',
+      'credential_id' => 'adxr-sF7K',
+      'verify_url' => 'https://learn.microsoft.com/en-us/users/rajadityaaa23/',
+      'linkedin_post_url' => '',
+      'linkedin_embed_urn' => '',
+      'linkedin_profile_url' => $defaultProfile,
+      'pdf_url' => '/AZ-900_ADITYA_RAJ.pdf',
+      'badge_label' => 'Verified',
+      'sort_order' => 20,
+    ),
+    array(
+      'slug' => 'enterprise-design-thinking-co-creator',
+      'title' => 'Enterprise Design Thinking Co-Creator',
+      'issuer' => 'IBM',
+      'issued_label' => 'Nov 19, 2026',
+      'issued_date' => '2026-11-19',
+      'credential_id' => 'c282ae3e-f20b-4e51-8101-33c51ce2389c',
+      'verify_url' => 'https://www.credly.com/badges/c282ae3e-f20b-4e51-8101-33c51ce2389c',
+      'linkedin_post_url' => '',
+      'linkedin_embed_urn' => '',
+      'linkedin_profile_url' => $defaultProfile,
+      'pdf_url' => '/certs/ibm-enterprise-design-thinking-co-creator.pdf',
+      'badge_label' => 'Verified',
+      'sort_order' => 30,
+    ),
+    array(
+      'slug' => 'enterprise-design-thinking-practitioner',
+      'title' => 'Enterprise Design Thinking Practitioner',
+      'issuer' => 'IBM',
+      'issued_label' => 'Nov 18, 2026',
+      'issued_date' => '2026-11-18',
+      'credential_id' => 'ccf7eed9-8bd5-4998-88cc-dc6d1a497e53',
+      'verify_url' => 'https://www.credly.com/badges/ccf7eed9-8bd5-4998-88cc-dc6d1a497e53',
+      'linkedin_post_url' => '',
+      'linkedin_embed_urn' => '',
+      'linkedin_profile_url' => $defaultProfile,
+      'pdf_url' => '/certs/ibm-enterprise-design-thinking-practitioner.pdf',
+      'badge_label' => 'Verified',
+      'sort_order' => 40,
+    ),
+    array(
+      'slug' => 'hackerrank-problem-solving-intermediate',
+      'title' => 'Problem Solving (Intermediate)',
+      'issuer' => 'HackerRank',
+      'issued_label' => 'Nov 17, 2026',
+      'issued_date' => '2026-11-17',
+      'credential_id' => 'A65129533CAC',
+      'verify_url' => 'https://www.hackerrank.com/certificates/a65129533cac',
+      'linkedin_post_url' => '',
+      'linkedin_embed_urn' => '',
+      'linkedin_profile_url' => $defaultProfile,
+      'pdf_url' => '/certs/hackerrank-problem-solving-intermediate.pdf',
+      'badge_label' => 'Verified',
+      'sort_order' => 50,
+    ),
+    array(
+      'slug' => 'hackerrank-problem-solving-basic',
+      'title' => 'Problem Solving (Basic)',
+      'issuer' => 'HackerRank',
+      'issued_label' => 'Nov 17, 2026',
+      'issued_date' => '2026-11-17',
+      'credential_id' => '0983B1D4F9B2',
+      'verify_url' => 'https://www.hackerrank.com/certificates/0983b1d4f9b2',
+      'linkedin_post_url' => '',
+      'linkedin_embed_urn' => '',
+      'linkedin_profile_url' => $defaultProfile,
+      'pdf_url' => '/certs/hackerrank-problem-solving-basic.pdf',
+      'badge_label' => 'Verified',
+      'sort_order' => 60,
+    ),
+    array(
+      'slug' => 'how-to-write-and-publish-a-scientific-paper',
+      'title' => 'How to Write and Publish a Scientific Paper (Project-Centered Course)',
+      'issuer' => 'École Polytechnique',
+      'issued_label' => 'Oct 21, 2026',
+      'issued_date' => '2026-10-21',
+      'credential_id' => 'MFP33RFRMX9R',
+      'verify_url' => 'https://www.coursera.org/account/accomplishments/verify/MFP33RFRMX9R',
+      'linkedin_post_url' => '',
+      'linkedin_embed_urn' => '',
+      'linkedin_profile_url' => $defaultProfile,
+      'pdf_url' => '',
+      'badge_label' => 'Verified',
+      'sort_order' => 70,
+    ),
+  );
+}
+
 function hm_ensure_certs_schema($pdo, $seedDefault = false) {
   static $certsChecked = false;
   if (!$pdo) {
@@ -119,27 +229,39 @@ function hm_ensure_certs_schema($pdo, $seedDefault = false) {
   if ($seedDefault) {
     try {
       $cnt = (int) $pdo->query('SELECT COUNT(*) FROM linkedin_certifications')->fetchColumn();
-      if ($cnt === 0) {
+      $onlyOldAzSeed = false;
+      if ($cnt === 1) {
+        $soleSlug = (string) $pdo->query('SELECT slug FROM linkedin_certifications LIMIT 1')->fetchColumn();
+        $onlyOldAzSeed = ($soleSlug === 'az-900-azure-fundamentals');
+      }
+      if ($cnt === 0 || $onlyOldAzSeed) {
+        if ($onlyOldAzSeed) {
+          $pdo->exec("UPDATE linkedin_certifications SET sort_order = 20 WHERE slug = 'az-900-azure-fundamentals' AND sort_order = 10");
+        }
         $stmt = $pdo->prepare(
           'INSERT IGNORE INTO linkedin_certifications
             (slug, title, issuer, issued_label, issued_date, credential_id, verify_url, linkedin_post_url, linkedin_embed_urn, linkedin_profile_url, pdf_url, badge_label, sort_order, is_published)
            VALUES (:slug, :title, :issuer, :ilabel, :idate, :cid, :vurl, :purl, :eurn, :prof, :pdf, :badge, :sord, 1)'
         );
-        $stmt->execute(array(
-          ':slug' => 'az-900-azure-fundamentals',
-          ':title' => 'AZ-900: Azure Fundamentals',
-          ':issuer' => 'Microsoft',
-          ':ilabel' => 'Nov 25, 2026',
-          ':idate' => '2026-11-25',
-          ':cid' => 'adxr-sF7K',
-          ':vurl' => 'https://learn.microsoft.com/en-us/users/rajadityaaa23/',
-          ':purl' => '',
-          ':eurn' => '',
-          ':prof' => 'https://www.linkedin.com/in/rajadityaaa23/details/certifications/',
-          ':pdf' => '/AZ-900_ADITYA_RAJ.pdf',
-          ':badge' => 'Verified',
-          ':sord' => 10,
-        ));
+        foreach (hm_baseline_certs() as $seed) {
+          $stmt->execute(array(
+            ':slug' => $seed['slug'],
+            ':title' => $seed['title'],
+            ':issuer' => $seed['issuer'],
+            ':ilabel' => $seed['issued_label'],
+            ':idate' => $seed['issued_date'],
+            ':cid' => $seed['credential_id'],
+            ':vurl' => $seed['verify_url'],
+            ':purl' => $seed['linkedin_post_url'],
+            ':eurn' => $seed['linkedin_embed_urn'],
+            ':prof' => $seed['linkedin_profile_url'],
+            ':pdf' => $seed['pdf_url'],
+            ':badge' => $seed['badge_label'],
+            ':sord' => $seed['sort_order'],
+          ));
+        }
+      } else {
+        $pdo->exec("UPDATE linkedin_certifications SET issued_label = 'Oct 21, 2026', issued_date = '2026-10-21', credential_id = 'MFP33RFRMX9R', verify_url = 'https://www.coursera.org/account/accomplishments/verify/MFP33RFRMX9R' WHERE slug = 'how-to-write-and-publish-a-scientific-paper' AND credential_id = 'MFP33RFRMX6R' AND (verify_url IS NULL OR verify_url = '')");
       }
     } catch (\Throwable $e) {
     }
@@ -1189,12 +1311,24 @@ function hm_normalize_cert_item($row, $defaultProfile = 'https://www.linkedin.co
   if ($postUrl === '' && $urn !== '') {
     $postUrl = 'https://www.linkedin.com/feed/update/' . $urn . '/';
   }
+  $issuedDate = trim((string) (isset($row['issued_date']) ? $row['issued_date'] : (isset($row['issuedDate']) ? $row['issuedDate'] : '')));
+  $issuedLabel = substr(trim((string) (isset($row['issued_label']) ? $row['issued_label'] : (isset($row['issuedLabel']) ? $row['issuedLabel'] : 'Issued'))), 0, 48);
+  if (!preg_match('/(?:19|20)\d{2}/', $issuedLabel) && preg_match('/^((?:19|20)\d{2})(?:-(\d{2})(?:-(\d{2}))?)?/', $issuedDate, $dm)) {
+    if ($issuedLabel !== '' && strcasecmp($issuedLabel, 'Issued') !== 0 && strcasecmp($issuedLabel, 'Verified') !== 0) {
+      $issuedLabel = substr($issuedLabel . ' ' . $dm[1], 0, 48);
+    } else {
+      $months = array('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec');
+      $mon = isset($dm[2]) ? $months[max(0, min(11, ((int) $dm[2]) - 1))] : '';
+      $day = isset($dm[3]) ? (int) $dm[3] : 0;
+      $issuedLabel = ($mon !== '' && $day > 1) ? ($mon . ' ' . $day . ', ' . $dm[1]) : (($mon !== '') ? ($mon . ' ' . $dm[1]) : $dm[1]);
+    }
+  }
   return array(
     'slug' => hm_sanitize_cert_slug($rawSlug),
     'title' => substr($title, 0, 180),
     'issuer' => substr($issuer !== '' ? $issuer : 'Verified', 0, 120),
-    'issuedLabel' => substr(trim((string) (isset($row['issued_label']) ? $row['issued_label'] : (isset($row['issuedLabel']) ? $row['issuedLabel'] : 'Issued'))), 0, 48),
-    'issuedDate' => trim((string) (isset($row['issued_date']) ? $row['issued_date'] : (isset($row['issuedDate']) ? $row['issuedDate'] : ''))),
+    'issuedLabel' => $issuedLabel,
+    'issuedDate' => $issuedDate,
     'credentialId' => substr(trim((string) (isset($row['credential_id']) ? $row['credential_id'] : (isset($row['credentialId']) ? $row['credentialId'] : ''))), 0, 80),
     'verifyUrl' => hm_safe_url(isset($row['verify_url']) ? $row['verify_url'] : (isset($row['verifyUrl']) ? $row['verifyUrl'] : ''), false),
     'linkedinPostUrl' => $postUrl,
@@ -1220,7 +1354,7 @@ function hm_load_cert_fallback($cfg) {
     'generatedAt' => gmdate('c'),
     'syncMode' => 'baseline-snapshot',
     'linkedinProfileUrl' => $defaultProfile,
-    'certifications' => array(),
+    'certifications' => hm_baseline_certs($defaultProfile),
   );
 }
 
@@ -1230,7 +1364,7 @@ function hm_build_certs_payload($cfg, $pdo = null) {
   $syncMode = 'baseline-snapshot';
 
   if ($pdo) {
-    hm_ensure_certs_schema($pdo, false);
+    hm_ensure_certs_schema($pdo, true);
     try {
       $totalRows = (int) $pdo->query('SELECT COUNT(*) FROM linkedin_certifications')->fetchColumn();
       if ($totalRows > 0) {
@@ -1288,6 +1422,7 @@ function hm_build_certs_payload($cfg, $pdo = null) {
   });
 
   return array(
+    'schemaVersion' => 2,
     'generatedAt' => gmdate('c'),
     'syncMode' => $syncMode,
     'linkedinProfileUrl' => $defaultProfile,

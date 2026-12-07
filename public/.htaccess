@@ -58,8 +58,9 @@ ErrorDocument 404 /404.html
   ExpiresActive On
   ExpiresDefault "access plus 1 month"
 
-  # HTML files - revalidate so updates reflect immediately
+  # HTML & JSON snapshots - revalidate so updates reflect immediately
   ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/json "access plus 0 seconds"
 
   # Images, Media, Fonts, PDF
   ExpiresByType image/webp "access plus 1 year"
@@ -76,7 +77,7 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 <IfModule mod_headers.c>
-  <FilesMatch "\.(html|htm)$">
+  <FilesMatch "\.(html|htm|json)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
   <Files "admin-certs.php">

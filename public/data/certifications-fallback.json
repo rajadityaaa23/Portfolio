@@ -1,8 +1,23 @@
 {
-  "generatedAt": "2026-12-07T20:50:11.308Z",
+  "generatedAt": "2026-12-08T00:00:00Z",
   "syncMode": "baseline-snapshot",
   "linkedinProfileUrl": "https://www.linkedin.com/in/rajadityaaa23/details/certifications/",
   "certifications": [
+    {
+      "slug": "salesforce-ai-data-cloud-master",
+      "title": "Salesforce AI and Data Cloud Master",
+      "issuer": "nasscom",
+      "issuedLabel": "Nov 2026",
+      "issuedDate": "2026-11-01",
+      "credentialId": "FSP/2026/11/10542463",
+      "verifyUrl": "",
+      "linkedinPostUrl": "",
+      "linkedinEmbedUrn": "",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/rajadityaaa23/details/certifications/",
+      "pdfUrl": "",
+      "badgeLabel": "Gold · Verified",
+      "sortOrder": 10
+    },
     {
       "slug": "az-900-azure-fundamentals",
       "title": "AZ-900: Azure Fundamentals",
@@ -16,7 +31,82 @@
       "linkedinProfileUrl": "https://www.linkedin.com/in/rajadityaaa23/details/certifications/",
       "pdfUrl": "/AZ-900_ADITYA_RAJ.pdf",
       "badgeLabel": "Verified",
-      "sortOrder": 10
+      "sortOrder": 20
+    },
+    {
+      "slug": "enterprise-design-thinking-co-creator",
+      "title": "Enterprise Design Thinking Co-Creator",
+      "issuer": "IBM",
+      "issuedLabel": "Nov 19, 2026",
+      "issuedDate": "2026-11-19",
+      "credentialId": "c282ae3e-f20b-4e51-8101-33c51ce2389c",
+      "verifyUrl": "https://www.credly.com/badges/c282ae3e-f20b-4e51-8101-33c51ce2389c",
+      "linkedinPostUrl": "",
+      "linkedinEmbedUrn": "",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/rajadityaaa23/details/certifications/",
+      "pdfUrl": "/certs/ibm-enterprise-design-thinking-co-creator.pdf",
+      "badgeLabel": "Verified",
+      "sortOrder": 30
+    },
+    {
+      "slug": "enterprise-design-thinking-practitioner",
+      "title": "Enterprise Design Thinking Practitioner",
+      "issuer": "IBM",
+      "issuedLabel": "Nov 18, 2026",
+      "issuedDate": "2026-11-18",
+      "credentialId": "ccf7eed9-8bd5-4998-88cc-dc6d1a497e53",
+      "verifyUrl": "https://www.credly.com/badges/ccf7eed9-8bd5-4998-88cc-dc6d1a497e53",
+      "linkedinPostUrl": "",
+      "linkedinEmbedUrn": "",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/rajadityaaa23/details/certifications/",
+      "pdfUrl": "/certs/ibm-enterprise-design-thinking-practitioner.pdf",
+      "badgeLabel": "Verified",
+      "sortOrder": 40
+    },
+    {
+      "slug": "hackerrank-problem-solving-intermediate",
+      "title": "Problem Solving (Intermediate)",
+      "issuer": "HackerRank",
+      "issuedLabel": "Nov 17, 2026",
+      "issuedDate": "2026-11-17",
+      "credentialId": "A65129533CAC",
+      "verifyUrl": "https://www.hackerrank.com/certificates/a65129533cac",
+      "linkedinPostUrl": "",
+      "linkedinEmbedUrn": "",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/rajadityaaa23/details/certifications/",
+      "pdfUrl": "/certs/hackerrank-problem-solving-intermediate.pdf",
+      "badgeLabel": "Verified",
+      "sortOrder": 50
+    },
+    {
+      "slug": "hackerrank-problem-solving-basic",
+      "title": "Problem Solving (Basic)",
+      "issuer": "HackerRank",
+      "issuedLabel": "Nov 17, 2026",
+      "issuedDate": "2026-11-17",
+      "credentialId": "0983B1D4F9B2",
+      "verifyUrl": "https://www.hackerrank.com/certificates/0983b1d4f9b2",
+      "linkedinPostUrl": "",
+      "linkedinEmbedUrn": "",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/rajadityaaa23/details/certifications/",
+      "pdfUrl": "/certs/hackerrank-problem-solving-basic.pdf",
+      "badgeLabel": "Verified",
+      "sortOrder": 60
+    },
+    {
+      "slug": "how-to-write-and-publish-a-scientific-paper",
+      "title": "How to Write and Publish a Scientific Paper (Project-Centered Course)",
+      "issuer": "École Polytechnique",
+      "issuedLabel": "Oct 21, 2026",
+      "issuedDate": "2026-10-21",
+      "credentialId": "MFP33RFRMX9R",
+      "verifyUrl": "https://www.coursera.org/account/accomplishments/verify/MFP33RFRMX9R",
+      "linkedinPostUrl": "",
+      "linkedinEmbedUrn": "",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/rajadityaaa23/details/certifications/",
+      "pdfUrl": "",
+      "badgeLabel": "Verified",
+      "sortOrder": 70
     }
   ]
 }

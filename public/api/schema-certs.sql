@@ -22,11 +22,28 @@ CREATE TABLE IF NOT EXISTS linkedin_certifications (
   KEY idx_published_order (is_published, sort_order, issued_date)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT IGNORE INTO linkedin_certifications (
+INSERT INTO linkedin_certifications (
   slug, title, issuer, issued_label, issued_date, credential_id, verify_url,
   linkedin_post_url, linkedin_embed_urn, linkedin_profile_url, pdf_url,
   badge_label, sort_order, is_published
-) VALUES (
+) VALUES
+(
+  'salesforce-ai-data-cloud-master',
+  'Salesforce AI and Data Cloud Master',
+  'nasscom',
+  'Nov 2026',
+  '2026-11-01',
+  'FSP/2026/11/10542463',
+  '',
+  '',
+  '',
+  'https://www.linkedin.com/in/rajadityaaa23/details/certifications/',
+  '',
+  'Gold · Verified',
+  10,
+  1
+),
+(
   'az-900-azure-fundamentals',
   'AZ-900: Azure Fundamentals',
   'Microsoft',
@@ -39,6 +56,97 @@ INSERT IGNORE INTO linkedin_certifications (
   'https://www.linkedin.com/in/rajadityaaa23/details/certifications/',
   '/AZ-900_ADITYA_RAJ.pdf',
   'Verified',
-  10,
+  20,
   1
-);
+),
+(
+  'enterprise-design-thinking-co-creator',
+  'Enterprise Design Thinking Co-Creator',
+  'IBM',
+  'Nov 19, 2026',
+  '2026-11-19',
+  'c282ae3e-f20b-4e51-8101-33c51ce2389c',
+  'https://www.credly.com/badges/c282ae3e-f20b-4e51-8101-33c51ce2389c',
+  '',
+  '',
+  'https://www.linkedin.com/in/rajadityaaa23/details/certifications/',
+  '/certs/ibm-enterprise-design-thinking-co-creator.pdf',
+  'Verified',
+  30,
+  1
+),
+(
+  'enterprise-design-thinking-practitioner',
+  'Enterprise Design Thinking Practitioner',
+  'IBM',
+  'Nov 18, 2026',
+  '2026-11-18',
+  'ccf7eed9-8bd5-4998-88cc-dc6d1a497e53',
+  'https://www.credly.com/badges/ccf7eed9-8bd5-4998-88cc-dc6d1a497e53',
+  '',
+  '',
+  'https://www.linkedin.com/in/rajadityaaa23/details/certifications/',
+  '/certs/ibm-enterprise-design-thinking-practitioner.pdf',
+  'Verified',
+  40,
+  1
+),
+(
+  'hackerrank-problem-solving-intermediate',
+  'Problem Solving (Intermediate)',
+  'HackerRank',
+  'Nov 17, 2026',
+  '2026-11-17',
+  'A65129533CAC',
+  'https://www.hackerrank.com/certificates/a65129533cac',
+  '',
+  '',
+  'https://www.linkedin.com/in/rajadityaaa23/details/certifications/',
+  '/certs/hackerrank-problem-solving-intermediate.pdf',
+  'Verified',
+  50,
+  1
+),
+(
+  'hackerrank-problem-solving-basic',
+  'Problem Solving (Basic)',
+  'HackerRank',
+  'Nov 17, 2026',
+  '2026-11-17',
+  '0983B1D4F9B2',
+  'https://www.hackerrank.com/certificates/0983b1d4f9b2',
+  '',
+  '',
+  'https://www.linkedin.com/in/rajadityaaa23/details/certifications/',
+  '/certs/hackerrank-problem-solving-basic.pdf',
+  'Verified',
+  60,
+  1
+),
+(
+  'how-to-write-and-publish-a-scientific-paper',
+  'How to Write and Publish a Scientific Paper (Project-Centered Course)',
+  'École Polytechnique',
+  'Oct 21, 2026',
+  '2026-10-21',
+  'MFP33RFRMX9R',
+  'https://www.coursera.org/account/accomplishments/verify/MFP33RFRMX9R',
+  '',
+  '',
+  'https://www.linkedin.com/in/rajadityaaa23/details/certifications/',
+  '',
+  'Verified',
+  70,
+  1
+)
+ON DUPLICATE KEY UPDATE
+  title = VALUES(title),
+  issuer = VALUES(issuer),
+  issued_label = VALUES(issued_label),
+  issued_date = VALUES(issued_date),
+  credential_id = VALUES(credential_id),
+  verify_url = VALUES(verify_url),
+  linkedin_profile_url = VALUES(linkedin_profile_url),
+  pdf_url = VALUES(pdf_url),
+  badge_label = VALUES(badge_label),
+  sort_order = VALUES(sort_order);

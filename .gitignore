@@ -24,6 +24,10 @@ public/data/certs-cache.json
 public/data/backups/
 public/certs/*
 !public/certs/.htaccess
+!public/certs/ibm-enterprise-design-thinking-co-creator.pdf
+!public/certs/ibm-enterprise-design-thinking-practitioner.pdf
+!public/certs/hackerrank-problem-solving-intermediate.pdf
+!public/certs/hackerrank-problem-solving-basic.pdf
 
 # Logs
 npm-debug.log*

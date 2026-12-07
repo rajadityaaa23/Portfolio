@@ -1323,7 +1323,7 @@ a.les.les-cert-link:hover .cert-view-pill{ color:#a7f3d0; }
   gap:16px;
 }
 .li-cert-card{
-  appearance:none; -webkit-appearance:none; text-align:left; font-family:inherit; color:var(--bone);
+  text-align:left; font-family:inherit; color:var(--bone);
   width:100%; display:flex; flex-direction:column; gap:10px;
   padding:20px 22px; border-radius:16px;
   background:rgba(12,16,22,0.88); border:1px solid rgba(223,231,224,0.13);
@@ -1335,8 +1335,14 @@ a.les.les-cert-link:hover .cert-view-pill{ color:#a7f3d0; }
 .li-cert-top{
   display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
 }
+.li-cert-top-r{
+  display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
 .li-cert-issuer{
   font-size:10.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:#9eb0a5;
+}
+.li-cert-year{
+  font-size:10.5px; font-weight:600; letter-spacing:.08em; color:#d7e0da;
 }
 .li-cert-badge{
   font-size:10px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
@@ -1351,11 +1357,23 @@ a.les.les-cert-link:hover .cert-view-pill{ color:#a7f3d0; }
 }
 .li-cert-foot{
   margin-top:auto; padding-top:10px; border-top:1px solid rgba(223,231,224,0.08);
-  display:flex; justify-content:space-between; align-items:center; gap:10px;
+  display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
 }
 .li-cert-cta{
+  appearance:none; -webkit-appearance:none; background:none; border:0; padding:0;
+  font-family:inherit; cursor:pointer;
   font-size:10.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#fef08a;
+  transition:opacity .25s ease;
 }
+.li-cert-cta:hover{ opacity:.82; }
+.li-cert-links{
+  display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap;
+}
+.li-cert-link{
+  font-size:10.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+  color:#7edca8; text-decoration:none; transition:opacity .25s ease;
+}
+.li-cert-link:hover{ color:#a7f3d0; opacity:.85; }
 
 /* Dynamic Certification Modal (iframe injected strictly on user click) */
 .cert-modal[hidden], .cert-modal [hidden]{ display:none !important; }
@@ -9192,20 +9210,106 @@ function wireLinkedInCerts() {
   const verifyBtn = document.getElementById('certVerifyBtn');
 
   const DEFAULT_PROFILE = 'https://www.linkedin.com/in/rajadityaaa23/details/certifications/';
-  const BASELINE_CERTS = [{
-    slug: 'az-900-azure-fundamentals',
-    title: 'AZ-900: Azure Fundamentals',
-    issuer: 'Microsoft',
-    issuedLabel: 'Nov 25, 2026',
-    issuedDate: '2026-11-25',
-    credentialId: 'adxr-sF7K',
-    verifyUrl: 'https://learn.microsoft.com/en-us/users/rajadityaaa23/',
-    linkedinPostUrl: '',
-    linkedinEmbedUrn: '',
-    linkedinProfileUrl: DEFAULT_PROFILE,
-    pdfUrl: '/AZ-900_ADITYA_RAJ.pdf',
-    badgeLabel: 'Verified'
-  }];
+  const BASELINE_CERTS = [
+    {
+      slug: 'salesforce-ai-data-cloud-master',
+      title: 'Salesforce AI and Data Cloud Master',
+      issuer: 'nasscom',
+      issuedLabel: 'Nov 2026',
+      issuedDate: '2026-11-01',
+      credentialId: 'FSP/2026/11/10542463',
+      verifyUrl: '',
+      linkedinPostUrl: '',
+      linkedinEmbedUrn: '',
+      linkedinProfileUrl: DEFAULT_PROFILE,
+      pdfUrl: '',
+      badgeLabel: 'Gold · Verified'
+    },
+    {
+      slug: 'az-900-azure-fundamentals',
+      title: 'AZ-900: Azure Fundamentals',
+      issuer: 'Microsoft',
+      issuedLabel: 'Nov 25, 2026',
+      issuedDate: '2026-11-25',
+      credentialId: 'adxr-sF7K',
+      verifyUrl: 'https://learn.microsoft.com/en-us/users/rajadityaaa23/',
+      linkedinPostUrl: '',
+      linkedinEmbedUrn: '',
+      linkedinProfileUrl: DEFAULT_PROFILE,
+      pdfUrl: '/AZ-900_ADITYA_RAJ.pdf',
+      badgeLabel: 'Verified'
+    },
+    {
+      slug: 'enterprise-design-thinking-co-creator',
+      title: 'Enterprise Design Thinking Co-Creator',
+      issuer: 'IBM',
+      issuedLabel: 'Nov 19, 2026',
+      issuedDate: '2026-11-19',
+      credentialId: 'c282ae3e-f20b-4e51-8101-33c51ce2389c',
+      verifyUrl: 'https://www.credly.com/badges/c282ae3e-f20b-4e51-8101-33c51ce2389c',
+      linkedinPostUrl: '',
+      linkedinEmbedUrn: '',
+      linkedinProfileUrl: DEFAULT_PROFILE,
+      pdfUrl: '/certs/ibm-enterprise-design-thinking-co-creator.pdf',
+      badgeLabel: 'Verified'
+    },
+    {
+      slug: 'enterprise-design-thinking-practitioner',
+      title: 'Enterprise Design Thinking Practitioner',
+      issuer: 'IBM',
+      issuedLabel: 'Nov 18, 2026',
+      issuedDate: '2026-11-18',
+      credentialId: 'ccf7eed9-8bd5-4998-88cc-dc6d1a497e53',
+      verifyUrl: 'https://www.credly.com/badges/ccf7eed9-8bd5-4998-88cc-dc6d1a497e53',
+      linkedinPostUrl: '',
+      linkedinEmbedUrn: '',
+      linkedinProfileUrl: DEFAULT_PROFILE,
+      pdfUrl: '/certs/ibm-enterprise-design-thinking-practitioner.pdf',
+      badgeLabel: 'Verified'
+    },
+    {
+      slug: 'hackerrank-problem-solving-intermediate',
+      title: 'Problem Solving (Intermediate)',
+      issuer: 'HackerRank',
+      issuedLabel: 'Nov 17, 2026',
+      issuedDate: '2026-11-17',
+      credentialId: 'A65129533CAC',
+      verifyUrl: 'https://www.hackerrank.com/certificates/a65129533cac',
+      linkedinPostUrl: '',
+      linkedinEmbedUrn: '',
+      linkedinProfileUrl: DEFAULT_PROFILE,
+      pdfUrl: '/certs/hackerrank-problem-solving-intermediate.pdf',
+      badgeLabel: 'Verified'
+    },
+    {
+      slug: 'hackerrank-problem-solving-basic',
+      title: 'Problem Solving (Basic)',
+      issuer: 'HackerRank',
+      issuedLabel: 'Nov 17, 2026',
+      issuedDate: '2026-11-17',
+      credentialId: '0983B1D4F9B2',
+      verifyUrl: 'https://www.hackerrank.com/certificates/0983b1d4f9b2',
+      linkedinPostUrl: '',
+      linkedinEmbedUrn: '',
+      linkedinProfileUrl: DEFAULT_PROFILE,
+      pdfUrl: '/certs/hackerrank-problem-solving-basic.pdf',
+      badgeLabel: 'Verified'
+    },
+    {
+      slug: 'how-to-write-and-publish-a-scientific-paper',
+      title: 'How to Write and Publish a Scientific Paper (Project-Centered Course)',
+      issuer: 'École Polytechnique',
+      issuedLabel: 'Oct 21, 2026',
+      issuedDate: '2026-10-21',
+      credentialId: 'MFP33RFRMX9R',
+      verifyUrl: 'https://www.coursera.org/account/accomplishments/verify/MFP33RFRMX9R',
+      linkedinPostUrl: '',
+      linkedinEmbedUrn: '',
+      linkedinProfileUrl: DEFAULT_PROFILE,
+      pdfUrl: '',
+      badgeLabel: 'Verified'
+    }
+  ];
 
   const safeHttpUrl = raw => {
     if (!raw || typeof raw !== 'string') return '';
@@ -9347,43 +9451,82 @@ function wireLinkedInCerts() {
     }
   });
 
+  const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const formatIssuedWithYear = (label, isoDate) => {
+    const cleanLabel = String(label || '').trim();
+    const cleanDate = String(isoDate || '').trim();
+    if (/(?:19|20)\d{2}/.test(cleanLabel)) return cleanLabel;
+    const m = cleanDate.match(/^((?:19|20)\d{2})(?:-(\d{2})(?:-(\d{2}))?)?/);
+    if (m) {
+      const year = m[1];
+      if (cleanLabel && cleanLabel.toLowerCase() !== 'issued' && cleanLabel.toLowerCase() !== 'verified') {
+        return cleanLabel + ' ' + year;
+      }
+      const mon = m[2] ? MONTHS_SHORT[Math.max(0, Math.min(11, Number(m[2]) - 1))] : '';
+      const day = m[3] ? Number(m[3]) : 0;
+      if (mon && day > 1) return mon + ' ' + day + ', ' + year;
+      if (mon) return mon + ' ' + year;
+      return year;
+    }
+    return cleanLabel;
+  };
+
   const renderCerts = payload => {
     const rawList = payload && Array.isArray(payload.certifications) ? payload.certifications : (Array.isArray(payload) ? payload : []);
     const prof = safeHttpUrl(payload && payload.linkedinProfileUrl);
     if (prof && profileLink) profileLink.href = prof;
 
-    const clean = rawList.filter(c => c && c.title).map(c => ({
-      slug: String(c.slug || c.title),
-      title: String(c.title),
-      issuer: String(c.issuer || 'Verified Issuer'),
-      issuedLabel: String(c.issuedLabel || c.issued_label || 'Verified'),
-      credentialId: String(c.credentialId || c.credential_id || ''),
-      verifyUrl: safeHttpUrl(c.verifyUrl || c.verify_url),
-      linkedinPostUrl: safeHttpUrl(c.linkedinPostUrl || c.linkedin_post_url),
-      linkedinEmbedUrn: extractUrn(c.linkedinEmbedUrn || c.linkedin_embed_urn || c.linkedinPostUrl || c.linkedin_post_url),
-      linkedinProfileUrl: safeHttpUrl(c.linkedinProfileUrl || c.linkedin_profile_url) || prof || DEFAULT_PROFILE,
-      pdfUrl: safePdfUrl(c.pdfUrl || c.pdf_url),
-      badgeLabel: String(c.badgeLabel || c.badge_label || 'Verified')
-    }));
+    const clean = rawList.filter(c => c && c.title).map((c, idx) => {
+      const issuedDate = String(c.issuedDate || c.issued_date || '');
+      const rawLabel = c.issuedLabel || c.issued_label || '';
+      const issuedLabel = formatIssuedWithYear(rawLabel, issuedDate) || 'Verified';
+      const sortRaw = c.sortOrder !== undefined ? c.sortOrder : c.sort_order;
+      const sortOrder = Number.isFinite(Number(sortRaw)) ? Number(sortRaw) : (1000 + idx);
+      return {
+        slug: String(c.slug || c.title),
+        title: String(c.title),
+        issuer: String(c.issuer || 'Verified Issuer'),
+        issuedLabel,
+        issuedDate,
+        credentialId: String(c.credentialId || c.credential_id || ''),
+        verifyUrl: safeHttpUrl(c.verifyUrl || c.verify_url),
+        linkedinPostUrl: safeHttpUrl(c.linkedinPostUrl || c.linkedin_post_url),
+        linkedinEmbedUrn: extractUrn(c.linkedinEmbedUrn || c.linkedin_embed_urn || c.linkedinPostUrl || c.linkedin_post_url),
+        linkedinProfileUrl: safeHttpUrl(c.linkedinProfileUrl || c.linkedin_profile_url) || prof || DEFAULT_PROFILE,
+        pdfUrl: safePdfUrl(c.pdfUrl || c.pdf_url),
+        badgeLabel: String(c.badgeLabel || c.badge_label || 'Verified'),
+        sortOrder
+      };
+    });
+
+    clean.sort((a, b) => a.sortOrder - b.sortOrder);
 
     certs = clean.length ? clean : BASELINE_CERTS.slice();
     grid.textContent = '';
 
     certs.forEach(cert => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'li-cert-card';
-      btn.dataset.certSlug = cert.slug;
+      const card = document.createElement('article');
+      card.className = 'li-cert-card';
+      card.dataset.certSlug = cert.slug;
 
       const top = document.createElement('div');
       top.className = 'li-cert-top';
       const issuer = document.createElement('span');
       issuer.className = 'li-cert-issuer';
       issuer.textContent = cert.issuer;
+      const topRight = document.createElement('div');
+      topRight.className = 'li-cert-top-r';
+      if (cert.issuedLabel) {
+        const yearEl = document.createElement('span');
+        yearEl.className = 'li-cert-year';
+        yearEl.textContent = cert.issuedLabel;
+        topRight.appendChild(yearEl);
+      }
       const badge = document.createElement('span');
       badge.className = 'li-cert-badge';
       badge.textContent = cert.badgeLabel;
-      top.append(issuer, badge);
+      topRight.appendChild(badge);
+      top.append(issuer, topRight);
 
       const title = document.createElement('span');
       title.className = 'li-cert-name';
@@ -9391,21 +9534,56 @@ function wireLinkedInCerts() {
 
       const meta = document.createElement('span');
       meta.className = 'li-cert-meta';
-      meta.textContent = [cert.issuedLabel ? ('Issued ' + cert.issuedLabel) : '', cert.credentialId ? ('ID: ' + cert.credentialId) : ''].filter(Boolean).join(' · ');
+      meta.textContent = cert.credentialId ? ('Credential ID: ' + cert.credentialId) : (cert.issuedLabel ? ('Issued ' + cert.issuedLabel) : 'Verified Credential');
 
       const foot = document.createElement('div');
       foot.className = 'li-cert-foot';
-      const cta = document.createElement('span');
-      cta.className = 'li-cert-cta';
-      if (cert.linkedinEmbedUrn && cert.pdfUrl) cta.textContent = 'View Post & PDF →';
-      else if (cert.linkedinEmbedUrn) cta.textContent = 'View LinkedIn Post →';
-      else if (cert.pdfUrl) cta.textContent = 'View Certificate PDF →';
-      else cta.textContent = 'View Credential →';
-      foot.appendChild(cta);
 
-      btn.append(top, title, meta, foot);
-      btn.addEventListener('click', () => openModal(cert, btn));
-      grid.appendChild(btn);
+      const previewBtn = document.createElement('button');
+      previewBtn.type = 'button';
+      previewBtn.className = 'li-cert-cta';
+      if (cert.linkedinEmbedUrn && cert.pdfUrl) previewBtn.textContent = 'Post & PDF →';
+      else if (cert.linkedinEmbedUrn) previewBtn.textContent = 'LinkedIn Post →';
+      else if (cert.pdfUrl) previewBtn.textContent = 'Preview PDF →';
+      else previewBtn.textContent = 'Details →';
+      previewBtn.setAttribute('aria-label', 'Preview ' + cert.title);
+      previewBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        openModal(cert, previewBtn);
+      });
+
+      const linksWrap = document.createElement('div');
+      linksWrap.className = 'li-cert-links';
+
+      const extUrl = cert.verifyUrl || cert.linkedinPostUrl || cert.linkedinProfileUrl || DEFAULT_PROFILE;
+      const extLink = document.createElement('a');
+      extLink.className = 'li-cert-link';
+      extLink.href = extUrl;
+      extLink.target = '_blank';
+      extLink.rel = 'noopener noreferrer';
+      extLink.textContent = cert.verifyUrl ? 'Verify ↗' : (cert.linkedinPostUrl ? 'Post ↗' : 'LinkedIn ↗');
+      extLink.setAttribute('aria-label', (cert.verifyUrl ? 'Verify ' : 'Open LinkedIn for ') + cert.title);
+      linksWrap.appendChild(extLink);
+
+      if (cert.pdfUrl) {
+        const pdfLink = document.createElement('a');
+        pdfLink.className = 'li-cert-link';
+        pdfLink.href = cert.pdfUrl;
+        pdfLink.target = '_blank';
+        pdfLink.rel = 'noopener noreferrer';
+        pdfLink.textContent = 'PDF ↗';
+        pdfLink.setAttribute('aria-label', 'Open PDF for ' + cert.title);
+        linksWrap.appendChild(pdfLink);
+      }
+
+      foot.append(previewBtn, linksWrap);
+
+      card.append(top, title, meta, foot);
+      card.addEventListener('click', e => {
+        if (e.target && e.target.closest && e.target.closest('a, button')) return;
+        openModal(cert, previewBtn);
+      });
+      grid.appendChild(card);
     });
 
     if (typeof measure === 'function') measure();

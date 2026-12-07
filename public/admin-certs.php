@@ -285,7 +285,38 @@ if ($isAuthed && $method === 'POST' && $errorMsg === '') {
         $cUrl = hm_safe_url($getCol(array('url', 'verify_url')), false);
         $cId = substr($getCol(array('license number', 'credential id', 'credential_id')), 0, 80);
         $parsedDate = parse_linkedin_csv_date($getCol(array('started on', 'issued on', 'date')));
-        $cSlug = hm_sanitize_cert_slug($cTitle . '-' . $cIssuer);
+        $cSlug = '';
+        if ($cId !== '') {
+          $findByCid = $pdo->prepare('SELECT slug FROM linkedin_certifications WHERE credential_id = :cid LIMIT 1');
+          $findByCid->execute(array(':cid' => $cId));
+          $matchedCidSlug = $findByCid->fetchColumn();
+          if (is_string($matchedCidSlug) && $matchedCidSlug !== '') {
+            $cSlug = $matchedCidSlug;
+          }
+        }
+        if ($cSlug === '') {
+          $findByTitle = $pdo->prepare('SELECT slug FROM linkedin_certifications WHERE LOWER(title) = LOWER(:title) LIMIT 1');
+          $findByTitle->execute(array(':title' => $cTitle));
+          $matchedTitleSlug = $findByTitle->fetchColumn();
+          if (is_string($matchedTitleSlug) && $matchedTitleSlug !== '') {
+            $cSlug = $matchedTitleSlug;
+          }
+        }
+        if ($cSlug === '') {
+          $titleSlugOnly = hm_sanitize_cert_slug($cTitle);
+          $knownTitleSlugs = array(
+            'salesforce-ai-and-data-cloud-master' => 'salesforce-ai-data-cloud-master',
+            'az-900-azure-fundamentals' => 'az-900-azure-fundamentals',
+            'microsoft-certified-azure-fundamentals' => 'az-900-azure-fundamentals',
+            'microsoft-certified-azure-ai-fundamentals' => 'az-900-azure-fundamentals',
+            'enterprise-design-thinking-co-creator' => 'enterprise-design-thinking-co-creator',
+            'enterprise-design-thinking-practitioner' => 'enterprise-design-thinking-practitioner',
+            'problem-solving-intermediate' => 'hackerrank-problem-solving-intermediate',
+            'problem-solving-basic' => 'hackerrank-problem-solving-basic',
+            'how-to-write-and-publish-a-scientific-paper-project-centered-course' => 'how-to-write-and-publish-a-scientific-paper',
+          );
+          $cSlug = isset($knownTitleSlugs[$titleSlugOnly]) ? $knownTitleSlugs[$titleSlugOnly] : hm_sanitize_cert_slug($cTitle . '-' . $cIssuer);
+        }
         $defaultProfile = !empty($cfg['linkedin_certs_profile_url']) ? $cfg['linkedin_certs_profile_url'] : 'https://www.linkedin.com/in/rajadityaaa23/details/certifications/';
         $ins = $pdo->prepare(
           'INSERT INTO linkedin_certifications
