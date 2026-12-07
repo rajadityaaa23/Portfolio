@@ -14,10 +14,10 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP_HOST} !^127\.0\.0\.1(:[0-9]+)?$ [NC]
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # Block direct HTTP access to cron scripts, SQL schema, config files, and sync lock
+  # Block direct HTTP access to cron scripts, SQL schemas, config files, backups, and sync lock
   RewriteRule ^cron/ - [F,L]
-  RewriteRule ^api/(\.heatmap-config\.php|schema\.sql|heatmap-config\.example\.php)$ - [F,L]
-  RewriteRule ^data/\.sync\.lock$ - [F,L]
+  RewriteRule ^api/(\.heatmap-config\.php|schema\.sql|schema-certs\.sql|heatmap-config\.example\.php)$ - [F,L]
+  RewriteRule ^data/(backups/|\.sync\.lock$) - [F,L]
 
   # Redirect clean URLs to .html files if they exist
   RewriteCond %{REQUEST_FILENAME} !-d
@@ -79,6 +79,10 @@ ErrorDocument 404 /404.html
   <FilesMatch "\.(html|htm)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
+  <Files "admin-certs.php">
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, private"
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </Files>
   <FilesMatch "\.(woff2|woff|webp|png|jpg|jpeg|svg|js|css)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>

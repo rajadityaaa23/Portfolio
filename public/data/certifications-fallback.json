@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-07T20:50:11.308Z",
+  "syncMode": "baseline-snapshot",
+  "linkedinProfileUrl": "https://www.linkedin.com/in/rajadityaaa23/details/certifications/",
+  "certifications": [
+    {
+      "slug": "az-900-azure-fundamentals",
+      "title": "AZ-900: Azure Fundamentals",
+      "issuer": "Microsoft",
+      "issuedLabel": "Nov 25, 2026",
+      "issuedDate": "2026-11-25",
+      "credentialId": "adxr-sF7K",
+      "verifyUrl": "https://learn.microsoft.com/en-us/users/rajadityaaa23/",
+      "linkedinPostUrl": "",
+      "linkedinEmbedUrn": "",
+      "linkedinProfileUrl": "https://www.linkedin.com/in/rajadityaaa23/details/certifications/",
+      "pdfUrl": "/AZ-900_ADITYA_RAJ.pdf",
+      "badgeLabel": "Verified",
+      "sortOrder": 10
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+name: Portfolio Archive Safety Mirror
+
+on:
+  schedule:
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  mirror-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Push redundant platform & GitHub archive snapshot to cPanel if configured
+        env:
+          CPANEL_API_BASE: ${{ secrets.CPANEL_API_BASE }}
+          CPANEL_SYNC_SECRET: ${{ secrets.CPANEL_SYNC_SECRET }}
+          GH_CONTRIB_TOKEN: ${{ secrets.GH_CONTRIB_TOKEN }}
+        run: node scripts/sync-archive-mirror.mjs

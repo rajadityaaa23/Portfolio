@@ -1,6 +1,6 @@
 <?php
 /**
- * Universal Coding Heat Map Aggregation Library (PHP 7.4+ / 8.x compatible)
+ * Universal Coding Heat Map & Projects Archive Library (PHP 7.4+ / 8.x compatible)
  */
 
 function hm_load_config() {
@@ -31,8 +31,10 @@ function hm_load_config() {
     'HM_DB_NAME'     => array('db', 'name'),
     'HM_DB_USER'     => array('db', 'user'),
     'HM_DB_PASS'     => array('db', 'pass'),
-    'HM_GH_TOKEN'    => array('github_token'),
-    'HM_SYNC_SECRET' => array('sync_secret'),
+    'HM_GH_TOKEN'          => array('github_token'),
+    'HM_SYNC_SECRET'       => array('sync_secret'),
+    'HM_CERTS_ADMIN_HASH'  => array('certs_admin_password_hash'),
+    'HM_CERTS_GIST_URL'    => array('certs_gist_raw_url'),
   );
   foreach ($envMap as $envKey => $path) {
     $val = getenv($envKey);
@@ -70,14 +72,143 @@ function hm_pdo($cfg) {
   $name = $cfg['db']['name'];
   $dsn = 'mysql:host=' . $host . ';port=' . $port . ';dbname=' . $name . ';charset=utf8mb4';
   try {
-    return new PDO($dsn, $cfg['db']['user'], (string) $cfg['db']['pass'], array(
+    $pdo = new PDO($dsn, $cfg['db']['user'], (string) $cfg['db']['pass'], array(
       PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
       PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
       PDO::ATTR_TIMEOUT            => 4,
     ));
+    hm_ensure_schema($pdo);
+    return $pdo;
   } catch (\Throwable $e) {
     return null;
   }
+}
+
+function hm_ensure_certs_schema($pdo, $seedDefault = false) {
+  static $certsChecked = false;
+  if (!$pdo) {
+    return;
+  }
+  if (!$certsChecked) {
+    $certsChecked = true;
+    try {
+      $pdo->exec("CREATE TABLE IF NOT EXISTS linkedin_certifications (
+        id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+        slug VARCHAR(120) NOT NULL UNIQUE,
+        title VARCHAR(180) NOT NULL,
+        issuer VARCHAR(120) NOT NULL,
+        issued_label VARCHAR(48) NOT NULL,
+        issued_date DATE DEFAULT NULL,
+        credential_id VARCHAR(80) DEFAULT NULL,
+        verify_url VARCHAR(255) DEFAULT NULL,
+        linkedin_post_url VARCHAR(255) DEFAULT NULL,
+        linkedin_embed_urn VARCHAR(120) DEFAULT NULL,
+        linkedin_profile_url VARCHAR(255) DEFAULT 'https://www.linkedin.com/in/rajadityaaa23/details/certifications/',
+        pdf_url VARCHAR(255) DEFAULT NULL,
+        badge_label VARCHAR(48) DEFAULT 'Verified',
+        sort_order INT NOT NULL DEFAULT 100,
+        is_published TINYINT(1) NOT NULL DEFAULT 1,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        KEY idx_published_order (is_published, sort_order, issued_date)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    } catch (\Throwable $e) {
+      // Non-fatal if DB lacks CREATE TABLE privileges
+    }
+  }
+  if ($seedDefault) {
+    try {
+      $cnt = (int) $pdo->query('SELECT COUNT(*) FROM linkedin_certifications')->fetchColumn();
+      if ($cnt === 0) {
+        $stmt = $pdo->prepare(
+          'INSERT IGNORE INTO linkedin_certifications
+            (slug, title, issuer, issued_label, issued_date, credential_id, verify_url, linkedin_post_url, linkedin_embed_urn, linkedin_profile_url, pdf_url, badge_label, sort_order, is_published)
+           VALUES (:slug, :title, :issuer, :ilabel, :idate, :cid, :vurl, :purl, :eurn, :prof, :pdf, :badge, :sord, 1)'
+        );
+        $stmt->execute(array(
+          ':slug' => 'az-900-azure-fundamentals',
+          ':title' => 'AZ-900: Azure Fundamentals',
+          ':issuer' => 'Microsoft',
+          ':ilabel' => 'Nov 25, 2026',
+          ':idate' => '2026-11-25',
+          ':cid' => 'adxr-sF7K',
+          ':vurl' => 'https://learn.microsoft.com/en-us/users/rajadityaaa23/',
+          ':purl' => '',
+          ':eurn' => '',
+          ':prof' => 'https://www.linkedin.com/in/rajadityaaa23/details/certifications/',
+          ':pdf' => '/AZ-900_ADITYA_RAJ.pdf',
+          ':badge' => 'Verified',
+          ':sord' => 10,
+        ));
+      }
+    } catch (\Throwable $e) {
+    }
+  }
+}
+
+function hm_ensure_schema($pdo) {
+  static $checked = false;
+  if ($checked) {
+    return;
+  }
+  $checked = true;
+  try {
+    $colCheck = $pdo->query("SHOW COLUMNS FROM daily_platform_activity LIKE 'source_tier'")->fetch();
+    if (!$colCheck) {
+      $pdo->exec("ALTER TABLE daily_platform_activity ADD COLUMN source_tier VARCHAR(32) NOT NULL DEFAULT 'public', ADD COLUMN first_recorded_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP");
+    }
+    $stCheck = $pdo->query("SHOW COLUMNS FROM platform_sync_status LIKE 'last_source_tier'")->fetch();
+    if (!$stCheck) {
+      $pdo->exec("ALTER TABLE platform_sync_status ADD COLUMN last_source_tier VARCHAR(32) DEFAULT NULL");
+    }
+  } catch (\Throwable $e) {
+  }
+  try {
+    $pdo->exec("CREATE TABLE IF NOT EXISTS platform_sync_history (
+      id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+      platform VARCHAR(24) NOT NULL,
+      synced_at DATETIME NOT NULL,
+      source_tier VARCHAR(32) DEFAULT NULL,
+      ok TINYINT(1) NOT NULL DEFAULT 1,
+      error_msg VARCHAR(255) DEFAULT NULL,
+      days_synced INT UNSIGNED NOT NULL DEFAULT 0,
+      total_count INT UNSIGNED NOT NULL DEFAULT 0,
+      KEY idx_platform_synced (platform, synced_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS portfolio_projects (
+      repo_name VARCHAR(120) NOT NULL PRIMARY KEY,
+      full_name VARCHAR(160) NOT NULL,
+      title VARCHAR(180) NOT NULL,
+      description TEXT,
+      html_url VARCHAR(255) NOT NULL,
+      homepage_url VARCHAR(255) DEFAULT NULL,
+      primary_language VARCHAR(60) DEFAULT NULL,
+      topics_json TEXT,
+      stars INT UNSIGNED NOT NULL DEFAULT 0,
+      pushed_at DATETIME DEFAULT NULL,
+      is_visible TINYINT(1) NOT NULL DEFAULT 1,
+      first_seen_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      last_synced_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      KEY idx_visible_pushed (is_visible, pushed_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+  } catch (\Throwable $e) {
+    // Non-fatal if user DB already imported complete schema or lacks DDL privileges
+  }
+  hm_ensure_certs_schema($pdo, false);
+}
+
+function hm_source_rank($tier) {
+  $map = array(
+    'graphql-private+public' => 30,
+    'graphql-public'         => 20,
+    'graphql'                => 20,
+    'rest-api'               => 20,
+    'profile-stats'          => 15,
+    'public-contributions'   => 10,
+    'public'                 => 10,
+  );
+  $k = strtolower((string) $tier);
+  return isset($map[$k]) ? $map[$k] : 10;
 }
 
 function hm_normalize_date($raw) {
@@ -330,26 +461,44 @@ function hm_fetch_leetcode($handle) {
 }
 
 function hm_fetch_codeforces($handle, $tzName) {
-  $url = 'https://codeforces.com/api/user.status?handle=' . rawurlencode($handle) . '&from=1&count=10000';
-  $res = hm_http_request($url, 'GET');
-  if (!$res['ok']) {
-    return array('ok' => false, 'error' => 'Codeforces HTTP ' . $res['status'] . ' ' . $res['error']);
-  }
-  $json = json_decode($res['body'], true);
-  if (!is_array($json) || (isset($json['status']) ? $json['status'] : '') !== 'OK' || !isset($json['result']) || !is_array($json['result'])) {
-    return array('ok' => false, 'error' => 'Codeforces invalid response');
-  }
   $tz = new DateTimeZone($tzName);
   $days = array();
-  foreach ($json['result'] as $sub) {
-    if (!isset($sub['creationTimeSeconds'])) {
-      continue;
+  $from = 1;
+  $batchSize = 10000;
+  $maxPages = 20;
+
+  for ($page = 0; $page < $maxPages; $page++) {
+    $url = 'https://codeforces.com/api/user.status?handle=' . rawurlencode($handle) . '&from=' . $from . '&count=' . $batchSize;
+    $res = hm_http_request($url, 'GET');
+    if (!$res['ok']) {
+      if ($page === 0) {
+        return array('ok' => false, 'error' => 'Codeforces HTTP ' . $res['status'] . ' ' . $res['error']);
+      }
+      break;
     }
-    $dt = new DateTimeImmutable('@' . (int) $sub['creationTimeSeconds']);
-    $d = $dt->setTimezone($tz)->format('Y-m-d');
-    $days[$d] = isset($days[$d]) ? $days[$d] + 1 : 1;
+    $json = json_decode($res['body'], true);
+    if (!is_array($json) || (isset($json['status']) ? $json['status'] : '') !== 'OK' || !isset($json['result']) || !is_array($json['result'])) {
+      if ($page === 0) {
+        return array('ok' => false, 'error' => 'Codeforces invalid response');
+      }
+      break;
+    }
+    $rows = $json['result'];
+    foreach ($rows as $sub) {
+      if (!isset($sub['creationTimeSeconds'])) {
+        continue;
+      }
+      $dt = new DateTimeImmutable('@' . (int) $sub['creationTimeSeconds']);
+      $d = $dt->setTimezone($tz)->format('Y-m-d');
+      $days[$d] = isset($days[$d]) ? $days[$d] + 1 : 1;
+    }
+    if (count($rows) < $batchSize) {
+      break;
+    }
+    $from += $batchSize;
   }
-  return array('ok' => true, 'days' => $days, 'windowStart' => '2010-01-01', 'windowEnd' => gmdate('Y-m-d'), 'source' => 'rest-api');
+
+  return array('ok' => true, 'days' => $days, 'windowStart' => gmdate('Y-m-d', strtotime('-7 days')), 'windowEnd' => gmdate('Y-m-d'), 'source' => 'rest-api');
 }
 
 function hm_fetch_codechef($handle) {
@@ -405,7 +554,7 @@ function hm_fetch_hackerrank($handle) {
       $days[$d] = $v;
     }
   }
-  return array('ok' => true, 'days' => $days, 'windowStart' => '2012-01-01', 'windowEnd' => gmdate('Y-m-d'), 'source' => 'rest-api');
+  return array('ok' => true, 'days' => $days, 'windowStart' => gmdate('Y-m-d', strtotime('-7 days')), 'windowEnd' => gmdate('Y-m-d'), 'source' => 'rest-api');
 }
 
 function hm_platform_meta($handles) {
@@ -455,36 +604,58 @@ function hm_load_existing_snapshot($cfg) {
   return null;
 }
 
-function hm_upsert_mysql_platform($pdo, $platform, $meta, $res) {
+function hm_load_existing_projects($cfg) {
+  foreach (array($cfg['projects_cache_file'], $cfg['projects_fallback_file']) as $path) {
+    if ($path && is_file($path) && is_readable($path)) {
+      $decoded = json_decode((string) file_get_contents($path), true);
+      if (is_array($decoded) && isset($decoded['projects']) && is_array($decoded['projects'])) {
+        return $decoded;
+      }
+    }
+  }
+  return array('generatedAt' => gmdate('c'), 'syncMode' => 'baseline-snapshot', 'projects' => array());
+}
+
+function hm_upsert_mysql_platform($pdo, $platform, $meta, $res, $cfg) {
   $nowSql = gmdate('Y-m-d H:i:s');
+  $sourceTier = isset($res['source']) ? (string) $res['source'] : 'public';
+  $newRank = hm_source_rank($sourceTier);
+
+  // Check prior source tier so downgraded fallback syncs NEVER erase previously recorded private counts
+  $prevRow = $pdo->prepare('SELECT last_source_tier FROM platform_sync_status WHERE platform = :p');
+  $prevRow->execute(array(':p' => $platform));
+  $prevStatus = $prevRow->fetch();
+  $prevRank = ($prevStatus && !empty($prevStatus['last_source_tier'])) ? hm_source_rank($prevStatus['last_source_tier']) : 0;
+
   $stmtStatus = $pdo->prepare(
-    'INSERT INTO platform_sync_status (platform, handle, profile_url, last_attempt_at, last_success_at, last_error, window_start, window_end, remote_streak, remote_active_days)
-     VALUES (:p, :h, :u, :attempt, :succ, :err, :ws, :we, :rs, :rad)
+    'INSERT INTO platform_sync_status (platform, handle, profile_url, last_attempt_at, last_success_at, last_error, last_source_tier, window_start, window_end, remote_streak, remote_active_days)
+     VALUES (:p, :h, :u, :attempt, :succ, :err, :tier, :ws, :we, :rs, :rad)
      ON DUPLICATE KEY UPDATE
        handle = VALUES(handle),
        profile_url = VALUES(profile_url),
        last_attempt_at = VALUES(last_attempt_at),
        last_success_at = COALESCE(VALUES(last_success_at), last_success_at),
        last_error = VALUES(last_error),
+       last_source_tier = IF(VALUES(last_success_at) IS NOT NULL, VALUES(last_source_tier), last_source_tier),
        window_start = COALESCE(VALUES(window_start), window_start),
        window_end = COALESCE(VALUES(window_end), window_end),
        remote_streak = COALESCE(VALUES(remote_streak), remote_streak),
        remote_active_days = COALESCE(VALUES(remote_active_days), remote_active_days)'
   );
 
+  $stmtHist = $pdo->prepare(
+    'INSERT INTO platform_sync_history (platform, synced_at, source_tier, ok, error_msg, days_synced, total_count)
+     VALUES (:p, :dt, :tier, :ok, :err, :dc, :tc)'
+  );
+
   if (empty($res['ok'])) {
+    $errMsg = substr(isset($res['error']) ? $res['error'] : 'Sync failed', 0, 250);
     $stmtStatus->execute(array(
-      ':p' => $platform,
-      ':h' => $meta['handle'],
-      ':u' => $meta['url'],
-      ':attempt' => $nowSql,
-      ':succ' => null,
-      ':err' => substr(isset($res['error']) ? $res['error'] : 'Sync failed', 0, 250),
-      ':ws' => null,
-      ':we' => null,
-      ':rs' => null,
-      ':rad' => null,
+      ':p' => $platform, ':h' => $meta['handle'], ':u' => $meta['url'],
+      ':attempt' => $nowSql, ':succ' => null, ':err' => $errMsg, ':tier' => null,
+      ':ws' => null, ':we' => null, ':rs' => null, ':rad' => null,
     ));
+    $stmtHist->execute(array(':p' => $platform, ':dt' => $nowSql, ':tier' => null, ':ok' => 0, ':err' => $errMsg, ':dc' => 0, ':tc' => 0));
     return;
   }
 
@@ -493,38 +664,73 @@ function hm_upsert_mysql_platform($pdo, $platform, $meta, $res) {
     $days = isset($res['days']) && is_array($res['days']) ? $res['days'] : array();
     $ws = isset($res['windowStart']) ? $res['windowStart'] : null;
     $we = isset($res['windowEnd']) ? $res['windowEnd'] : null;
+    $pruneDays = isset($cfg['recent_prune_days']) ? max(1, (int) $cfg['recent_prune_days']) : 7;
+    $recentCutoff = gmdate('Y-m-d', strtotime('-' . $pruneDays . ' days'));
 
-    // Clear 0-count days only inside the freshly returned upstream window so old years remain preserved forever.
-    if ($ws && $we) {
-      $del = $pdo->prepare('DELETE FROM daily_platform_activity WHERE platform = :p AND activity_date BETWEEN :ws AND :we');
-      $del->execute(array(':p' => $platform, ':ws' => $ws, ':we' => $we));
+    // Two-zone non-destructive retention:
+    // - Archive zone (> 7 days old OR downgraded tier): NEVER delete, always GREATEST().
+    // - Recent zone (<= 7 days AND same/higher tier AND non-empty window): allows exact sync.
+    $allowRecentPrune = ($ws && $we && $newRank >= $prevRank && !empty($days));
+    if ($allowRecentPrune) {
+      $pruneStart = ($ws > $recentCutoff) ? $ws : $recentCutoff;
+      if ($pruneStart <= $we) {
+        $del = $pdo->prepare(
+          'DELETE FROM daily_platform_activity
+           WHERE platform = :p AND activity_date BETWEEN :ws AND :we AND source_tier = :st'
+        );
+        $del->execute(array(':p' => $platform, ':ws' => $pruneStart, ':we' => $we, ':st' => $sourceTier));
+      }
     }
 
     if (!empty($days)) {
+      $sameOrHigherTier = ($newRank >= $prevRank);
+      $updateExpr = $sameOrHigherTier
+        ? 'IF(activity_date >= :cutoff, VALUES(activity_count), GREATEST(activity_count, VALUES(activity_count)))'
+        : 'GREATEST(activity_count, VALUES(activity_count))';
       $ins = $pdo->prepare(
-        'INSERT INTO daily_platform_activity (platform, activity_date, activity_count)
-         VALUES (:p, :d, :c)
-         ON DUPLICATE KEY UPDATE activity_count = VALUES(activity_count)'
+        'INSERT INTO daily_platform_activity (platform, activity_date, activity_count, source_tier)
+         VALUES (:p, :d, :c, :st)
+         ON DUPLICATE KEY UPDATE
+           activity_count = ' . $updateExpr . ',
+           source_tier = IF(VALUES(activity_count) >= activity_count, VALUES(source_tier), source_tier)'
       );
       foreach ($days as $date => $count) {
-        if ((int) $count > 0) {
-          $ins->execute(array(':p' => $platform, ':d' => $date, ':c' => (int) $count));
+        $cnt = (int) $count;
+        if ($cnt > 0) {
+          $params = array(
+            ':p' => $platform,
+            ':d' => $date,
+            ':c' => $cnt,
+            ':st' => $sourceTier,
+          );
+          if ($sameOrHigherTier) {
+            $params[':cutoff'] = $recentCutoff;
+          }
+          $ins->execute($params);
         }
       }
     }
 
     $stmtStatus->execute(array(
-      ':p' => $platform,
-      ':h' => $meta['handle'],
-      ':u' => $meta['url'],
-      ':attempt' => $nowSql,
-      ':succ' => $nowSql,
-      ':err' => null,
-      ':ws' => $ws,
-      ':we' => $we,
+      ':p' => $platform, ':h' => $meta['handle'], ':u' => $meta['url'],
+      ':attempt' => $nowSql, ':succ' => $nowSql, ':err' => null, ':tier' => $sourceTier,
+      ':ws' => $ws, ':we' => $we,
       ':rs' => isset($res['remoteStreak']) ? $res['remoteStreak'] : null,
       ':rad' => isset($res['remoteActiveDays']) ? $res['remoteActiveDays'] : null,
     ));
+
+    $stmtHist->execute(array(
+      ':p' => $platform,
+      ':dt' => $nowSql,
+      ':tier' => $sourceTier,
+      ':ok' => 1,
+      ':err' => null,
+      ':dc' => count($days),
+      ':tc' => array_sum($days),
+    ));
+
+    // Keep sync history audit log compact (180 days)
+    $pdo->exec("DELETE FROM platform_sync_history WHERE synced_at < DATE_SUB(UTC_TIMESTAMP(), INTERVAL 180 DAY)");
 
     $pdo->commit();
   } catch (\Throwable $e) {
@@ -567,6 +773,8 @@ function hm_read_mysql_payload($pdo, $cfg) {
       'handle' => $meta['handle'],
       'url' => $meta['url'],
       'ok' => $ok,
+      'archived' => !empty($daysByPlatform[$key]),
+      'source' => ($st && !empty($st['last_source_tier'])) ? $st['last_source_tier'] : 'mysql',
       'syncedAt' => $syncedAt,
       'days' => isset($daysByPlatform[$key]) ? $daysByPlatform[$key] : array(),
     );
@@ -581,6 +789,154 @@ function hm_read_mysql_payload($pdo, $cfg) {
     'syncMode' => 'mysql+cron',
     'platforms' => $platforms,
   );
+}
+
+function hm_sync_github_projects($cfg, $pdo = null, $forcedProjects = null) {
+  $handle = isset($cfg['handles']['github']) ? $cfg['handles']['github'] : 'rajadityaaa23';
+  $topic = isset($cfg['github_project_topic']) ? strtolower((string) $cfg['github_project_topic']) : 'portfolio';
+  $excludes = isset($cfg['curated_repo_excludes']) && is_array($cfg['curated_repo_excludes'])
+    ? array_map('strtolower', $cfg['curated_repo_excludes'])
+    : array();
+
+  $fetchedList = null;
+  $syncOk = false;
+
+  if (is_array($forcedProjects)) {
+    $fetchedList = $forcedProjects;
+    $syncOk = true;
+  } else {
+    $url = 'https://api.github.com/users/' . rawurlencode($handle) . '/repos?sort=updated&per_page=100';
+    $headers = array('Accept: application/vnd.github+json');
+    if (!empty($cfg['github_token'])) {
+      $headers[] = 'Authorization: Bearer ' . trim($cfg['github_token']);
+    }
+    $res = hm_http_request($url, 'GET', $headers);
+    if ($res['ok']) {
+      $repos = json_decode($res['body'], true);
+      if (is_array($repos)) {
+        $syncOk = true;
+        $fetchedList = array();
+        foreach ($repos as $r) {
+          if (!is_array($r) || !empty($r['private']) || !empty($r['archived'])) {
+            continue;
+          }
+          $name = isset($r['name']) ? (string) $r['name'] : '';
+          if ($name === '' || in_array(strtolower($name), $excludes, true)) {
+            continue;
+          }
+          $topics = isset($r['topics']) && is_array($r['topics']) ? array_map('strtolower', $r['topics']) : array();
+          if ($topic !== '' && !in_array($topic, $topics, true)) {
+            continue;
+          }
+          $prettyTitle = ucwords(str_replace(array('-', '_'), ' ', $name));
+          $desc = !empty($r['description']) ? (string) $r['description'] : ('Public GitHub repository written in ' . (!empty($r['language']) ? $r['language'] : 'code') . '.');
+          $pushedIso = isset($r['pushed_at']) ? (string) $r['pushed_at'] : gmdate('c');
+          $fetchedList[] = array(
+            'repoName' => $name,
+            'fullName' => isset($r['full_name']) ? (string) $r['full_name'] : ($handle . '/' . $name),
+            'title' => $prettyTitle,
+            'description' => $desc,
+            'htmlUrl' => isset($r['html_url']) ? (string) $r['html_url'] : ('https://github.com/' . $handle . '/' . $name),
+            'homepageUrl' => !empty($r['homepage']) ? trim((string) $r['homepage']) : '',
+            'language' => !empty($r['language']) ? (string) $r['language'] : '',
+            'topics' => $topics,
+            'stars' => isset($r['stargazers_count']) ? (int) $r['stargazers_count'] : 0,
+            'pushedAt' => $pushedIso,
+          );
+        }
+      }
+    }
+  }
+
+  $projects = array();
+  if ($pdo) {
+    if ($syncOk && is_array($fetchedList)) {
+      $pdo->beginTransaction();
+      try {
+        $seen = array();
+        $ins = $pdo->prepare(
+          'INSERT INTO portfolio_projects (repo_name, full_name, title, description, html_url, homepage_url, primary_language, topics_json, stars, pushed_at, is_visible)
+           VALUES (:rn, :fn, :t, :d, :hu, :hp, :lang, :tp, :st, :pa, 1)
+           ON DUPLICATE KEY UPDATE
+             full_name = VALUES(full_name),
+             title = VALUES(title),
+             description = VALUES(description),
+             html_url = VALUES(html_url),
+             homepage_url = VALUES(homepage_url),
+             primary_language = VALUES(primary_language),
+             topics_json = VALUES(topics_json),
+             stars = VALUES(stars),
+             pushed_at = VALUES(pushed_at),
+             is_visible = 1'
+        );
+        foreach ($fetchedList as $p) {
+          $seen[] = $p['repoName'];
+          $pushedSql = !empty($p['pushedAt']) ? gmdate('Y-m-d H:i:s', strtotime($p['pushedAt'])) : gmdate('Y-m-d H:i:s');
+          $ins->execute(array(
+            ':rn' => $p['repoName'],
+            ':fn' => $p['fullName'],
+            ':t' => $p['title'],
+            ':d' => $p['description'],
+            ':hu' => $p['htmlUrl'],
+            ':hp' => !empty($p['homepageUrl']) ? $p['homepageUrl'] : null,
+            ':lang' => !empty($p['language']) ? $p['language'] : null,
+            ':tp' => json_encode(isset($p['topics']) ? $p['topics'] : array()),
+            ':st' => isset($p['stars']) ? (int) $p['stars'] : 0,
+            ':pa' => $pushedSql,
+          ));
+        }
+        if (!empty($seen)) {
+          $placeholders = implode(',', array_fill(0, count($seen), '?'));
+          $hideStmt = $pdo->prepare("UPDATE portfolio_projects SET is_visible = 0 WHERE repo_name NOT IN ($placeholders)");
+          $hideStmt->execute($seen);
+        } else {
+          $pdo->exec('UPDATE portfolio_projects SET is_visible = 0');
+        }
+        $pdo->commit();
+      } catch (\Throwable $e) {
+        if ($pdo->inTransaction()) {
+          $pdo->rollBack();
+        }
+      }
+    }
+
+    try {
+      $rows = $pdo->query('SELECT * FROM portfolio_projects WHERE is_visible = 1 ORDER BY pushed_at DESC, first_seen_at DESC')->fetchAll();
+      foreach ($rows as $row) {
+        $projects[] = array(
+          'repoName' => $row['repo_name'],
+          'fullName' => $row['full_name'],
+          'title' => $row['title'],
+          'description' => $row['description'],
+          'htmlUrl' => $row['html_url'],
+          'homepageUrl' => $row['homepage_url'] ? $row['homepage_url'] : '',
+          'language' => $row['primary_language'] ? $row['primary_language'] : '',
+          'topics' => json_decode((string) $row['topics_json'], true) ?: array(),
+          'stars' => (int) $row['stars'],
+          'pushedAt' => $row['pushed_at'] ? gmdate('c', strtotime($row['pushed_at'] . ' UTC')) : gmdate('c'),
+        );
+      }
+    } catch (\Throwable $e) {
+      $projects = $syncOk && is_array($fetchedList) ? $fetchedList : array();
+    }
+    $mode = 'mysql+cron';
+  } else {
+    $existing = hm_load_existing_projects($cfg);
+    $projects = ($syncOk && is_array($fetchedList)) ? $fetchedList : (isset($existing['projects']) ? $existing['projects'] : array());
+    $mode = $syncOk ? 'json-cache' : (isset($existing['syncMode']) ? $existing['syncMode'] : 'fallback');
+  }
+
+  $payload = array(
+    'generatedAt' => gmdate('c'),
+    'syncMode' => $mode,
+    'topicFilter' => $topic,
+    'ok' => $syncOk,
+    'projects' => $projects,
+  );
+  if (!empty($cfg['projects_cache_file'])) {
+    hm_write_cache_atomic($cfg['projects_cache_file'], $payload);
+  }
+  return $payload;
 }
 
 function hm_write_cache_atomic($path, $payload) {
@@ -599,6 +955,20 @@ function hm_write_cache_atomic($path, $payload) {
   }
   @chmod($tmp, 0644);
   return @rename($tmp, $path);
+}
+
+function hm_write_archive_backup($cfg, $payload) {
+  $dir = isset($cfg['backup_dir']) ? $cfg['backup_dir'] : '';
+  if (!$dir || empty($payload['platforms'])) {
+    return;
+  }
+  if (!is_dir($dir)) {
+    @mkdir($dir, 0755, true);
+  }
+  $monthly = rtrim($dir, '/') . '/heatmap-' . gmdate('Y-m') . '.json';
+  if (!is_file($monthly) || (time() - (int) @filemtime($monthly)) >= 86400) {
+    hm_write_cache_atomic($monthly, $payload);
+  }
 }
 
 function hm_sync_all($cfg, $forcedSourceResults = null) {
@@ -637,7 +1007,7 @@ function hm_sync_all($cfg, $forcedSourceResults = null) {
     if ($pdo) {
       foreach ($results as $key => $res) {
         if (isset($metas[$key])) {
-          hm_upsert_mysql_platform($pdo, $key, $metas[$key], $res);
+          hm_upsert_mysql_platform($pdo, $key, $metas[$key], $res, $cfg);
         }
       }
       $payload = hm_read_mysql_payload($pdo, $cfg);
@@ -645,28 +1015,41 @@ function hm_sync_all($cfg, $forcedSourceResults = null) {
       $existing = hm_load_existing_snapshot($cfg);
       $existingPlatforms = ($existing && isset($existing['platforms'])) ? $existing['platforms'] : array();
       $nowIso = gmdate('c');
+      $pruneDays = isset($cfg['recent_prune_days']) ? max(1, (int) $cfg['recent_prune_days']) : 7;
+      $recentCutoff = gmdate('Y-m-d', strtotime('-' . $pruneDays . ' days'));
       $platforms = array();
 
       foreach ($metas as $key => $meta) {
-        $prevDays = isset($existingPlatforms[$key]['days']) && is_array($existingPlatforms[$key]['days'])
-          ? $existingPlatforms[$key]['days']
-          : array();
+        $prevObj = isset($existingPlatforms[$key]) ? $existingPlatforms[$key] : array();
+        $prevDays = (isset($prevObj['days']) && is_array($prevObj['days'])) ? $prevObj['days'] : array();
+        $prevTier = isset($prevObj['source']) ? $prevObj['source'] : 'public';
+        $prevRank = hm_source_rank($prevTier);
         $res = isset($results[$key]) ? $results[$key] : array('ok' => false, 'error' => 'Not fetched');
 
         if (!empty($res['ok'])) {
           $merged = $prevDays;
           $ws = isset($res['windowStart']) ? $res['windowStart'] : null;
           $we = isset($res['windowEnd']) ? $res['windowEnd'] : null;
-          if ($ws && $we) {
+          $newTier = isset($res['source']) ? (string) $res['source'] : 'api';
+          $newRank = hm_source_rank($newTier);
+
+          if ($ws && $we && $newRank >= $prevRank && !empty($res['days'])) {
+            $pruneStart = ($ws > $recentCutoff) ? $ws : $recentCutoff;
             foreach ($merged as $d => $_) {
-              if ($d >= $ws && $d <= $we) {
+              if ($d >= $pruneStart && $d <= $we) {
                 unset($merged[$d]);
               }
             }
           }
           foreach ($res['days'] as $d => $c) {
-            if ((int) $c > 0) {
-              $merged[$d] = (int) $c;
+            $cnt = (int) $c;
+            if ($cnt <= 0) {
+              continue;
+            }
+            if ($d >= $recentCutoff && $newRank >= $prevRank) {
+              $merged[$d] = $cnt;
+            } else {
+              $merged[$d] = isset($merged[$d]) ? max($merged[$d], $cnt) : $cnt;
             }
           }
           ksort($merged);
@@ -676,8 +1059,9 @@ function hm_sync_all($cfg, $forcedSourceResults = null) {
             'handle' => $meta['handle'],
             'url' => $meta['url'],
             'ok' => true,
+            'archived' => !empty($merged),
             'syncedAt' => $nowIso,
-            'source' => isset($res['source']) ? $res['source'] : 'api',
+            'source' => ($newRank >= $prevRank) ? $newTier : $prevTier,
             'days' => $merged,
           );
         } else {
@@ -686,8 +1070,10 @@ function hm_sync_all($cfg, $forcedSourceResults = null) {
             'unit' => $meta['unit'],
             'handle' => $meta['handle'],
             'url' => $meta['url'],
-            'ok' => !empty($prevDays),
-            'syncedAt' => isset($existingPlatforms[$key]['syncedAt']) ? $existingPlatforms[$key]['syncedAt'] : $nowIso,
+            'ok' => false,
+            'archived' => !empty($prevDays),
+            'syncedAt' => isset($prevObj['syncedAt']) ? $prevObj['syncedAt'] : $nowIso,
+            'source' => $prevTier,
             'error' => isset($res['error']) ? $res['error'] : 'Sync failed',
             'days' => $prevDays,
           );
@@ -703,6 +1089,12 @@ function hm_sync_all($cfg, $forcedSourceResults = null) {
     }
 
     hm_write_cache_atomic($cfg['cache_file'], $payload);
+    hm_write_archive_backup($cfg, $payload);
+
+    if (!is_array($forcedSourceResults)) {
+      hm_sync_github_projects($cfg, $pdo);
+    }
+
     return array('skipped' => false, 'payload' => $payload);
   } finally {
     if ($fp) {
@@ -710,4 +1102,203 @@ function hm_sync_all($cfg, $forcedSourceResults = null) {
       fclose($fp);
     }
   }
+}
+
+function hm_send_cors_headers($cfg, $methods = 'GET, OPTIONS', $allowHeaders = 'Content-Type') {
+  $origin = isset($_SERVER['HTTP_ORIGIN']) ? trim((string) $_SERVER['HTTP_ORIGIN']) : '';
+  $allowedOrigin = '';
+  if ($origin !== '') {
+    if (!empty($cfg['cors_origins']) && in_array($origin, $cfg['cors_origins'], true)) {
+      $allowedOrigin = $origin;
+    } elseif (!empty($cfg['allow_vercel_previews']) && preg_match('#^https://[a-z0-9.-]+\.vercel\.app$#i', $origin)) {
+      $allowedOrigin = $origin;
+    }
+  }
+  if ($allowedOrigin !== '') {
+    header('Access-Control-Allow-Origin: ' . $allowedOrigin);
+    header('Vary: Origin');
+  } else {
+    header('Access-Control-Allow-Origin: *');
+  }
+  header('Access-Control-Allow-Methods: ' . $methods);
+  header('Access-Control-Allow-Headers: ' . $allowHeaders);
+  header('Content-Type: application/json; charset=utf-8');
+  header('X-Content-Type-Options: nosniff');
+}
+
+function hm_safe_url($raw, $allowLocalPath = false) {
+  $url = trim((string) $raw);
+  if ($url === '') {
+    return '';
+  }
+  if ($allowLocalPath && strpos($url, '/') === 0 && strpos($url, '//') !== 0 && strpos($url, '..') === false) {
+    if (preg_match('#^/[A-Za-z0-9_./%-]+$#', $url)) {
+      return $url;
+    }
+    return '';
+  }
+  if (filter_var($url, FILTER_VALIDATE_URL) !== false && preg_match('#^https?://#i', $url)) {
+    return $url;
+  }
+  return '';
+}
+
+function hm_extract_linkedin_urn($raw) {
+  $str = trim((string) $raw);
+  if ($str === '') {
+    return '';
+  }
+  if (preg_match('/urn:li:(activity|share|ugcPost):(\d{10,25})/i', $str, $m)) {
+    return 'urn:li:' . strtolower($m[1]) . ':' . $m[2];
+  }
+  if (preg_match('/-(activity|share|ugcPost)-(\d{10,25})(?:[^0-9]|$)/i', $str, $m)) {
+    $kind = strtolower($m[1]);
+    if ($kind === 'ugcpost') {
+      $kind = 'ugcPost';
+    }
+    return 'urn:li:' . $kind . ':' . $m[2];
+  }
+  return '';
+}
+
+function hm_sanitize_cert_slug($raw) {
+  $s = strtolower(trim((string) $raw));
+  $s = preg_replace('/[^a-z0-9]+/', '-', $s);
+  $s = trim((string) $s, '-');
+  if (strlen($s) > 100) {
+    $s = substr($s, 0, 100);
+    $s = rtrim($s, '-');
+  }
+  return $s !== '' ? $s : ('cert-' . substr(md5((string) microtime(true)), 0, 8));
+}
+
+function hm_normalize_cert_item($row, $defaultProfile = 'https://www.linkedin.com/in/rajadityaaa23/details/certifications/') {
+  if (!is_array($row)) {
+    return null;
+  }
+  $title = trim((string) (isset($row['title']) ? $row['title'] : (isset($row['name']) ? $row['name'] : '')));
+  $issuer = trim((string) (isset($row['issuer']) ? $row['issuer'] : (isset($row['authority']) ? $row['authority'] : 'Verified Issuer')));
+  if ($title === '') {
+    return null;
+  }
+  $rawSlug = isset($row['slug']) && $row['slug'] !== '' ? $row['slug'] : ($title . '-' . $issuer);
+  $postRaw = isset($row['linkedin_post_url']) ? $row['linkedin_post_url'] : (isset($row['linkedinPostUrl']) ? $row['linkedinPostUrl'] : '');
+  $urnRaw = isset($row['linkedin_embed_urn']) ? $row['linkedin_embed_urn'] : (isset($row['linkedinEmbedUrn']) ? $row['linkedinEmbedUrn'] : '');
+  $urn = hm_extract_linkedin_urn($urnRaw !== '' ? $urnRaw : $postRaw);
+  $postUrl = hm_safe_url($postRaw, false);
+  if ($postUrl === '' && $urn !== '') {
+    $postUrl = 'https://www.linkedin.com/feed/update/' . $urn . '/';
+  }
+  return array(
+    'slug' => hm_sanitize_cert_slug($rawSlug),
+    'title' => substr($title, 0, 180),
+    'issuer' => substr($issuer !== '' ? $issuer : 'Verified', 0, 120),
+    'issuedLabel' => substr(trim((string) (isset($row['issued_label']) ? $row['issued_label'] : (isset($row['issuedLabel']) ? $row['issuedLabel'] : 'Issued'))), 0, 48),
+    'issuedDate' => trim((string) (isset($row['issued_date']) ? $row['issued_date'] : (isset($row['issuedDate']) ? $row['issuedDate'] : ''))),
+    'credentialId' => substr(trim((string) (isset($row['credential_id']) ? $row['credential_id'] : (isset($row['credentialId']) ? $row['credentialId'] : ''))), 0, 80),
+    'verifyUrl' => hm_safe_url(isset($row['verify_url']) ? $row['verify_url'] : (isset($row['verifyUrl']) ? $row['verifyUrl'] : ''), false),
+    'linkedinPostUrl' => $postUrl,
+    'linkedinEmbedUrn' => $urn,
+    'linkedinProfileUrl' => hm_safe_url(isset($row['linkedin_profile_url']) ? $row['linkedin_profile_url'] : (isset($row['linkedinProfileUrl']) ? $row['linkedinProfileUrl'] : $defaultProfile), false) ?: $defaultProfile,
+    'pdfUrl' => hm_safe_url(isset($row['pdf_url']) ? $row['pdf_url'] : (isset($row['pdfUrl']) ? $row['pdfUrl'] : ''), true),
+    'badgeLabel' => substr(trim((string) (isset($row['badge_label']) ? $row['badge_label'] : (isset($row['badgeLabel']) ? $row['badgeLabel'] : 'Verified'))), 0, 48) ?: 'Verified',
+    'sortOrder' => isset($row['sort_order']) ? (int) $row['sort_order'] : (isset($row['sortOrder']) ? (int) $row['sortOrder'] : 100),
+  );
+}
+
+function hm_load_cert_fallback($cfg) {
+  $defaultProfile = !empty($cfg['linkedin_certs_profile_url']) ? $cfg['linkedin_certs_profile_url'] : 'https://www.linkedin.com/in/rajadityaaa23/details/certifications/';
+  $path = isset($cfg['certs_fallback_file']) ? $cfg['certs_fallback_file'] : '';
+  if ($path && is_file($path) && is_readable($path)) {
+    $dec = json_decode((string) file_get_contents($path), true);
+    if (is_array($dec) && isset($dec['certifications']) && is_array($dec['certifications'])) {
+      $dec['linkedinProfileUrl'] = $defaultProfile;
+      return $dec;
+    }
+  }
+  return array(
+    'generatedAt' => gmdate('c'),
+    'syncMode' => 'baseline-snapshot',
+    'linkedinProfileUrl' => $defaultProfile,
+    'certifications' => array(),
+  );
+}
+
+function hm_build_certs_payload($cfg, $pdo = null) {
+  $defaultProfile = !empty($cfg['linkedin_certs_profile_url']) ? $cfg['linkedin_certs_profile_url'] : 'https://www.linkedin.com/in/rajadityaaa23/details/certifications/';
+  $bySlug = array();
+  $syncMode = 'baseline-snapshot';
+
+  if ($pdo) {
+    hm_ensure_certs_schema($pdo, false);
+    try {
+      $totalRows = (int) $pdo->query('SELECT COUNT(*) FROM linkedin_certifications')->fetchColumn();
+      if ($totalRows > 0) {
+        $syncMode = 'mysql+admin';
+        $rows = $pdo->query('SELECT * FROM linkedin_certifications WHERE is_published = 1 ORDER BY sort_order ASC, COALESCE(issued_date, "1970-01-01") DESC, id DESC')->fetchAll();
+        foreach ($rows as $row) {
+          $item = hm_normalize_cert_item($row, $defaultProfile);
+          if ($item) {
+            $bySlug[$item['slug']] = $item;
+          }
+        }
+      }
+    } catch (\Throwable $e) {
+    }
+  }
+
+  if ($syncMode !== 'mysql+admin') {
+    $fb = hm_load_cert_fallback($cfg);
+    foreach ($fb['certifications'] as $row) {
+      $item = hm_normalize_cert_item($row, $defaultProfile);
+      if ($item) {
+        $bySlug[$item['slug']] = $item;
+      }
+    }
+  }
+
+  $gistUrl = !empty($cfg['certs_gist_raw_url']) ? hm_safe_url($cfg['certs_gist_raw_url'], false) : '';
+  if ($gistUrl !== '') {
+    $res = hm_http_request($gistUrl, 'GET', array('Accept: application/json'), null, 6);
+    if (!empty($res['ok']) && strlen((string) $res['body']) <= 200000) {
+      $decoded = json_decode((string) $res['body'], true);
+      $list = is_array($decoded) && isset($decoded['certifications']) && is_array($decoded['certifications'])
+        ? $decoded['certifications']
+        : (is_array($decoded) ? $decoded : array());
+      foreach ($list as $row) {
+        $item = hm_normalize_cert_item($row, $defaultProfile);
+        if ($item && !isset($bySlug[$item['slug']])) {
+          $bySlug[$item['slug']] = $item;
+        }
+      }
+      if ($syncMode === 'mysql+admin') {
+        $syncMode = 'mysql+gist';
+      } elseif (!empty($bySlug)) {
+        $syncMode = 'gist-sync';
+      }
+    }
+  }
+
+  $certs = array_values($bySlug);
+  usort($certs, function ($a, $b) {
+    if ($a['sortOrder'] !== $b['sortOrder']) {
+      return ($a['sortOrder'] < $b['sortOrder']) ? -1 : 1;
+    }
+    return strcmp((string) $b['issuedDate'], (string) $a['issuedDate']);
+  });
+
+  return array(
+    'generatedAt' => gmdate('c'),
+    'syncMode' => $syncMode,
+    'linkedinProfileUrl' => $defaultProfile,
+    'certifications' => $certs,
+  );
+}
+
+function hm_sync_certs_cache($cfg, $pdo = null) {
+  $payload = hm_build_certs_payload($cfg, $pdo);
+  if (!empty($cfg['certs_cache_file'])) {
+    hm_write_cache_atomic($cfg['certs_cache_file'], $payload);
+  }
+  return $payload;
 }

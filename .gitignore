@@ -19,6 +19,11 @@ scratch/
 public/api/.heatmap-config.php
 public/data/.sync.lock
 public/data/heatmap-cache.json
+public/data/projects-cache.json
+public/data/certs-cache.json
+public/data/backups/
+public/certs/*
+!public/certs/.htaccess
 
 # Logs
 npm-debug.log*
