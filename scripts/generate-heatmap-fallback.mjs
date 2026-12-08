@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const UA = 'Mozilla/5.0 (compatible; AdityaPortfolioSync/1.0)';
 const HANDLES = {
@@ -357,7 +358,7 @@ export function mergeNonDestructivePlatform(prevPlatform, nextResult, meta, nowI
   };
 }
 
-export async function buildLiveSnapshot() {
+export async function buildLiveSnapshot(prevHeatmap = null, prevProjects = null) {
   const now = new Date().toISOString();
   const metas = {
     github: { label: 'GitHub', unit: 'contributions', handle: HANDLES.github, url: PROFILE_URLS.github },
@@ -375,15 +376,16 @@ export async function buildLiveSnapshot() {
     fetchHackerRank(HANDLES.hackerrank),
   ]);
 
+  const prevPlatforms = (prevHeatmap && typeof prevHeatmap.platforms === 'object') ? prevHeatmap.platforms : {};
   const keys = ['github', 'leetcode', 'codeforces', 'codechef', 'hackerrank'];
   const platforms = {};
   keys.forEach((key, i) => {
     const r = results[i];
     const nextRes = r.status === 'fulfilled' ? r.value : { ok: false, error: r.reason?.message || 'Fetch error' };
-    platforms[key] = mergeNonDestructivePlatform(null, nextRes, metas[key], now);
+    platforms[key] = mergeNonDestructivePlatform(prevPlatforms[key] || null, nextRes, metas[key], now);
   });
 
-  let projects = [];
+  let projects = Array.isArray(prevProjects?.projects) ? prevProjects.projects : [];
   let projectsOk = false;
   try {
     projects = await fetchGitHubPortfolioProjects(HANDLES.github);
@@ -407,12 +409,15 @@ export async function buildLiveSnapshot() {
   };
 }
 
-const isMain = import.meta.url === `file://${process.argv[1]}`;
+const isMain = Boolean(process.argv[1]) && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href;
 if (isMain) {
   const hmOut = path.resolve(process.cwd(), 'public/data/heatmap-fallback.json');
   const prOut = path.resolve(process.cwd(), 'public/data/projects-fallback.json');
   fs.mkdirSync(path.dirname(hmOut), { recursive: true });
-  const snap = await buildLiveSnapshot();
+  const readJsonSafe = (p) => {
+    try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; }
+  };
+  const snap = await buildLiveSnapshot(readJsonSafe(hmOut), readJsonSafe(prOut));
   fs.writeFileSync(hmOut, JSON.stringify(snap.heatmap, null, 2) + '\n', 'utf8');
   fs.writeFileSync(prOut, JSON.stringify(snap.projects, null, 2) + '\n', 'utf8');
   const summary = Object.entries(snap.heatmap.platforms).map(([k, v]) => {

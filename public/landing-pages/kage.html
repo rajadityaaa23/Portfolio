@@ -8676,10 +8676,22 @@ function wireHeatMap() {
     return 4;
   };
 
+  const safeHttpUrl = raw => {
+    if (!raw || typeof raw !== 'string') return '';
+    try {
+      const u = new URL(raw.trim());
+      return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+    } catch (e) { return ''; }
+  };
+
   const renderInspector = iso => {
     if (!inspectorEl || !iso) return;
     const plats = getPlatforms();
     const dateLabel = prettyDate(iso);
+    inspectorEl.textContent = '';
+    const bDate = document.createElement('b');
+    bDate.textContent = dateLabel;
+    inspectorEl.appendChild(bDate);
     if (state.tab === 'overall') {
       let total = 0;
       const parts = [];
@@ -8691,17 +8703,25 @@ function wireHeatMap() {
         }
       });
       if (total <= 0) {
-        inspectorEl.innerHTML = '<b>' + dateLabel + '</b> — 0 recorded activities across all platforms.';
+        inspectorEl.appendChild(document.createTextNode(' — 0 recorded activities across all platforms.'));
       } else {
         const word = total === 1 ? 'activity' : 'activities';
-        inspectorEl.innerHTML = '<b>' + dateLabel + '</b> — <b>' + total + ' ' + word + '</b> (' + parts.join(' · ') + ')';
+        inspectorEl.appendChild(document.createTextNode(' — '));
+        const bTotal = document.createElement('b');
+        bTotal.textContent = total + ' ' + word;
+        inspectorEl.appendChild(bTotal);
+        inspectorEl.appendChild(document.createTextNode(' (' + parts.join(' · ') + ')'));
       }
     } else {
       const info = plats[state.tab] || DEFAULT_META[state.tab];
       const val = Number((info && info.days && info.days[iso]) || 0);
       const unitRaw = (info && info.unit) || 'activities';
       const unit = val === 1 ? unitRaw.replace(/s$/, '') : unitRaw;
-      inspectorEl.innerHTML = '<b>' + dateLabel + '</b> — <b>' + val + ' ' + unit + '</b> on ' + (info.label || state.tab);
+      inspectorEl.appendChild(document.createTextNode(' — '));
+      const bVal = document.createElement('b');
+      bVal.textContent = val + ' ' + unit;
+      inspectorEl.appendChild(bVal);
+      inspectorEl.appendChild(document.createTextNode(' on ' + (info.label || state.tab)));
     }
   };
 
@@ -8904,7 +8924,7 @@ function wireHeatMap() {
         label: src.label || base.label,
         unit: src.unit || base.unit,
         handle: src.handle || base.handle,
-        url: src.url || base.url,
+        url: safeHttpUrl(src.url) || base.url,
         ok: src.ok !== false,
         archived: Boolean(src.archived) || Object.keys(days).length > 0,
         source: src.source || 'api',

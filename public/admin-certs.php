@@ -38,9 +38,10 @@ function parse_linkedin_csv_date($raw) {
   if ($txt === '') {
     return array('label' => '', 'sql' => null);
   }
-  $ts = strtotime($txt);
-  if ($ts === false && preg_match('/^[A-Za-z]{3,9}\s+\d{4}$/', $txt)) {
+  if (preg_match('/^[A-Za-z]{3,9}\s+\d{4}$/', $txt)) {
     $ts = strtotime('1 ' . $txt);
+  } else {
+    $ts = strtotime($txt);
   }
   return array(
     'label' => substr($txt, 0, 48),
@@ -254,7 +255,7 @@ if ($isAuthed && $method === 'POST' && $errorMsg === '') {
       $fp = fopen($_FILES['csv_file']['tmp_name'], 'rb');
       $colMap = null;
       $imported = 0;
-      while ($fp && ($row = fgetcsv($fp, 0, ',')) !== false) {
+      while ($fp && ($row = fgetcsv($fp, 0, ',', '"', '\\')) !== false) {
         if (!is_array($row) || count(array_filter($row, 'strlen')) === 0) {
           continue;
         }
