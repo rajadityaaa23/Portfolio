@@ -1,0 +1,11 @@
+---
+deployment:
+  tasks:
+    - export PATH=/home/rwwhbbz9mrljzxjq/nodevenv/portfolio/20/bin:$PATH
+    - export NODE_OPTIONS="--max-old-space-size=1536"
+    - export REPOPATH=/home/rwwhbbz9mrljzxjq/portfolio
+    - export DEPLOYPATH=/home/rwwhbbz9mrljzxjq/public_html/
+    - cd $REPOPATH && npm ci --no-audit --no-fund
+    - cd $REPOPATH && npm run build
+    - /bin/cp -Rf $REPOPATH/out/* $DEPLOYPATH
+    - /bin/cp -f $REPOPATH/out/.htaccess $DEPLOYPATH 2>/dev/null || true
