@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/rwwhbbz9mrljzxjq/public_html/
+    - /bin/cp -Rf /home/rwwhbbz9mrljzxjq/portfolio/* $DEPLOYPATH
+    - /bin/cp -f /home/rwwhbbz9mrljzxjq/portfolio/.htaccess $DEPLOYPATH 2>/dev/null || true

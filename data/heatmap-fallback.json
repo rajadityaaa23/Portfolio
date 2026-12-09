@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-08T22:13:48.032Z",
+  "timezone": "Asia/Kolkata",
+  "syncMode": "baseline-snapshot",
+  "platforms": {
+    "github": {
+      "label": "GitHub",
+      "unit": "contributions",
+      "handle": "rajadityaaa23",
+      "url": "https://github.com/rajadityaaa23",
+      "ok": true,
+      "archived": true,
+      "syncedAt": "2026-12-08T22:13:48.032Z",
+      "source": "public-contributions",
+      "days": {
+        "2026-01-28": 1,
+        "2026-04-30": 1,
+        "2026-05-06": 1,
+        "2026-08-14": 5,
+        "2026-10-14": 1,
+        "2026-11-13": 6,
+        "2026-12-01": 3,
+        "2026-12-03": 5,
+        "2026-12-06": 1,
+        "2026-12-08": 5
+      }
+    },
+    "leetcode": {
+      "label": "LeetCode",
+      "unit": "submissions",
+      "handle": "rajadityaaa23",
+      "url": "https://leetcode.com/u/rajadityaaa23/",
+      "ok": true,
+      "archived": true,
+      "syncedAt": "2026-12-08T22:13:48.032Z",
+      "source": "graphql",
+      "days": {
+        "2026-08-09": 12
+      }
+    },
+    "codeforces": {
+      "label": "Codeforces",
+      "unit": "submissions",
+      "handle": "23rajaditya",
+      "url": "https://codeforces.com/profile/23rajaditya",
+      "ok": true,
+      "archived": false,
+      "syncedAt": "2026-12-08T22:13:48.032Z",
+      "source": "rest-api",
+      "days": {}
+    },
+    "codechef": {
+      "label": "CodeChef",
+      "unit": "submissions",
+      "handle": "rajadityaaa23",
+      "url": "https://www.codechef.com/users/rajadityaaa23",
+      "ok": true,
+      "archived": true,
+      "syncedAt": "2026-12-08T22:13:48.032Z",
+      "source": "profile-stats",
+      "days": {
+        "2026-08-23": 21,
+        "2026-08-24": 2,
+        "2026-08-26": 22,
+        "2026-09-01": 3,
+        "2026-09-11": 4,
+        "2026-09-12": 20,
+        "2026-09-17": 1
+      }
+    },
+    "hackerrank": {
+      "label": "HackerRank",
+      "unit": "submissions",
+      "handle": "rajadityaaa23",
+      "url": "https://www.hackerrank.com/profile/rajadityaaa23",
+      "ok": true,
+      "archived": true,
+      "syncedAt": "2026-12-08T22:13:48.032Z",
+      "source": "rest-api",
+      "days": {
+        "2026-07-07": 1
+      }
+    }
+  }
+}
