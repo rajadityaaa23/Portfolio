@@ -71,20 +71,21 @@ jobs:
           )
 
           TREE_SHA="$(GIT_DIR="$REPO_DIR/.git" GIT_INDEX_FILE="$TMP_INDEX" git write-tree)"
-          SHORT_SHA="${GITHUB_SHA:0:7}"
+          FULL_SHA="${GITHUB_SHA:-$(git rev-parse HEAD)}"
+          SHORT_SHA="${FULL_SHA:0:7}"
           COMMIT_MSG="Deploy static build from ${SHORT_SHA}"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           set +e
-          git ls-remote --exit-code --heads origin cpanel-deploy >/dev/null
+          git ls-remote --exit-code --heads origin refs/heads/cpanel-deploy >/dev/null
           BRANCH_EXISTS_STATUS=$?
           set -e
 
           if [ "$BRANCH_EXISTS_STATUS" -eq 0 ]; then
-            git fetch --depth=1 origin cpanel-deploy
-            PARENT_SHA="$(git rev-parse FETCH_HEAD)"
+            git fetch --depth=1 --no-tags origin +refs/heads/cpanel-deploy:refs/remotes/origin/cpanel-deploy
+            PARENT_SHA="$(git rev-parse refs/remotes/origin/cpanel-deploy)"
             PARENT_TREE_SHA="$(git rev-parse "${PARENT_SHA}^{tree}")"
 
             if [ "$TREE_SHA" = "$PARENT_TREE_SHA" ]; then
