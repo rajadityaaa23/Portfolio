@@ -1,0 +1,103 @@
+name: Build and Deploy to cPanel Branch
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cpanel-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static export
+        run: npm run build
+
+      - name: Prepare cPanel static artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d out
+          test -f out/index.html
+          test -f out/.htaccess
+
+          cat <<'EOF' > out/.cpanel.yml
+          ---
+          deployment:
+            tasks:
+              - export DEPLOYPATH=/home/rwwhbbz9mrljzxjq/public_html/
+              - /bin/cp -Rf /home/rwwhbbz9mrljzxjq/portfolio/* $DEPLOYPATH
+              - /bin/cp -f /home/rwwhbbz9mrljzxjq/portfolio/.htaccess $DEPLOYPATH 2>/dev/null || true
+          EOF
+
+          : > out/.nojekyll
+
+      - name: Publish out/ to cpanel-deploy branch
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          REPO_DIR="$PWD"
+          TMP_INDEX="$(mktemp)"
+          trap 'rm -f "$TMP_INDEX"' EXIT
+          rm -f "$TMP_INDEX"
+
+          (
+            cd "$REPO_DIR/out"
+            GIT_DIR="$REPO_DIR/.git" \
+            GIT_WORK_TREE="$PWD" \
+            GIT_INDEX_FILE="$TMP_INDEX" \
+              git add -A -f
+          )
+
+          TREE_SHA="$(GIT_DIR="$REPO_DIR/.git" GIT_INDEX_FILE="$TMP_INDEX" git write-tree)"
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          COMMIT_MSG="Deploy static build from ${SHORT_SHA}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          set +e
+          git ls-remote --exit-code --heads origin cpanel-deploy >/dev/null
+          BRANCH_EXISTS_STATUS=$?
+          set -e
+
+          if [ "$BRANCH_EXISTS_STATUS" -eq 0 ]; then
+            git fetch --depth=1 origin cpanel-deploy
+            PARENT_SHA="$(git rev-parse FETCH_HEAD)"
+            PARENT_TREE_SHA="$(git rev-parse "${PARENT_SHA}^{tree}")"
+
+            if [ "$TREE_SHA" = "$PARENT_TREE_SHA" ]; then
+              echo "cpanel-deploy tree ($TREE_SHA) is already up to date; skipping commit and push."
+              exit 0
+            fi
+
+            COMMIT_SHA="$(git commit-tree "$TREE_SHA" -p "$PARENT_SHA" -m "$COMMIT_MSG")"
+            git push origin "$COMMIT_SHA:refs/heads/cpanel-deploy"
+          elif [ "$BRANCH_EXISTS_STATUS" -eq 2 ]; then
+            COMMIT_SHA="$(git commit-tree "$TREE_SHA" -m "$COMMIT_MSG")"
+            git push origin "$COMMIT_SHA:refs/heads/cpanel-deploy"
+          else
+            echo "Error checking remote branch cpanel-deploy (exit $BRANCH_EXISTS_STATUS)" >&2
+            exit "$BRANCH_EXISTS_STATUS"
+          fi
