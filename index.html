@@ -1147,10 +1147,10 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 .card-thumb{
   position:absolute;
-  top:48px;
+  top:56px;
   left:6px;
   right:6px;
-  bottom:96px;
+  bottom:136px;
   z-index:1;
   display:flex;
   align-items:center;
@@ -1176,7 +1176,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   transform:scale(1.08);
 }
 .card.card-graph-card.is-expanded .card-thumb-img{
-  opacity:0.13;
+  opacity:0.09;
   transform:scale(1.08);
 }
 .card.card-graph-card.is-slim .card-thumb-img{
@@ -1246,7 +1246,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   overflow:hidden;
   flex-shrink:0;
   position:relative;
-  background:#070a0f;
+  background:#05080b;
   border:1px solid rgba(224,35,28,0.42);
   box-shadow:0 6px 18px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.08);
 }
@@ -1254,9 +1254,9 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   width:100%;
   height:100%;
   display:block;
-  object-fit:cover;
-  object-position:center 48%;
-  transform:scale(1.26);
+  object-fit:contain;
+  object-position:center center;
+  transform:scale(1.06);
 }
 .card-head-copy{
   min-width:0;
@@ -1404,7 +1404,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 /* Expanded Detail Panel (Desktop: absolute pre-sized inner box to avoid text reflow during width glide) */
 .card-expand-panel{
   position:absolute;
-  top:90px;
+  top:96px;
   left:26px;
   right:26px;
   bottom:22px;
@@ -2065,7 +2065,7 @@ body[data-layout-gallery="b"] .card{
     transform:none;
   }
   .card.card-graph-card.is-expanded .card-thumb-img{
-    opacity:0.12;
+    opacity:0.075;
     transform:none;
   }
   .card.card-graph-card .card-head-top{
