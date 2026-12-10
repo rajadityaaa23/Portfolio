@@ -3214,6 +3214,8 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 /* ============================================================= mobile & tablet full optimization */
 @media (max-width:960px){
   .sec{ padding:clamp(64px,10vh,112px) max(var(--pad), var(--safe-r)) clamp(64px,10vh,112px) max(var(--pad), var(--safe-l)); }
+  .hero-foot{ padding-bottom:8px; }
+  .portrait-exit-wrap{ margin:20px auto 26px; }
   .foot{ padding-top:clamp(72px,10vh,110px) !important; }
   .foot li a{ display:inline-block; padding:5px 0; }
   .contact-pill-links a{ padding:8px 14px; }
@@ -3224,6 +3226,8 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
 @media (max-width:560px){
   .hero-top{ padding-top:calc(var(--nav-h) + 10px); }
+  .sec-head{ gap:10px; margin-bottom:24px; }
+  .sec-head .k:last-child{ display:none; }
   .h-hero, .h-hero-big{ font-size:clamp(42px, 12vw, 58px); }
   .hero-tagline-quote{ font-size:clamp(14px, 3.8vw, 18px); margin:4px 0 12px; }
   .portrait-card{ padding:13px; border-radius:20px; }
@@ -3296,13 +3300,15 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   }
   .portrait-card{ padding:11px; border-radius:18px; }
   .portrait-badge{ top:16px; right:16px; padding:4px 9px; font-size:8px; }
-  .portrait-img-wrap{ max-height:148px; aspect-ratio:1 / 0.8; border-radius:12px; }
+  .portrait-img-wrap{ max-height:156px; aspect-ratio:1 / 0.86; border-radius:12px; }
+  .portrait-img{ object-position:center 22%; }
   .portrait-meta{ margin-top:8px; gap:2px; }
   .portrait-meta b{ font-size:12.5px; }
   .portrait-meta span{ font-size:10.5px; }
   .portrait-tags{ display:none; }
-  .portrait-actions{ margin-top:8px !important; gap:8px !important; }
-  .portrait-resume-badge{ padding:5px 12px; font-size:10px; }
+  .portrait-actions{ margin-top:8px !important; gap:6px 10px !important; }
+  .portrait-resume-badge{ padding:5px 11px; font-size:9.5px; }
+  .portrait-download-link, .portrait-actions a{ font-size:9.5px !important; white-space:nowrap; }
   .hero-foot{ grid-column:1; grid-row:2; width:100%; padding-bottom:0; }
   body[data-layout-hero="b"] .chapters{
     grid-template-columns:repeat(5, minmax(0, 1fr));
@@ -3320,7 +3326,18 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   .cert-modal-frame-wrap iframe{ min-height:200px !important; }
 }
 
-/* Touch Devices: prevent sticky hover lifts, prevent iOS select zoom, keep landscape foreground gentle */
+/* Touch & Small Viewports: prevent sticky hover lifts, keep tap targets >= 44px, prevent iOS select zoom, keep foreground gentle */
+@media (max-width:960px), (hover:none) and (pointer:coarse){
+  .cert-modal-close{ width:44px; height:44px; }
+  #fg-sky .fg.fg-active{
+    height:min(28svh, 200px);
+    opacity:0.36;
+  }
+  #fg-sky.fg-roadmap-clear .fg[data-fg="gate"]{
+    opacity:0;
+  }
+}
+
 @media (hover:none) and (pointer:coarse){
   .edu-card:hover, .project-card:hover, .li-cert-card:hover, .contact-card:hover,
   .skill-pill:hover, .project-link:hover, .hm-tab:hover, .cert-modal-btn:hover,
@@ -3338,9 +3355,12 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 }
 
 @media (max-height:520px) and (hover:none) and (pointer:coarse){
-  .fg.fg-active{
-    height:min(44svh, 220px);
-    opacity:0.72;
+  #fg-sky .fg.fg-active{
+    height:min(32svh, 145px);
+    opacity:0.32;
+  }
+  #fg-sky.fg-roadmap-clear .fg[data-fg="gate"]{
+    opacity:0;
   }
 }
 </style>
@@ -5356,6 +5376,9 @@ const FINE_HOVER_MQ = matchMedia('(hover: hover) and (pointer: fine)');
 const COARSE_NO_HOVER_MQ = matchMedia('(hover: none), (pointer: coarse)');
 const isPhoneOrTablet = () => COARSE_NO_HOVER_MQ.matches && !FINE_HOVER_MQ.matches;
 let programmaticScrollUntil = 0;
+const cancelProgrammaticScroll = () => { programmaticScrollUntil = 0; };
+addEventListener('touchstart', cancelProgrammaticScroll, { passive: true });
+addEventListener('wheel', cancelProgrammaticScroll, { passive: true });
 
 const clamp  = (v, a, b) => v < a ? a : (v > b ? b : v);
 const sat    = v => clamp(v, 0, 1);
@@ -7968,6 +7991,7 @@ function wireSkillsetStrip() {
   let boundsTimer = 0;
   let scrollEvalRaf = 0;
   let scrollFollowTimer = 0;
+  let lastEvalScrollY = window.scrollY || window.pageYOffset || 0;
   const expandedSet = new Set();
   const manualDismissed = new Set();
 
@@ -8031,6 +8055,10 @@ function wireSkillsetStrip() {
       }
     });
 
+    const curY = window.scrollY || window.pageYOffset || 0;
+    const scrollingUp = curY < lastEvalScrollY - 1;
+    lastEvalScrollY = curY;
+
     const now = performance.now();
     if (now < programmaticScrollUntil) {
       if (changed) {
@@ -8041,23 +8069,35 @@ function wireSkillsetStrip() {
       return;
     }
 
-    const enterBottomRatio = vh < 520 ? 0.84 : 0.72;
+    const enterBottomRatio = vh < 520 ? 0.78 : (vh >= 900 ? 0.64 : 0.70);
     const exitTopRatio = vh < 520 ? 0.10 : 0.14;
+    const minTop = scrollingUp ? Math.round(vh * 0.16) : (vh < 520 ? -4 : 10);
     let nextExpandIdx = -1;
-    for (let i = 0; i < cards.length; i++) {
-      if (expandedSet.has(i) || manualDismissed.has(i)) continue;
-      const rect = cards[i].getBoundingClientRect();
-      if (rect.height <= 0) continue;
-      if (rect.top <= vh * enterBottomRatio && rect.bottom >= vh * exitTopRatio) {
-        nextExpandIdx = i;
-        break;
+    if (scrollingUp) {
+      for (let i = cards.length - 1; i >= 0; i--) {
+        if (expandedSet.has(i) || manualDismissed.has(i)) continue;
+        const rect = cards[i].getBoundingClientRect();
+        if (rect.height <= 0) continue;
+        if (rect.top >= minTop && rect.top <= vh * enterBottomRatio && rect.bottom >= vh * exitTopRatio) {
+          nextExpandIdx = i;
+          break;
+        }
+      }
+    } else {
+      for (let i = 0; i < cards.length; i++) {
+        if (expandedSet.has(i) || manualDismissed.has(i)) continue;
+        const rect = cards[i].getBoundingClientRect();
+        if (rect.height <= 0) continue;
+        if (rect.top >= minTop && rect.top <= vh * enterBottomRatio && rect.bottom >= vh * exitTopRatio) {
+          nextExpandIdx = i;
+          break;
+        }
       }
     }
 
     if (nextExpandIdx >= 0) {
       expandedSet.add(nextExpandIdx);
       changed = true;
-      scheduleScrollEval(220);
     }
 
     if (changed) {
@@ -8281,6 +8321,7 @@ function wireRoadmapStrips() {
   let scrollCompRaf = 0;
   let scrollEvalRaf = 0;
   let scrollFollowTimer = 0;
+  let lastEvalScrollY = window.scrollY || window.pageYOffset || 0;
   const expandedSet = new Set();
   const manualDismissed = new Set();
 
@@ -8374,6 +8415,10 @@ function wireRoadmapStrips() {
       }
     });
 
+    const curY = window.scrollY || window.pageYOffset || 0;
+    const scrollingUp = curY < lastEvalScrollY - 1;
+    lastEvalScrollY = curY;
+
     const now = performance.now();
     if (now < programmaticScrollUntil) {
       if (changed) {
@@ -8384,23 +8429,35 @@ function wireRoadmapStrips() {
       return;
     }
 
-    const enterBottomRatio = vh < 520 ? 0.84 : 0.72;
+    const enterBottomRatio = vh < 520 ? 0.78 : (vh >= 900 ? 0.64 : 0.70);
     const exitTopRatio = vh < 520 ? 0.10 : 0.14;
+    const minTop = scrollingUp ? Math.round(vh * 0.16) : (vh < 520 ? -4 : 10);
     let nextExpandIdx = -1;
-    for (let i = 0; i < cards.length; i++) {
-      if (expandedSet.has(i) || manualDismissed.has(i)) continue;
-      const rect = cards[i].getBoundingClientRect();
-      if (rect.height <= 0) continue;
-      if (rect.top <= vh * enterBottomRatio && rect.bottom >= vh * exitTopRatio) {
-        nextExpandIdx = i;
-        break;
+    if (scrollingUp) {
+      for (let i = cards.length - 1; i >= 0; i--) {
+        if (expandedSet.has(i) || manualDismissed.has(i)) continue;
+        const rect = cards[i].getBoundingClientRect();
+        if (rect.height <= 0) continue;
+        if (rect.top >= minTop && rect.top <= vh * enterBottomRatio && rect.bottom >= vh * exitTopRatio) {
+          nextExpandIdx = i;
+          break;
+        }
+      }
+    } else {
+      for (let i = 0; i < cards.length; i++) {
+        if (expandedSet.has(i) || manualDismissed.has(i)) continue;
+        const rect = cards[i].getBoundingClientRect();
+        if (rect.height <= 0) continue;
+        if (rect.top >= minTop && rect.top <= vh * enterBottomRatio && rect.bottom >= vh * exitTopRatio) {
+          nextExpandIdx = i;
+          break;
+        }
       }
     }
 
     if (nextExpandIdx >= 0) {
       expandedSet.add(nextExpandIdx);
       changed = true;
-      scheduleScrollEval(220);
     }
 
     if (changed) {
@@ -9851,7 +9908,7 @@ function wireNav() {
     e.preventDefault();
     const offset = vpH() <= 520 ? 44 : 50;
     const topPos = href === '#top' || href === '#hero' ? 0 : t.offsetTop - offset;
-    programmaticScrollUntil = REDUCE ? 0 : (performance.now() + 850);
+    programmaticScrollUntil = REDUCE ? 0 : (performance.now() + 1150);
     scrollTo({ top: topPos, behavior: REDUCE ? 'auto' : 'smooth' });
   }));
 }
@@ -9874,7 +9931,7 @@ function wireFocus() {
       e.preventDefault();
       const targetSel = chipTargets[chipIdx];
       const targetEl = targetSel ? document.querySelector(targetSel) : null;
-      programmaticScrollUntil = REDUCE ? 0 : (performance.now() + 850);
+      programmaticScrollUntil = REDUCE ? 0 : (performance.now() + 1150);
       if (targetEl) {
         const offset = vpH() <= 520 ? 44 : 50;
         const topPos = targetEl.offsetTop - offset;
@@ -11009,9 +11066,11 @@ function wireLinkedInCerts() {
     }
 
     if (!src) {
+      frameWrap.style.minHeight = '120px';
       emptyEl.hidden = false;
       return;
     }
+    frameWrap.style.minHeight = '';
     emptyEl.hidden = true;
     const ifr = document.createElement('iframe');
     ifr.title = frameTitle;
