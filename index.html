@@ -1246,8 +1246,8 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
     will-change:auto;
     transition:border-color .3s var(--ease-out), box-shadow .35s var(--ease-out), background .3s var(--ease-out);
   }
-  .sem-card.is-expanded,
-  .sem-card.is-slim{
+  .roadmap-row .sem-card.is-expanded,
+  .roadmap-row .sem-card.is-slim{
     flex:none;
     padding:18px 18px;
   }
@@ -1386,9 +1386,9 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   }
 }
 @media (max-width:560px){
-  .sem-card,
-  .sem-card.is-expanded,
-  .sem-card.is-slim{
+  .roadmap-row .sem-card,
+  .roadmap-row .sem-card.is-expanded,
+  .roadmap-row .sem-card.is-slim{
     padding:16px 16px;
   }
   .sem-card .sem-head,
@@ -8890,7 +8890,9 @@ function wireScrollParticles() {
         pendingTransitionClear.delete(u.el);
         if (u.el.hasAttribute('data-rv') && !u.el.classList.contains('rv-in')) u.el.classList.add('rv-in');
         u.el.style.transition = (u.el.classList.contains('card-graph-card') || u.el.classList.contains('sem-card'))
-          ? 'flex .52s var(--ease-out), border-color .35s var(--ease-out), box-shadow .42s var(--ease-out), background .35s var(--ease-out), padding .45s var(--ease-out)'
+          ? (vpW() <= 960
+              ? 'border-color .3s var(--ease-out), box-shadow .35s var(--ease-out), background .3s var(--ease-out)'
+              : 'flex .52s var(--ease-out), border-color .35s var(--ease-out), box-shadow .42s var(--ease-out), background .35s var(--ease-out), padding .45s var(--ease-out)')
           : 'none';
         u.el.style.opacity = e.toFixed(3);
         const dy = edge * (1 - e) * 22;
