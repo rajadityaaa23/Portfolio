@@ -1085,142 +1085,394 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .gate-stats div b{ display:block; font-size:clamp(22px,2.1vw,32px); font-weight:300; letter-spacing:-.02em; }
 .gate-stats div span{ font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
 
-/* — chapter II: pathways cards & floating percentage graphs */
+/* — chapter II: pathways 6-panel expanding horizontal strip & mobile accordion */
 #pathways{
   position:relative;
   z-index:55 !important;
 }
 .cards{
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.2vw,32px); align-items:stretch;
-  position:relative; z-index:60 !important; margin-bottom:clamp(40px,6vh,72px);
+  display:flex;
+  flex-direction:row;
+  align-items:stretch;
+  gap:clamp(10px,1.1vw,16px);
+  height:520px;
+  position:relative;
+  z-index:60 !important;
+  margin-bottom:clamp(40px,6vh,72px);
 }
-.card{
-  position:relative; display:flex; flex-direction:column; justify-content:space-between;
-  border-radius:16px; background:rgba(10,14,20,0.90); border:1px solid var(--line-soft);
-  padding:clamp(22px,2.2vw,30px);
-  box-shadow:0 16px 38px rgba(0,0,0,0.48);
-  min-height:clamp(600px,64vh,680px);
-  transition:transform .45s var(--ease-out);
+.card.card-graph-card{
+  flex:1 1 0%;
+  min-width:0;
+  height:100%;
+  min-height:0;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  border-radius:16px;
+  background:linear-gradient(165deg, rgba(13,18,26,0.93), rgba(7,10,14,0.96));
+  border:1px solid rgba(223,231,224,0.12);
+  padding:22px 18px;
+  box-shadow:0 16px 38px rgba(0,0,0,0.46);
+  overflow:hidden;
   cursor:default;
+  will-change:flex-grow;
+  transition:flex .52s var(--ease-out), border-color .35s var(--ease-out), box-shadow .42s var(--ease-out), background .35s var(--ease-out), padding .45s var(--ease-out);
+}
+.card.card-graph-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  z-index:0;
+  background:radial-gradient(circle at 18% 12%, rgba(224,35,28,0.22), rgba(201,162,74,0.06) 46%, transparent 74%);
+  opacity:0.28;
+  transition:opacity .4s var(--ease-out);
+}
+.card.card-graph-card::after{
+  content:'';
+  position:absolute;
+  top:0;
+  left:18px;
+  right:18px;
+  height:2px;
+  border-radius:999px;
+  pointer-events:none;
+  z-index:3;
+  background:linear-gradient(90deg, transparent, rgba(224,35,28,0.9), rgba(255,122,89,0.92), transparent);
+  transform:scaleX(0);
+  opacity:0;
+  transition:transform .48s var(--ease-out), opacity .35s var(--ease-out);
+}
+.card.card-graph-card:hover::before,
+.card.card-graph-card.is-expanded::before{
+  opacity:0.78;
+}
+.card.card-graph-card.is-expanded{
+  flex:5.0 1 0%;
+  padding:22px 26px;
+  border-color:rgba(224,35,28,0.52);
+  background:linear-gradient(155deg, rgba(16,22,30,0.97), rgba(7,10,14,0.98));
+  box-shadow:0 24px 56px rgba(0,0,0,0.68), 0 0 28px rgba(224,35,28,0.16);
+}
+.card.card-graph-card.is-expanded::after{
+  transform:scaleX(1);
+  opacity:1;
+}
+.card.card-graph-card.is-slim{
+  flex:0.66 1 0%;
+  padding:20px 10px;
+  border-color:rgba(223,231,224,0.08);
+  background:rgba(8,12,17,0.86);
+  box-shadow:0 10px 26px rgba(0,0,0,0.36);
+}
+.card.card-graph-card.is-slim::before{
+  opacity:0.12;
 }
 
-/* Floating Animations with staggered timing for organic floating bob */
-@keyframes expertise-card-float-1 {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-11px); }
-  100% { transform: translateY(0px); }
+/* Header & Compact Default Face */
+.card-head{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:stretch;
+  gap:14px;
+  flex:1 1 auto;
+  min-height:0;
+  margin-bottom:0;
+  padding-bottom:0;
+  border-bottom:1px solid transparent;
+  transition:opacity .22s var(--ease-out), border-color .3s var(--ease-out), padding-bottom .3s var(--ease-out);
 }
-@keyframes expertise-card-float-2 {
-  0% { transform: translateY(-4px); }
-  50% { transform: translateY(7px); }
-  100% { transform: translateY(-4px); }
+.card-head-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-shrink:0;
 }
-@keyframes expertise-card-float-3 {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-9px); }
-  100% { transform: translateY(0px); }
+.card-head-meta{
+  min-width:0;
+  margin-top:auto;
+  padding-top:20px;
+  border-top:1px solid rgba(223,231,224,0.07);
+}
+.card-domain-tag{
+  display:block;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--vermilion);
+  margin-bottom:6px;
+}
+.card-domain-title{
+  margin:0;
+  font-size:clamp(15px,1.22vw,19px);
+  font-weight:500;
+  letter-spacing:.01em;
+  color:var(--bone);
+  line-height:1.25;
+  transition:font-size .35s var(--ease-out), color .3s var(--ease-out);
+}
+.card-kanji-pill{
+  font-family:inherit;
+  font-size:10px;
+  font-weight:700;
+  color:var(--bone);
+  background:rgba(224,35,28,0.16);
+  border:1px solid rgba(224,35,28,0.4);
+  border-radius:999px;
+  padding:4px 10px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  flex-shrink:0;
+  font-variant-numeric:tabular-nums;
+}
+.card-expand-arrow{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:28px;
+  border-radius:999px;
+  border:1px solid rgba(223,231,224,0.16);
+  background:rgba(223,231,224,0.04);
+  color:#c9d3cc;
+  flex-shrink:0;
+  padding:0;
+  transition:transform .35s var(--ease-out), border-color .3s var(--ease-out), background .3s var(--ease-out), color .3s var(--ease-out);
+}
+.card.card-graph-card:hover .card-expand-arrow,
+.card.card-graph-card.is-expanded .card-expand-arrow{
+  border-color:rgba(224,35,28,0.52);
+  background:rgba(224,35,28,0.16);
+  color:#fffdf0;
+}
+.card.card-graph-card.is-expanded .card-expand-arrow{
+  transform:rotate(90deg);
 }
 
-.card:nth-child(3n+1) {
-  animation: expertise-card-float-1 6.8s ease-in-out infinite;
+/* Expanded Header Layout */
+.card.card-graph-card.is-expanded .card-head{
+  flex-direction:row-reverse;
+  justify-content:space-between;
+  align-items:flex-start;
+  flex:0 0 auto;
+  padding-bottom:14px;
+  border-bottom-color:var(--line-soft);
 }
-.card:nth-child(3n+2) {
-  animation: expertise-card-float-2 8.0s ease-in-out infinite;
-  animation-delay: -2.2s;
+.card.card-graph-card.is-expanded .card-head-meta{
+  margin-top:0;
+  padding-top:0;
+  border-top:0;
 }
-.card:nth-child(3n+3) {
-  animation: expertise-card-float-3 7.3s ease-in-out infinite;
-  animation-delay: -4.4s;
+.card.card-graph-card.is-expanded .card-domain-title{
+  font-size:clamp(18px,1.45vw,22px);
+}
+.card.card-graph-card.is-slim .card-head{
+  opacity:0;
+  pointer-events:none;
+  visibility:hidden;
 }
 
-.card:hover {
-  animation-play-state: paused;
-  transform: translate3d(0, -10px, 0) scale(1.015) !important;
+/* Slim Sibling Strip Rail (Desktop only when sibling is hovered) */
+.card-slim-rail{
+  position:absolute;
+  inset:20px 8px;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translate3d(0, 6px, 0);
+  transition:opacity .25s var(--ease-out), transform .32s var(--ease-out), visibility 0s linear .25s;
+}
+.card.card-graph-card.is-slim .card-slim-rail{
+  opacity:1;
+  visibility:visible;
+  transform:translate3d(0, 0, 0);
+  transition:opacity .32s var(--ease-out) .1s, transform .36s var(--ease-out) .08s, visibility 0s;
+}
+.card-slim-title-wrap{
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  max-height:360px;
+  overflow:hidden;
+}
+.card-slim-eyebrow{
+  display:block;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--vermilion);
+  white-space:nowrap;
+}
+.card-slim-title{
+  display:block;
+  font-size:13.5px;
+  font-weight:500;
+  letter-spacing:.02em;
+  color:var(--bone);
+  white-space:nowrap;
+}
+
+/* Expanded Detail Panel (Desktop: absolute pre-sized inner box to avoid text reflow during width glide) */
+.card-expand-panel{
+  position:absolute;
+  top:90px;
+  left:26px;
+  right:26px;
+  bottom:22px;
+  min-width:440px;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translate3d(0, 10px, 0);
+  transition:opacity .14s ease, transform .2s ease, visibility 0s linear .14s;
+}
+.card-expand-clip{
+  display:flex;
+  flex-direction:column;
+  flex:1 1 auto;
+  min-height:0;
+}
+.card.card-graph-card.is-expanded .card-expand-panel{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:translate3d(0, 0, 0);
+  transition:opacity .34s var(--ease-out) .14s, transform .42s var(--ease-out) .12s, visibility 0s;
 }
 
 /* Graph card internal layout */
-.card-inner {
-  display: flex; flex-direction: column; flex: 1 1 auto;
+.card-inner{
+  display:flex;
+  flex-direction:column;
+  flex:1 1 auto;
+  min-height:0;
 }
-.card-head {
-  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-  margin-bottom: 14px; border-bottom: 1px solid var(--line-soft); padding-bottom: 14px;
+.card-desc{
+  font-size:12.5px;
+  color:#9aa89f;
+  line-height:1.5;
+  margin:0 0 14px;
 }
-.card-domain-tag {
-  display: block; font-size: 10px; font-weight: 600; letter-spacing: .22em;
-  text-transform: uppercase; color: var(--vermilion); margin-bottom: 4px;
+.card-graph-matrix{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:14px;
 }
-.card-domain-title {
-  margin: 0; font-size: clamp(17px, 1.35vw, 21px); font-weight: 500;
-  letter-spacing: .02em; color: var(--bone); line-height: 1.25;
+.graph-row{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
 }
-.card-kanji-pill {
-  font-family: inherit; font-size: 10px; font-weight: 700; color: var(--bone);
-  background: rgba(224,35,28,0.16); border: 1px solid rgba(224,35,28,0.4);
-  border-radius: 999px; padding: 4px 10px; letter-spacing: .12em; text-transform: uppercase; flex-shrink: 0;
+.graph-info{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  font-size:12px;
+  gap:8px;
 }
-.card-desc {
-  font-size: 12.5px; color: #9aa89f; line-height: 1.55; margin: 0 0 20px;
+.graph-label{
+  color:#d6ded8;
+  font-weight:450;
+  letter-spacing:.02em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  min-width:0;
 }
-.card-graph-matrix {
-  display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px;
+.graph-val{
+  font-size:11px;
+  color:#8fa095;
+  letter-spacing:.03em;
+  white-space:nowrap;
+  flex-shrink:0;
 }
-.graph-row {
-  display: flex; flex-direction: column; gap: 6px;
+.graph-val b{
+  color:#ff8e6c;
+  font-weight:600;
+  font-feature-settings:"tnum";
 }
-.graph-info {
-  display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; gap: 8px;
+.graph-val b.is-pending{
+  color:#8fa095;
+  font-weight:500;
+  font-size:10px;
+  letter-spacing:.05em;
 }
-.graph-label {
-  color: #d6ded8; font-weight: 450; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+.graph-track{
+  height:5px;
+  width:100%;
+  background:rgba(223,231,224,0.08);
+  border-radius:999px;
+  overflow:hidden;
+  position:relative;
+  border:1px solid rgba(223,231,224,0.06);
 }
-.graph-val {
-  font-size: 11px; color: #8fa095; letter-spacing: .03em; white-space: nowrap; flex-shrink: 0;
+.graph-fill{
+  height:100%;
+  width:var(--val, 0%);
+  background:linear-gradient(90deg, #e0231c, #ff7a59);
+  border-radius:999px;
+  position:relative;
+  transform-origin:left center;
+  transform:scaleX(0);
+  transition:transform .55s var(--ease-out);
+  box-shadow:0 0 10px rgba(224,35,28,0.35);
 }
-.graph-val b {
-  color: #ff8e6c; font-weight: 600; font-feature-settings: "tnum";
+.card.card-graph-card.is-expanded .graph-fill{
+  transform:scaleX(1);
 }
-.graph-val b.is-pending {
-  color: #8fa095; font-weight: 500; font-size: 10px; letter-spacing: .05em;
+.card.card-graph-card.is-expanded .graph-row:nth-child(1) .graph-fill{ transition-delay:.16s; }
+.card.card-graph-card.is-expanded .graph-row:nth-child(2) .graph-fill{ transition-delay:.21s; }
+.card.card-graph-card.is-expanded .graph-row:nth-child(3) .graph-fill{ transition-delay:.26s; }
+.card.card-graph-card.is-expanded .graph-row:nth-child(4) .graph-fill{ transition-delay:.31s; }
+.card.card-graph-card.is-expanded .graph-row:nth-child(5) .graph-fill{ transition-delay:.36s; }
+.card.card-graph-card.is-expanded .graph-row:nth-child(6) .graph-fill{ transition-delay:.41s; }
+
+.card .skill-badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:auto;
+  padding-top:12px;
+  border-top:1px solid rgba(223,231,224,0.06);
 }
-.graph-track {
-  height: 5px; width: 100%; background: rgba(223,231,224,0.08); border-radius: 999px;
-  overflow: hidden; position: relative; border: 1px solid rgba(223,231,224,0.06);
+.card .card-meta{
+  display:flex;
+  justify-content:space-between;
+  font-size:10.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#7d8b82;
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--line-soft);
 }
-.graph-fill {
-  height: 100%; width: var(--val, 0%); background: linear-gradient(90deg, #e0231c, #ff7a59);
-  border-radius: 999px; position: relative; transition: transform .8s var(--ease-out);
-  box-shadow: 0 0 10px rgba(224,35,28,0.35);
-}
-.card .skill-badges {
-  display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 14px;
-  border-top: 1px solid rgba(223,231,224,0.06);
-}
-.card .card-meta {
-  display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: .12em;
-  text-transform: uppercase; color: #7d8b82; margin-top: 16px; padding-top: 12px;
-  border-top: 1px solid var(--line-soft);
-}
-.on-cloth{ background:none !important; outline:0 !important; overflow:visible; }
-.on-cloth::after{ display:none; }
-.card .card-fr {
-  position: absolute; inset: 0; border-radius: 16px;
-  overflow: visible; isolation: isolate; z-index: 10;
-  pointer-events: auto;
-}
-.card-fr .cloth-out {
-  position: absolute; pointer-events: none; z-index: 2;
-}
-.card.has-cloth {
-  background: transparent !important; border-color: transparent !important;
-  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-}
-.card.has-cloth .card-inner,
-.card.has-cloth .card-meta {
-  opacity: 0; pointer-events: none;
-}
-.en-proverb {
-  font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(223,231,224,.62); font-weight: 500;
+.en-proverb{
+  font-size:11px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:rgba(223,231,224,.62);
+  font-weight:500;
 }
 
 /* ------------------------------------------------- the lights in the stills
@@ -1239,8 +1491,6 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
    only breathes through moving air, so the moons get a slow, shallow swell and
    nothing more. Giving them both a flicker is what makes this kind of thing
    look like a novelty; the difference is the whole effect. */
-.card-fr{ isolation:isolate; }        /* keep the screen blend inside the card */
-.no-webgl .card-fr{ background:linear-gradient(150deg,#101a1d,#0a0d10 62%,#1a0c0b); }
 /* If WebGL will not start, the page stays a page: the scene simply becomes a
    still, and the wordmark moves from the 3-D layer into the document. */
 .word-fb{ display:none; }
@@ -1606,8 +1856,6 @@ a.les.les-cert-link:hover .cert-view-pill{ color:#a7f3d0; }
   html.nav-open,html.nav-open body{ overflow:hidden; }
   .chapters{ grid-template-columns:repeat(2,1fr); gap:18px 14px; }
   .chip p{ font-size:10px; }
-  .cards{ grid-template-columns:1fr; gap:14px; }
-  .card:nth-child(2),.card:nth-child(3){ transform:none; }
   .gate-stats{ flex-wrap:wrap; gap:20px 34px; }
   .li-certs-grid{ grid-template-columns:1fr; }
   .foot-grid{ grid-template-columns:1fr; }
@@ -1650,22 +1898,119 @@ body[data-layout-story="b"] .gate-stats{ display:grid; grid-template-columns:rep
 body[data-layout-story="b"] .gate-stats div{ min-height:108px; padding:18px; border-left:1px solid var(--line-soft); }
 body[data-layout-story="b"] .gate-stats div:last-child{ border-right:1px solid var(--line-soft); }
 
-/* — gardens B · floating percentage graph cards: 3 balanced side-by-side cards */
+/* — gardens B · 6-panel expanding horizontal strip (desktop) + accordion (mobile) */
 body[data-layout-gallery="b"] .cards{
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: auto;
-  gap: clamp(18px, 2.2vw, 32px);
+  display: flex;
+  flex-direction: row;
   align-items: stretch;
+  gap: clamp(10px, 1.1vw, 16px);
+  height: 520px;
   position: relative;
   z-index: 60 !important;
   margin-bottom: clamp(40px, 6vh, 72px);
 }
 body[data-layout-gallery="b"] .card{
-  display: flex; flex-direction: column; justify-content: space-between;
-  min-height: clamp(560px, 58vh, 620px);
+  min-height: 0;
 }
-body[data-layout-gallery="b"] .card:first-child{
-  grid-row: auto;
+@media (max-width: 960px){
+  #pathways .cur-head{
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .cards,
+  body[data-layout-gallery="b"] .cards{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: auto;
+  }
+  .card.card-graph-card,
+  body[data-layout-gallery="b"] .card.card-graph-card{
+    flex: none;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 18px 18px;
+    cursor: pointer;
+    will-change: auto;
+    transition: border-color .3s var(--ease-out), box-shadow .35s var(--ease-out), background .3s var(--ease-out);
+  }
+  .card.card-graph-card.is-expanded,
+  .card.card-graph-card.is-slim{
+    flex: none;
+    padding: 18px 18px;
+  }
+  .card.card-graph-card.is-slim{
+    border-color: rgba(223,231,224,0.12);
+    background: linear-gradient(165deg, rgba(13,18,26,0.93), rgba(7,10,14,0.96));
+  }
+  .card.card-graph-card.is-slim .card-head{
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+  }
+  .card-slim-rail{
+    display: none !important;
+  }
+  .card.card-graph-card .card-head,
+  .card.card-graph-card.is-expanded .card-head{
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .card.card-graph-card .card-head-meta,
+  .card.card-graph-card.is-expanded .card-head-meta{
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .card.card-graph-card .card-head-top{
+    gap: 8px;
+  }
+  .card.card-graph-card .card-domain-title,
+  .card.card-graph-card.is-expanded .card-domain-title{
+    font-size: clamp(16px, 4.2vw, 19px);
+  }
+  .card.card-graph-card .card-expand-arrow{
+    transform: rotate(135deg);
+  }
+  .card.card-graph-card.is-expanded .card-expand-arrow{
+    transform: rotate(-45deg);
+  }
+  .card-expand-panel{
+    position: static;
+    width: auto;
+    min-width: 0;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: none;
+    transition: grid-template-rows .42s var(--ease-out), opacity .26s ease, visibility 0s linear .42s;
+  }
+  .card.card-graph-card.is-expanded .card-expand-panel{
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition: grid-template-rows .44s var(--ease-out), opacity .32s ease .08s, visibility 0s;
+  }
+  .card-expand-clip{
+    overflow: hidden;
+    min-height: 0;
+  }
+  .card-expand-clip .card-inner{
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-soft);
+  }
 }
 
 /* — chapters B · atlas: a two-then-three plate grid instead of a syllabus.
@@ -1959,6 +2304,11 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   .fg.fg-retiring .fg-el{ transition:none !important; filter:none !important; }
   .mask-name .word, .name-crimson-sheen, .mask-name:not(.word-reveal) > span{ animation:none; }
   .portrait-box, .portrait-backlight, .portrait-card::after, .portrait-badge i{ animation:none !important; }
+  .card.card-graph-card, .card.card-graph-card::before, .card.card-graph-card::after,
+  .card-head, .card-slim-rail, .card-expand-panel, .card-expand-arrow, .graph-fill{
+    transition:none !important;
+    transition-delay:0s !important;
+  }
 }
 
 @media (max-width:1080px){
@@ -1994,14 +2344,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   body[data-layout-story="b"] .gate-stats div:nth-child(-n+2){ border-bottom:1px solid var(--line-soft); }
   body[data-layout-story="b"] .gate-stats div:last-child{ border-right:0; }
 
-  /* the mosaic unstacks, but the rhythm survives: the lead window stays the
-     tall one and the two field notes stay letterbox */
-  body[data-layout-gallery="b"] .cards{ grid-template-columns:1fr; grid-template-rows:auto; gap:20px; }
-  body[data-layout-gallery="b"] .card{ min-height:500px; }
-  body[data-layout-gallery="b"] .card:first-child{ grid-row:auto; }
-  body[data-layout-gallery="b"] .card-fr{ position:absolute; inset:0; height:auto; aspect-ratio:auto; min-height:0; }
-  body[data-layout-gallery="b"] .card:first-child .card-fr{ height:auto; aspect-ratio:auto; }
-  body[data-layout-gallery="b"] .card:not(:first-child) .card-fr{ aspect-ratio:auto; min-height:0; }
+  /* mobile skillset accordion overrides handled above at max-width:960px */
 
   body[data-layout-curriculum="b"] .cur{ grid-template-columns:1fr; }
   body[data-layout-curriculum="b"] .les:nth-child(n){ grid-column:auto; min-height:0; padding:20px; }
@@ -2387,555 +2730,693 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   <div class="cards" id="cards">
     <!-- Card 01: Core Languages -->
     <article class="card card-graph-card" data-rv="up" aria-label="Programming Foundations" data-card-idx="0">
-      <div class="card-fr" aria-hidden="true"></div>
-      <div class="card-inner">
-        <div class="card-head">
-          <div class="card-head-meta">
-            <span class="card-domain-tag">01 // Core Languages</span>
-            <h3 class="card-domain-title">Programming Foundations</h3>
-          </div>
+      <div class="card-head">
+        <div class="card-head-top">
           <span class="card-kanji-pill">01/06</span>
+          <button type="button" class="card-expand-arrow" aria-expanded="false" aria-label="Expand Programming Foundations skillset">
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+              <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
         </div>
-
-        <p class="card-desc">Core programming languages ordered from completed fundamentals to upcoming OOP tracks.</p>
-
-        <div class="card-graph-matrix">
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">C</span>
-              <span class="graph-val"><b>100%</b> · COMPLETED · SEM 01</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 100%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Python</span>
-              <span class="graph-val"><b>50%</b> · IN PROGRESS · SEM 02</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 50%; opacity: 0.92;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">C++</span>
-              <span class="graph-val"><b>20%</b> · LEARNING · SEM 04</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 20%; opacity: 0.85;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Java</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 04 · OOP</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">TypeScript</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 04</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">C# (.NET)</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · MICROSOFT</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="skill-badges">
-          <span class="skill-pill">C</span>
-          <span class="skill-pill">Python 3.x</span>
-          <span class="skill-pill">C++</span>
-          <span class="skill-pill">Java</span>
-          <span class="skill-pill">TypeScript</span>
-          <span class="skill-pill">C# (.NET)</span>
-          <span class="skill-pill">OOP</span>
+        <div class="card-head-meta">
+          <span class="card-domain-tag">01 // Core Languages</span>
+          <h3 class="card-domain-title">Programming Foundations</h3>
         </div>
       </div>
 
-      <div class="card-meta">
-        <span>C · Python · C++ · Java · TS</span>
-        <span>01 / 06</span>
+      <div class="card-slim-rail" aria-hidden="true">
+        <span class="card-kanji-pill">01/06</span>
+        <div class="card-slim-title-wrap">
+          <span class="card-slim-eyebrow">01 // Core Languages</span>
+          <span class="card-slim-title">Programming Foundations</span>
+        </div>
+        <span class="card-expand-arrow">
+          <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+            <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="card-expand-panel">
+        <div class="card-expand-clip">
+          <div class="card-inner">
+            <p class="card-desc">Core programming languages ordered from completed fundamentals to upcoming OOP tracks.</p>
+
+            <div class="card-graph-matrix">
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">C</span>
+                  <span class="graph-val"><b>100%</b> · COMPLETED · SEM 01</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 100%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Python</span>
+                  <span class="graph-val"><b>50%</b> · IN PROGRESS · SEM 02</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 50%; opacity: 0.92;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">C++</span>
+                  <span class="graph-val"><b>20%</b> · LEARNING · SEM 04</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 20%; opacity: 0.85;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Java</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 04 · OOP</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">TypeScript</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 04</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">C# (.NET)</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · MICROSOFT</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-badges">
+              <span class="skill-pill">C</span>
+              <span class="skill-pill">Python 3.x</span>
+              <span class="skill-pill">C++</span>
+              <span class="skill-pill">Java</span>
+              <span class="skill-pill">TypeScript</span>
+              <span class="skill-pill">C# (.NET)</span>
+              <span class="skill-pill">OOP</span>
+            </div>
+          </div>
+
+          <div class="card-meta">
+            <span>C · Python · C++ · Java · TS</span>
+            <span>01 / 06</span>
+          </div>
+        </div>
       </div>
     </article>
 
     <!-- Card 02: Cloud & Security -->
     <article class="card card-graph-card" data-rv="up" aria-label="Microsoft Azure & Cloud Core" data-card-idx="1">
-      <div class="card-fr" aria-hidden="true"></div>
-      <div class="card-inner">
-        <div class="card-head">
-          <div class="card-head-meta">
-            <span class="card-domain-tag">02 // Cloud &amp; Security</span>
-            <h3 class="card-domain-title">Microsoft Azure &amp; Cloud</h3>
-          </div>
+      <div class="card-head">
+        <div class="card-head-top">
           <span class="card-kanji-pill">02/06</span>
+          <button type="button" class="card-expand-arrow" aria-expanded="false" aria-label="Expand Microsoft Azure & Cloud skillset">
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+              <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
         </div>
-
-        <p class="card-desc">Microsoft Azure certification pathway, cybersecurity essentials, and cloud DevOps progression.</p>
-
-        <div class="card-graph-matrix">
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Microsoft Azure</span>
-              <span class="graph-val"><b>20%</b> · AZ-900 CERTIFIED</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 20%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Cybersecurity</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 01–02</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Cloud Security</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 03</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">AWS</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · MULTI-CLOUD</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Docker</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · CONTAINERS</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">CI/CD DevOps</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · AZ-400 · SEM 08</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="skill-badges">
-          <span class="skill-pill">Azure</span>
-          <span class="skill-pill">AI-900</span>
-          <span class="skill-pill">AZ-900</span>
-          <span class="skill-pill">DP-900</span>
-          <span class="skill-pill">AWS</span>
-          <span class="skill-pill">Docker</span>
-          <span class="skill-pill">DevOps</span>
+        <div class="card-head-meta">
+          <span class="card-domain-tag">02 // Cloud &amp; Security</span>
+          <h3 class="card-domain-title">Microsoft Azure &amp; Cloud</h3>
         </div>
       </div>
 
-      <div class="card-meta">
-        <span>Azure · Security · AWS · DevOps</span>
-        <span>02 / 06</span>
+      <div class="card-slim-rail" aria-hidden="true">
+        <span class="card-kanji-pill">02/06</span>
+        <div class="card-slim-title-wrap">
+          <span class="card-slim-eyebrow">02 // Cloud &amp; Security</span>
+          <span class="card-slim-title">Microsoft Azure &amp; Cloud</span>
+        </div>
+        <span class="card-expand-arrow">
+          <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+            <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="card-expand-panel">
+        <div class="card-expand-clip">
+          <div class="card-inner">
+            <p class="card-desc">Microsoft Azure certification pathway, cybersecurity essentials, and cloud DevOps progression.</p>
+
+            <div class="card-graph-matrix">
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Microsoft Azure</span>
+                  <span class="graph-val"><b>20%</b> · AZ-900 CERTIFIED</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 20%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Cybersecurity</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 01–02</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Cloud Security</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 03</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">AWS</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · MULTI-CLOUD</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Docker</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · CONTAINERS</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">CI/CD DevOps</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · AZ-400 · SEM 08</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-badges">
+              <span class="skill-pill">Azure</span>
+              <span class="skill-pill">AI-900</span>
+              <span class="skill-pill">AZ-900</span>
+              <span class="skill-pill">DP-900</span>
+              <span class="skill-pill">AWS</span>
+              <span class="skill-pill">Docker</span>
+              <span class="skill-pill">DevOps</span>
+            </div>
+          </div>
+
+          <div class="card-meta">
+            <span>Azure · Security · AWS · DevOps</span>
+            <span>02 / 06</span>
+          </div>
+        </div>
       </div>
     </article>
 
     <!-- Card 03: CS & Algorithms -->
     <article class="card card-graph-card" data-rv="up" aria-label="Algorithms & Core CS Systems" data-card-idx="2">
-      <div class="card-fr" aria-hidden="true"></div>
-      <div class="card-inner">
-        <div class="card-head">
-          <div class="card-head-meta">
-            <span class="card-domain-tag">03 // CS &amp; Algorithms</span>
-            <h3 class="card-domain-title">Core Systems &amp; DSA</h3>
-          </div>
+      <div class="card-head">
+        <div class="card-head-top">
           <span class="card-kanji-pill">03/06</span>
+          <button type="button" class="card-expand-arrow" aria-expanded="false" aria-label="Expand Core Systems & DSA skillset">
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+              <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
         </div>
-
-        <p class="card-desc">Algorithmic problem solving and core computer science subjects across Semesters 02 to 04.</p>
-
-        <div class="card-graph-matrix">
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Data Structures (DSA I)</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 02</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Competitive Coding</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 02 · DSA</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Operating Systems</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 03</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Computer Networks</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 03</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">System Design</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 03</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Algorithms (DSA II)</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 04</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="skill-badges">
-          <span class="skill-pill">DSA I</span>
-          <span class="skill-pill">DSA II</span>
-          <span class="skill-pill">OS</span>
-          <span class="skill-pill">Networks</span>
-          <span class="skill-pill">System Design</span>
-          <span class="skill-pill">LeetCode</span>
+        <div class="card-head-meta">
+          <span class="card-domain-tag">03 // CS &amp; Algorithms</span>
+          <h3 class="card-domain-title">Core Systems &amp; DSA</h3>
         </div>
       </div>
 
-      <div class="card-meta">
-        <span>DSA · OS · Networks · System Design</span>
-        <span>03 / 06</span>
+      <div class="card-slim-rail" aria-hidden="true">
+        <span class="card-kanji-pill">03/06</span>
+        <div class="card-slim-title-wrap">
+          <span class="card-slim-eyebrow">03 // CS &amp; Algorithms</span>
+          <span class="card-slim-title">Core Systems &amp; DSA</span>
+        </div>
+        <span class="card-expand-arrow">
+          <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+            <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="card-expand-panel">
+        <div class="card-expand-clip">
+          <div class="card-inner">
+            <p class="card-desc">Algorithmic problem solving and core computer science subjects across Semesters 02 to 04.</p>
+
+            <div class="card-graph-matrix">
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Data Structures (DSA I)</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 02</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Competitive Coding</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 02 · DSA</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Operating Systems</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 03</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Computer Networks</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 03</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">System Design</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 03</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Algorithms (DSA II)</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 04</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-badges">
+              <span class="skill-pill">DSA I</span>
+              <span class="skill-pill">DSA II</span>
+              <span class="skill-pill">OS</span>
+              <span class="skill-pill">Networks</span>
+              <span class="skill-pill">System Design</span>
+              <span class="skill-pill">LeetCode</span>
+            </div>
+          </div>
+
+          <div class="card-meta">
+            <span>DSA · OS · Networks · System Design</span>
+            <span>03 / 06</span>
+          </div>
+        </div>
       </div>
     </article>
 
     <!-- Card 04: Frontend Web -->
     <article class="card card-graph-card" data-rv="up" aria-label="Web & Frontend Engineering" data-card-idx="3">
-      <div class="card-fr" aria-hidden="true"></div>
-      <div class="card-inner">
-        <div class="card-head">
-          <div class="card-head-meta">
-            <span class="card-domain-tag">04 // Frontend Web</span>
-            <h3 class="card-domain-title">Web &amp; UI Engineering</h3>
-          </div>
+      <div class="card-head">
+        <div class="card-head-top">
           <span class="card-kanji-pill">04/06</span>
+          <button type="button" class="card-expand-arrow" aria-expanded="false" aria-label="Expand Web & UI Engineering skillset">
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+              <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
         </div>
-
-        <p class="card-desc">Modern web fundamentals and typed component frameworks scheduled for Semester 04.</p>
-
-        <div class="card-graph-matrix">
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">HTML5</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · WEB CORE</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">CSS3</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · WEB CORE</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">JavaScript</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 04</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">React</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 04</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Next.js</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 04</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Tailwind CSS</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · UI SYSTEM</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="skill-badges">
-          <span class="skill-pill">HTML5</span>
-          <span class="skill-pill">CSS3</span>
-          <span class="skill-pill">JavaScript</span>
-          <span class="skill-pill">React</span>
-          <span class="skill-pill">Next.js</span>
-          <span class="skill-pill">Tailwind</span>
+        <div class="card-head-meta">
+          <span class="card-domain-tag">04 // Frontend Web</span>
+          <h3 class="card-domain-title">Web &amp; UI Engineering</h3>
         </div>
       </div>
 
-      <div class="card-meta">
-        <span>HTML · CSS · JS · React · Next.js</span>
-        <span>04 / 06</span>
+      <div class="card-slim-rail" aria-hidden="true">
+        <span class="card-kanji-pill">04/06</span>
+        <div class="card-slim-title-wrap">
+          <span class="card-slim-eyebrow">04 // Frontend Web</span>
+          <span class="card-slim-title">Web &amp; UI Engineering</span>
+        </div>
+        <span class="card-expand-arrow">
+          <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+            <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="card-expand-panel">
+        <div class="card-expand-clip">
+          <div class="card-inner">
+            <p class="card-desc">Modern web fundamentals and typed component frameworks scheduled for Semester 04.</p>
+
+            <div class="card-graph-matrix">
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">HTML5</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · WEB CORE</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">CSS3</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · WEB CORE</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">JavaScript</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 04</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">React</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 04</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Next.js</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 04</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Tailwind CSS</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · UI SYSTEM</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-badges">
+              <span class="skill-pill">HTML5</span>
+              <span class="skill-pill">CSS3</span>
+              <span class="skill-pill">JavaScript</span>
+              <span class="skill-pill">React</span>
+              <span class="skill-pill">Next.js</span>
+              <span class="skill-pill">Tailwind</span>
+            </div>
+          </div>
+
+          <div class="card-meta">
+            <span>HTML · CSS · JS · React · Next.js</span>
+            <span>04 / 06</span>
+          </div>
+        </div>
       </div>
     </article>
 
     <!-- Card 05: Backend & Data -->
     <article class="card card-graph-card" data-rv="up" aria-label="Backend APIs & Database Engines" data-card-idx="4">
-      <div class="card-fr" aria-hidden="true"></div>
-      <div class="card-inner">
-        <div class="card-head">
-          <div class="card-head-meta">
-            <span class="card-domain-tag">05 // Backend &amp; Data</span>
-            <h3 class="card-domain-title">APIs &amp; Database Engines</h3>
-          </div>
+      <div class="card-head">
+        <div class="card-head-top">
           <span class="card-kanji-pill">05/06</span>
+          <button type="button" class="card-expand-arrow" aria-expanded="false" aria-label="Expand APIs & Database Engines skillset">
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+              <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
         </div>
-
-        <p class="card-desc">Database management, server runtimes, APIs, and distributed architectures from Sem 03 to 06.</p>
-
-        <div class="card-graph-matrix">
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">SQL</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · DBMS · SEM 03</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">REST APIs</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 04</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Node.js</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 04</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">FastAPI</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · PYTHON API</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Go</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SYSTEMS API</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Distributed Systems</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 06</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="skill-badges">
-          <span class="skill-pill">SQL</span>
-          <span class="skill-pill">PostgreSQL</span>
-          <span class="skill-pill">Node.js</span>
-          <span class="skill-pill">FastAPI</span>
-          <span class="skill-pill">Go</span>
-          <span class="skill-pill">REST API</span>
+        <div class="card-head-meta">
+          <span class="card-domain-tag">05 // Backend &amp; Data</span>
+          <h3 class="card-domain-title">APIs &amp; Database Engines</h3>
         </div>
       </div>
 
-      <div class="card-meta">
-        <span>SQL · Node.js · FastAPI · Go · APIs</span>
-        <span>05 / 06</span>
+      <div class="card-slim-rail" aria-hidden="true">
+        <span class="card-kanji-pill">05/06</span>
+        <div class="card-slim-title-wrap">
+          <span class="card-slim-eyebrow">05 // Backend &amp; Data</span>
+          <span class="card-slim-title">APIs &amp; Database Engines</span>
+        </div>
+        <span class="card-expand-arrow">
+          <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+            <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="card-expand-panel">
+        <div class="card-expand-clip">
+          <div class="card-inner">
+            <p class="card-desc">Database management, server runtimes, APIs, and distributed architectures from Sem 03 to 06.</p>
+
+            <div class="card-graph-matrix">
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">SQL</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · DBMS · SEM 03</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">REST APIs</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 04</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Node.js</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 04</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">FastAPI</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · PYTHON API</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Go</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SYSTEMS API</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Distributed Systems</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 06</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-badges">
+              <span class="skill-pill">SQL</span>
+              <span class="skill-pill">PostgreSQL</span>
+              <span class="skill-pill">Node.js</span>
+              <span class="skill-pill">FastAPI</span>
+              <span class="skill-pill">Go</span>
+              <span class="skill-pill">REST API</span>
+            </div>
+          </div>
+
+          <div class="card-meta">
+            <span>SQL · Node.js · FastAPI · Go · APIs</span>
+            <span>05 / 06</span>
+          </div>
+        </div>
       </div>
     </article>
 
     <!-- Card 06: AI & Specialization -->
     <article class="card card-graph-card" data-rv="up" aria-label="Machine Learning & Generative AI" data-card-idx="5">
-      <div class="card-fr" aria-hidden="true"></div>
-      <div class="card-inner">
-        <div class="card-head">
-          <div class="card-head-meta">
-            <span class="card-domain-tag">06 // AI &amp; Specialization</span>
-            <h3 class="card-domain-title">Machine Learning &amp; GenAI</h3>
-          </div>
+      <div class="card-head">
+        <div class="card-head-top">
           <span class="card-kanji-pill">06/06</span>
+          <button type="button" class="card-expand-arrow" aria-expanded="false" aria-label="Expand Machine Learning & GenAI skillset">
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+              <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
         </div>
-
-        <p class="card-desc">Core AI/ML specialization sequence covering machine learning, NLP, deep neural nets, and GANs.</p>
-
-        <div class="card-graph-matrix">
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Machine Learning</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 05</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Natural Language Processing</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 05</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Generative AI</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 05 &amp; 07</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Deep Learning</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 06</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">GANs</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 06</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-
-          <div class="graph-row">
-            <div class="graph-info">
-              <span class="graph-label">Reinforcement Learning</span>
-              <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 06</span>
-            </div>
-            <div class="graph-track">
-              <div class="graph-fill" style="--val: 0%;"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="skill-badges">
-          <span class="skill-pill">Machine Learning</span>
-          <span class="skill-pill">NLP</span>
-          <span class="skill-pill">GenAI</span>
-          <span class="skill-pill">Deep Learning</span>
-          <span class="skill-pill">PyTorch</span>
-          <span class="skill-pill">Ethical AI</span>
+        <div class="card-head-meta">
+          <span class="card-domain-tag">06 // AI &amp; Specialization</span>
+          <h3 class="card-domain-title">Machine Learning &amp; GenAI</h3>
         </div>
       </div>
 
-      <div class="card-meta">
-        <span>ML · NLP · GenAI · Deep Learning</span>
-        <span>06 / 06</span>
+      <div class="card-slim-rail" aria-hidden="true">
+        <span class="card-kanji-pill">06/06</span>
+        <div class="card-slim-title-wrap">
+          <span class="card-slim-eyebrow">06 // AI &amp; Specialization</span>
+          <span class="card-slim-title">Machine Learning &amp; GenAI</span>
+        </div>
+        <span class="card-expand-arrow">
+          <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+            <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="card-expand-panel">
+        <div class="card-expand-clip">
+          <div class="card-inner">
+            <p class="card-desc">Core AI/ML specialization sequence covering machine learning, NLP, deep neural nets, and GANs.</p>
+
+            <div class="card-graph-matrix">
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Machine Learning</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 05</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Natural Language Processing</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 05</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Generative AI</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 05 &amp; 07</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Deep Learning</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 06</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">GANs</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 06</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="graph-row">
+                <div class="graph-info">
+                  <span class="graph-label">Reinforcement Learning</span>
+                  <span class="graph-val"><b class="is-pending">YET TO START</b> · SEM 06</span>
+                </div>
+                <div class="graph-track">
+                  <div class="graph-fill" style="--val: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="skill-badges">
+              <span class="skill-pill">Machine Learning</span>
+              <span class="skill-pill">NLP</span>
+              <span class="skill-pill">GenAI</span>
+              <span class="skill-pill">Deep Learning</span>
+              <span class="skill-pill">PyTorch</span>
+              <span class="skill-pill">Ethical AI</span>
+            </div>
+          </div>
+
+          <div class="card-meta">
+            <span>ML · NLP · GenAI · Deep Learning</span>
+            <span>06 / 06</span>
+          </div>
+        </div>
       </div>
     </article>
   </div>
@@ -6094,937 +6575,149 @@ function updateWisps(dt) {
   g.attributes.aS.needsUpdate = true;
 }
 
-/* ====================================================== cloth · the plates
-   Canvas UI's Cloth, ported off React and off the experimental html-in-canvas
-   path it ships with. That path exists so the effect can hang arbitrary live
-   HTML on the fabric — it captures the subtree with drawElementImage(), which
-   is Chrome-behind-a-flag only, and the component falls back to a flat render
-   everywhere else.
-
-   Here the fabric only ever carries a still, so the capture is not needed at
-   all: the plate is drawn cover-cropped into a 2-D canvas with the card's own
-   two scrims baked on, and that canvas is uploaded straight to the texture.
-   The simulation, both shader passes and the option set are the component's,
-   unchanged. The result is that the effect runs in every WebGL2 browser
-   rather than one flag.
-
-   The grid is the component's 96 squared. Three of these on one page is a
-   third of a million cell updates a second, so each one hard-stops when its
-   card leaves the viewport and again once the wind dies and the fabric has
-   settled — both already in the component, and both load-bearing here. */
-const CLOTH_VERT = `#version 300 es
-precision highp float;
-layout(location = 0) in vec2 aGrid;
-layout(location = 1) in vec4 aData;
-layout(location = 2) in vec2 aOffset;
-uniform vec2 uRes; uniform vec2 uOut; uniform float uBleed; uniform float uFocal;
-out vec2 vUv; out vec3 vNormal; out float vFold; out vec2 vLocal;
-void main () {
-  vUv = aGrid;
-  float z = aData.x;
-  vec2 nxy = aData.yz;
-  vNormal = vec3(nxy, sqrt(max(1.0 - dot(nxy, nxy), 0.04)));
-  vFold = aData.w;
-  vLocal = aGrid * uRes;
-  vec2 px = vLocal + aOffset + vec2(uBleed);
-  vec2 ndc = (px / uOut) * 2.0 - 1.0;
-  ndc.y = -ndc.y;
-  float w = (uFocal - z) / uFocal;
-  gl_Position = vec4(ndc, -z / uFocal, w);
-}`;
-const CLOTH_SDF = `
-float fabricDist (vec2 p, vec2 size, float radius) {
-  vec2 half_ = size * 0.5;
-  float r = min(radius, min(half_.x, half_.y));
-  vec2 q = abs(p - half_) - (half_ - vec2(r));
-  return length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - r;
-}`;
-const CLOTH_FRAG = `#version 300 es
-precision highp float;
-in vec2 vUv; in vec3 vNormal; in float vFold; in vec2 vLocal;
-out vec4 outColor;
-uniform sampler2D uContent; uniform float uMaxX; uniform float uLight;
-uniform float uSheen; uniform vec3 uBacking; uniform vec2 uRes;
-uniform float uRadius; uniform float uDark; uniform float uEdge;
-${CLOTH_SDF}
-void main () {
-  vec2 uv = clamp(vUv, vec2(0.001), vec2(uMaxX - 0.001, 0.999));
-  vec4 tex = texture(uContent, uv);
-  vec3 fabric = mix(uBacking, tex.rgb, tex.a);
-  vec3 n = normalize(vNormal);
-  vec3 lightDir = normalize(vec3(-0.3, 0.42, 0.86));
-  float diffFlat = 0.58 + 0.42 * lightDir.z;
-  float diff = 0.58 + 0.42 * dot(n, lightDir);
-  float shade = mix(1.0, (diff / diffFlat) * vFold, uLight);
-  vec3 lit = fabric * shade;
-  vec3 halfway = normalize(lightDir + vec3(0.0, 0.0, 1.0));
-  float specFlat = pow(halfway.z, 34.0);
-  float spec = max(pow(max(dot(n, halfway), 0.0), 34.0) - specFlat, 0.0) / (1.0 - specFlat);
-  lit += uSheen * spec * mix(vec3(1.0), fabric, 0.35);
-  float broadFlat = pow(halfway.z, 6.0);
-  float broad = max(pow(max(dot(n, halfway), 0.0), 6.0) - broadFlat, 0.0) / (1.0 - broadFlat);
-  lit += uDark * uLight * 0.3 * broad * vec3(1.0);
-  float d = fabricDist(vLocal, uRes, uRadius);
-  float hemT = smoothstep(0.0, 6.0, -d);
-  lit *= mix(1.0, mix(0.93, 1.0, hemT), uLight * (1.0 - uDark));
-  lit += vec3(uDark * uLight * 0.08 * (1.0 - hemT));
-  /* The card's outline, drawn here rather than as a rule on the box: off the
-     same distance field that cuts the fabric out, so it rides every fold,
-     takes the perspective with it and rounds itself on the corners. A CSS
-     outline can only ever trace the flat rectangle the cloth has left. */
-  /* A hairline: the band is under a pixel wide and pulled tight against the
-     cut, so it reads as an edge on the fabric rather than a drawn stroke. */
-  float rim = smoothstep(1.05, 0.2, abs(d + 0.7));
-  lit += rim * uEdge * vec3(0.874, 0.906, 0.878);
-
-  float alpha = clamp(0.5 - d, 0.0, 1.0);
-  outColor = vec4(clamp(lit, 0.0, 1.0), 1.0) * alpha;
-}`;
-const CLOTH_SHADOW_VERT = `#version 300 es
-precision highp float;
-layout(location = 0) in vec2 aGrid;
-layout(location = 1) in vec4 aData;
-layout(location = 2) in vec2 aOffset;
-uniform vec2 uRes; uniform vec2 uOut; uniform float uBleed;
-out vec2 vLocal; out float vLift;
-void main () {
-  float z = aData.x;
-  vLift = z;
-  vLocal = aGrid * uRes;
-  vec2 px = vLocal + aOffset + vec2(uBleed) + vec2(10.0, 14.0) + vec2(0.3, 0.42) * z;
-  vec2 ndc = (px / uOut) * 2.0 - 1.0;
-  ndc.y = -ndc.y;
-  gl_Position = vec4(ndc, 0.0, 1.0);
-}`;
-const CLOTH_SHADOW_FRAG = `#version 300 es
-precision highp float;
-in vec2 vLocal; in float vLift;
-out vec4 outColor;
-uniform float uShadow; uniform vec2 uRes; uniform float uRadius; uniform float uDark;
-${CLOTH_SDF}
-void main () {
-  float d = fabricDist(vLocal, uRes, uRadius);
-  float a = uShadow * smoothstep(0.0, 30.0, -d);
-  a *= mix(1.0, 0.55, clamp(vLift / 50.0, 0.0, 1.0));
-  a *= mix(1.0, 0.55, uDark);
-  outColor = vec4(vec3(uDark) * a, a);
-}`;
-
-const CL_SEG = LOW ? 36 : 48, CL_NODES = CL_SEG + 1, CL_DT = 1 / 120;
-const CL_WAVE = 30, CL_STIFF = 0.55, CL_GAIN = 5.0, CL_BLEED = 48;
-const CLOTH_DEFAULTS = {
-  pin: 'top', wind: 3, speed: .5, amplitude: 30, drape: 40, brush: 2.05,
-  brushSize: 150, damping: 1, light: .5, sheen: .1, shadow: .25,
-  cornerRadius: 20, backing: 'auto', perspective: 1200
-};
-
-function createCloth(output, plate, options) {
-  const config = Object.assign({}, CLOTH_DEFAULTS, options || {});
-  const wrapper = output.parentElement || output;
-  output.style.top = output.style.left = -CL_BLEED + 'px';
-  output.style.width = 'calc(100% + ' + CL_BLEED * 2 + 'px)';
-  output.style.height = 'calc(100% + ' + CL_BLEED * 2 + 'px)';
-
-  const gl = output.getContext('webgl2', { alpha: true, depth: false, stencil: false,
-    antialias: true, premultipliedAlpha: true });
-  if (!gl || gl.isContextLost()) return null;
-
-  const compile = (type, text) => {
-    const sh = gl.createShader(type);
-    gl.shaderSource(sh, text); gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.error('Cloth:', gl.getShaderInfoLog(sh));
-    return sh;
-  };
-  const link = (v, f) => {
-    const prog = gl.createProgram();
-    const vs = compile(gl.VERTEX_SHADER, v), fs = compile(gl.FRAGMENT_SHADER, f);
-    gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
-    const u = {}, n = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS);
-    for (let i = 0; i < n; i++) { const info = gl.getActiveUniform(prog, i);
-      u[info.name] = gl.getUniformLocation(prog, info.name); }
-    return { program: prog, vert: vs, frag: fs, uniforms: u };
-  };
-  const cloth = link(CLOTH_VERT, CLOTH_FRAG);
-  const shadow = link(CLOTH_SHADOW_VERT, CLOTH_SHADOW_FRAG);
-
-  const gridVerts = new Float32Array(CL_NODES * CL_NODES * 2);
-  for (let y = 0; y < CL_NODES; y++) for (let x = 0; x < CL_NODES; x++) {
-    const i = (y * CL_NODES + x) * 2;
-    gridVerts[i] = x / CL_SEG; gridVerts[i + 1] = y / CL_SEG;
-  }
-  const idx = new Uint32Array(CL_SEG * CL_SEG * 6);
-  let o = 0;
-  for (let y = 0; y < CL_SEG; y++) for (let x = 0; x < CL_SEG; x++) {
-    const a = y * CL_NODES + x, b = a + 1, c = a + CL_NODES, d = c + 1;
-    idx[o++] = a; idx[o++] = c; idx[o++] = b; idx[o++] = b; idx[o++] = c; idx[o++] = d;
-  }
-  const vao = gl.createVertexArray();
-  gl.bindVertexArray(vao);
-  const gridBuf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, gridBuf);
-  gl.bufferData(gl.ARRAY_BUFFER, gridVerts, gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const dataBuf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, dataBuf);
-  gl.bufferData(gl.ARRAY_BUFFER, CL_NODES * CL_NODES * 16, gl.DYNAMIC_DRAW);
-  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0);
-  const offBuf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, offBuf);
-  gl.bufferData(gl.ARRAY_BUFFER, CL_NODES * CL_NODES * 8, gl.DYNAMIC_DRAW);
-  gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 0, 0);
-  const idxBuf = gl.createBuffer();
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
-  gl.bindVertexArray(null);
-
-  const tex = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE,
-    new Uint8Array([0, 0, 0, 0]));
-
-  /* the one place this differs from the component: the plate goes straight in */
-  function upload() {
-    const c = plate();
-    if (!c || !c.width) return;
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
-  }
-
-  /* Cached layout metrics updated strictly via ResizeObserver / init */
-  let cachedResW = 370, cachedResH = 560, cachedOutW = 370 + CL_BLEED * 2, cachedOutH = 560 + CL_BLEED * 2;
-  function syncSize() {
-    const dpr = (LOW || LOW_GPU) ? 1 : Math.min(devicePixelRatio || 1, 1.5);
-    cachedResW = Math.max(wrapper.clientWidth, 1);
-    cachedResH = Math.max(wrapper.clientHeight, 1);
-    cachedOutW = Math.max(output.clientWidth, 1);
-    cachedOutH = Math.max(output.clientHeight, 1);
-    const w = Math.max(1, Math.round(cachedOutW * dpr));
-    const h = Math.max(1, Math.round(cachedOutH * dpr));
-    if (output.width !== w || output.height !== h) { output.width = w; output.height = h; }
-  }
-
-  let hCur = new Float32Array(CL_NODES * CL_NODES);
-  let hPrev = new Float32Array(CL_NODES * CL_NODES);
-  let hNext = new Float32Array(CL_NODES * CL_NODES);
-  const vData = new Float32Array(CL_NODES * CL_NODES * 4);
-  const oData = new Float32Array(CL_NODES * CL_NODES * 2);
-  const zF = new Float32Array(CL_NODES * CL_NODES);
-  const rowF = new Float32Array(CL_NODES), colF = new Float32Array(CL_NODES);
-  const hang = new Float32Array(CL_NODES);
-  for (let a = 0; a < CL_NODES; a++) hang[a] = Math.pow(a / CL_SEG, 1.3);
-
-  let simTime = Math.random() * 60, gust = .5, energy = 1;
-  let edge = .048, edgeTo = .048;   /* barely there at rest, found on hover */
-  const ptr = { x: -1e5, y: -1e5, inside: false };
-  const touch = { x: -1e5, y: -1e5, vx: 0, vy: 0, s: 0 };
-  const axisA = (x, y) => config.pin === 'top' ? y : config.pin === 'bottom' ? CL_SEG - y
-    : config.pin === 'left' ? x : CL_SEG - x;
-  const axisB = (x, y) => (config.pin === 'top' || config.pin === 'bottom') ? x : y;
-
-  function stepSim(dt) {
-    simTime += dt * Math.max(config.speed, 0);
-    const t = simTime, windAmp = CL_GAIN * Math.max(config.wind, 0) * gust;
-    const kb1 = (Math.PI * 2) / (CL_SEG / 1.5), kb2 = (Math.PI * 2) / (CL_SEG / 3.8);
-    const ka = (Math.PI * 2) / (CL_SEG / 2.2);
-    const w1 = CL_WAVE * kb1, w2 = CL_WAVE * kb2, drift = 1.8 * Math.sin(.23 * t);
-    for (let b = 0; b < CL_NODES; b++)
-      rowF[b] = Math.sin(kb1 * b - w1 * t + drift) + .45 * Math.sin(kb2 * b + w2 * t * .8 + 3);
-    for (let a = 0; a < CL_NODES; a++)
-      colF[a] = (.7 + .3 * Math.sin(ka * a - 1.7 * t)) * hang[a];
-    const c2 = CL_WAVE * CL_WAVE, dt2 = dt * dt;
-    const decay = Math.exp(-Math.min(Math.max(config.damping, .05), 8) * dt);
-    for (let y = 0; y < CL_NODES; y++) {
-      const up = Math.max(y - 1, 0) * CL_NODES, down = Math.min(y + 1, CL_SEG) * CL_NODES;
-      const row = y * CL_NODES;
-      for (let x = 0; x < CL_NODES; x++) {
-        const i = row + x;
-        const h = hCur[i];
-        const lap = hCur[row + Math.max(x - 1, 0)] + hCur[row + Math.min(x + 1, CL_SEG)]
-          + hCur[up + x] + hCur[down + x] - 4 * h;
-        const force = windAmp * rowF[axisB(x, y)] * colF[axisA(x, y)];
-        const next = 2 * h - hPrev[i] + dt2 * (c2 * lap - CL_STIFF * h + force);
-        let v = h + (next - h) * decay;
-        if (v > 3.5) v = 3.5; else if (v < -3.5) v = -3.5;
-        hNext[i] = v;
-      }
-    }
-    for (let b = 0; b < CL_NODES; b++) {
-      let x = b, y = 0;
-      if (config.pin === 'bottom') y = CL_SEG;
-      else if (config.pin === 'left') { x = 0; y = b; }
-      else if (config.pin === 'right') { x = CL_SEG; y = b; }
-      hNext[y * CL_NODES + x] = 0;
-    }
-    const spent = hPrev; hPrev = hCur; hCur = hNext; hNext = spent;
-  }
-
-  function imprint(delta, width, height) {
-    if (config.brush <= 0 || touch.s < .01) return;
-    const cw = width / CL_SEG, ch = height / CL_SEG;
-    const rx = Math.max(config.brushSize, 12) / cw, ry = Math.max(config.brushSize, 12) / ch;
-    const gx = touch.x / cw, gy = touch.y / ch;
-    const x0 = Math.max(Math.ceil(gx - 2.5 * rx), 0), x1 = Math.min(Math.floor(gx + 2.5 * rx), CL_SEG);
-    const y0 = Math.max(Math.ceil(gy - 2.5 * ry), 0), y1 = Math.min(Math.floor(gy + 2.5 * ry), CL_SEG);
-    const lift = 1.1 * Math.min(config.brush, 3) * touch.s, rate = Math.min(delta * 4, 1);
-    for (let y = y0; y <= y1; y++) {
-      const oy = (y - gy) / ry, row = y * CL_NODES;
-      for (let x = x0; x <= x1; x++) {
-        const ox = (x - gx) / rx, g = Math.exp(-(ox * ox + oy * oy));
-        if (g < .02) continue;
-        const i = row + x, pull = rate * g, goal = lift * g;
-        hCur[i] += (goal - hCur[i]) * pull;
-        hPrev[i] += (goal - hPrev[i]) * pull;
-      }
-    }
-  }
-
-  function foreshorten(stride, lineStride, ds, anchor, comp) {
-    const ds2 = ds * ds;
-    for (let l = 0; l < CL_NODES; l++) {
-      const base = l * lineStride;
-      oData[(base + anchor * stride) * 2 + comp] = 0;
-      let cum = 0;
-      for (let k = anchor + 1; k < CL_NODES; k++) {
-        const i = base + k * stride, dz = zF[i] - zF[i - stride];
-        cum += ds - Math.sqrt(Math.max(ds2 - dz * dz, 0));
-        oData[i * 2 + comp] = -cum;
-      }
-      cum = 0;
-      for (let k = anchor - 1; k >= 0; k--) {
-        const i = base + k * stride, dz = zF[i] - zF[i + stride];
-        cum += ds - Math.sqrt(Math.max(ds2 - dz * dz, 0));
-        oData[i * 2 + comp] = cum;
-      }
-    }
-  }
-
-  function compose(width, height) {
-    const amp = Math.max(config.amplitude, 0);
-    const drape = config.drape * (.3 + .7 * gust);
-    const cw = width / CL_SEG, ch = height / CL_SEG;
-    let e = 0;
-    for (let y = 0; y < CL_NODES; y++) {
-      const row = y * CL_NODES;
-      for (let x = 0; x < CL_NODES; x++) {
-        const i = row + x, h = hCur[i];
-        if (Math.abs(h) > e) e = Math.abs(h);
-        zF[i] = amp * Math.tanh(h) + drape * hang[axisA(x, y)];
-      }
-    }
-    energy = e;
-    for (let y = 0; y < CL_NODES; y++) {
-      const up = Math.max(y - 1, 0) * CL_NODES, down = Math.min(y + 1, CL_SEG) * CL_NODES;
-      const row = y * CL_NODES;
-      for (let x = 0; x < CL_NODES; x++) {
-        const i = row + x;
-        const l = row + Math.max(x - 1, 0), r = row + Math.min(x + 1, CL_SEG);
-        const dzdx = (zF[r] - zF[l]) / (2 * cw), dzdy = (zF[down + x] - zF[up + x]) / (2 * ch);
-        const inv = 1 / Math.hypot(dzdx, dzdy, 1);
-        const curve = zF[l] + zF[r] + zF[up + x] + zF[down + x] - 4 * zF[i];
-        let fold = 1 - curve * .01;
-        if (fold < .86) fold = .86; else if (fold > 1.06) fold = 1.06;
-        const q = i * 4;
-        vData[q] = zF[i]; vData[q + 1] = -dzdx * inv; vData[q + 2] = -dzdy * inv; vData[q + 3] = fold;
-      }
-    }
-    const mid = CL_SEG >> 1;
-    if (config.pin === 'top' || config.pin === 'bottom') {
-      foreshorten(CL_NODES, 1, ch, config.pin === 'top' ? 0 : CL_SEG, 1);
-      foreshorten(1, CL_NODES, cw, mid, 0);
-    } else {
-      foreshorten(1, CL_NODES, cw, config.pin === 'left' ? 0 : CL_SEG, 0);
-      foreshorten(CL_NODES, 1, ch, mid, 1);
-    }
-  }
-
-  const backing = config.backing === 'auto' ? [.02, .026, .035] : config.backing;
-
-  function draw() {
-    const resW = cachedResW, resH = cachedResH;
-    const outW = cachedOutW, outH = cachedOutH;
-    const light = Math.min(Math.max(config.light, 0), 1);
-    const radius = Math.max(config.cornerRadius, 0);
-    const lum = .299 * backing[0] + .587 * backing[1] + .114 * backing[2];
-    const dark = Math.min(Math.max((.5 - lum) / .35, 0), 1);
-
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    gl.viewport(0, 0, output.width, output.height);
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-
-    gl.bindVertexArray(vao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, dataBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, vData);
-    gl.bindBuffer(gl.ARRAY_BUFFER, offBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, oData);
-
-    gl.useProgram(shadow.program);
-    gl.uniform2f(shadow.uniforms.uRes, resW, resH);
-    gl.uniform2f(shadow.uniforms.uOut, outW, outH);
-    gl.uniform1f(shadow.uniforms.uBleed, CL_BLEED);
-    gl.uniform1f(shadow.uniforms.uShadow, Math.min(Math.max(config.shadow, 0), 1));
-    gl.uniform1f(shadow.uniforms.uRadius, radius);
-    gl.uniform1f(shadow.uniforms.uDark, dark);
-    gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_INT, 0);
-
-    gl.useProgram(cloth.program);
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.uniform1i(cloth.uniforms.uContent, 0);
-    gl.uniform2f(cloth.uniforms.uRes, resW, resH);
-    gl.uniform2f(cloth.uniforms.uOut, outW, outH);
-    gl.uniform1f(cloth.uniforms.uBleed, CL_BLEED);
-    gl.uniform1f(cloth.uniforms.uFocal, Math.max(config.perspective, 200));
-    gl.uniform1f(cloth.uniforms.uMaxX, 1);
-    gl.uniform1f(cloth.uniforms.uLight, light);
-    gl.uniform1f(cloth.uniforms.uSheen, Math.max(config.sheen, 0));
-    gl.uniform1f(cloth.uniforms.uRadius, radius);
-    gl.uniform1f(cloth.uniforms.uDark, dark);
-    gl.uniform1f(cloth.uniforms.uEdge, edge);
-    gl.uniform3f(cloth.uniforms.uBacking, backing[0], backing[1], backing[2]);
-    gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_INT, 0);
-    gl.bindVertexArray(null);
-  }
-
-  let raf = 0, last = performance.now(), lastDraw = 0, debt = 0, running = false, visible = false, dead = false;
-  function frame(now) {
-    if (dead) return;
-    if (!visible) { running = false; return; }
-    const isInteracting = ptr.inside || touch.s >= .01 || Math.abs(edge - edgeTo) >= .005;
-    if (!isInteracting && (now - lastDraw) < 31) {
-      raf = requestAnimationFrame(frame);
-      return;
-    }
-    const delta = Math.min((now - last) / 1000, 1 / 20);
-    last = now;
-    lastDraw = now;
-    const width = cachedResW, height = cachedResH;
-    if (!REDUCE) {
-      const t = simTime;
-      const target = Math.max(.55 + .35 * Math.sin(t * .31 + 1.3)
-        + .25 * Math.sin(t * .83) * (.5 + .5 * Math.sin(t * .17)), .15);
-      gust += (target - gust) * Math.min(delta * 2, 1);
-      const sT = ptr.inside && config.brush > 0 ? 1 : 0;
-      touch.s += (sT - touch.s) * Math.min(delta * (ptr.inside ? 8 : 2.5), 1);
-      const om = 14;
-      touch.vx += ((ptr.x - touch.x) * om * om - 2 * om * touch.vx) * delta;
-      touch.vy += ((ptr.y - touch.y) * om * om - 2 * om * touch.vy) * delta;
-      touch.x += touch.vx * delta; touch.y += touch.vy * delta;
-      imprint(delta, width, height);
-      edge += (edgeTo - edge) * Math.min(delta * 5, 1);
-      debt = Math.min(debt + delta, CL_DT * 5);
-      while (debt >= CL_DT) { stepSim(CL_DT); debt -= CL_DT; }
-    }
-    compose(width, height);
-    draw();
-    if (REDUCE || (config.wind <= .001 && energy < .004 && touch.s < .01)) { running = false; return; }
-    raf = requestAnimationFrame(frame);
-  }
-  function start() {
-    if (dead || running || !visible) return;
-    running = true; last = performance.now(); raf = requestAnimationFrame(frame);
-  }
-
-  const ro = new ResizeObserver(() => { syncSize(); upload(); start(); });
-  ro.observe(output);
-  const io = new IntersectionObserver(es => {
-    visible = es[es.length - 1] ? es[es.length - 1].isIntersecting : false;
-    if (visible) start();
-  });
-  io.observe(output);
-  const onMove = e => {
-    const r = wrapper.getBoundingClientRect();
-    const x = e.clientX - r.left, y = e.clientY - r.top;
-    if (touch.s < .01) { touch.x = x; touch.y = y; touch.vx = touch.vy = 0; }
-    ptr.x = x; ptr.y = y; ptr.inside = true; start();
-  };
-  const onLeave = () => { ptr.inside = false; };
-  wrapper.addEventListener('pointermove', onMove, { passive: true });
-  wrapper.addEventListener('pointerleave', onLeave, { passive: true });
-  const onHidden = () => { if (document.hidden) { running = false; cancelAnimationFrame(raf); } else start(); };
-  document.addEventListener('visibilitychange', onHidden);
-
-  syncSize(); upload(); compose(cachedResW, cachedResH);
-  return { refresh(){ syncSize(); upload(); start(); }, wake: start,
-           setEdge(v){ edgeTo = v; start(); } };
-}
-
 /* ============================================================
-   Chapter II: Technical Expertise Graph Cards - Dynamic WebGL Cloth
-   Renders the full high-DPI graph card layout onto a dynamic 2D canvas plate,
-   then drives real-time lake-water wave propagation via createCloth().
+   Chapter II: Technical Expertise 6-Panel Expanding Strip & Mobile Accordion
+   Pure hover-to-expand on desktop (returns to compact on mouse leave);
+   tap-to-expand single-accordion on mobile/touch.
 ============================================================ */
-const GRAPH_CARDS_DATA = [
-  {
-    num: "01 // CORE LANGUAGES",
-    title: "Programming Foundations",
-    badge: "01/06",
-    desc: "Core programming languages ordered from completed fundamentals to upcoming OOP tracks.",
-    rows: [
-      { label: "C", val: "100%", sub: "COMPLETED · SEM 01", pct: 1.00, color: "#ff5a3c" },
-      { label: "Python", val: "50%", sub: "IN PROGRESS · SEM 02", pct: 0.50, color: "#ff7a59" },
-      { label: "C++", val: "20%", sub: "LEARNING · SEM 04", pct: 0.20, color: "#c9a24a" },
-      { label: "Java", val: "YET TO START", sub: "SEM 04 · OOP", pct: 0, color: "#5e6a63" },
-      { label: "TypeScript", val: "YET TO START", sub: "SEM 04", pct: 0, color: "#5e6a63" },
-      { label: "C# (.NET)", val: "YET TO START", sub: "MICROSOFT", pct: 0, color: "#5e6a63" }
-    ],
-    pills: ["C", "Python 3.x", "C++", "Java", "TypeScript", "C# (.NET)", "OOP"],
-    footerLeft: "C · Python · C++ · Java · TS",
-    footerRight: "01 / 06"
-  },
-  {
-    num: "02 // CLOUD & SECURITY",
-    title: "Microsoft Azure & Cloud",
-    badge: "02/06",
-    desc: "Microsoft Azure certification pathway, cybersecurity essentials, and cloud DevOps progression.",
-    rows: [
-      { label: "Microsoft Azure", val: "20%", sub: "AZ-900 CERTIFIED", pct: 0.20, color: "#ff5a3c" },
-      { label: "Cybersecurity", val: "YET TO START", sub: "SEM 01–02", pct: 0, color: "#5e6a63" },
-      { label: "Cloud Security", val: "YET TO START", sub: "SEM 03", pct: 0, color: "#5e6a63" },
-      { label: "AWS", val: "YET TO START", sub: "MULTI-CLOUD", pct: 0, color: "#5e6a63" },
-      { label: "Docker", val: "YET TO START", sub: "CONTAINERS", pct: 0, color: "#5e6a63" },
-      { label: "CI/CD DevOps", val: "YET TO START", sub: "AZ-400 · SEM 08", pct: 0, color: "#5e6a63" }
-    ],
-    pills: ["Azure", "AI-900", "AZ-900", "DP-900", "AWS", "Docker", "DevOps"],
-    footerLeft: "Azure · Security · AWS · DevOps",
-    footerRight: "02 / 06"
-  },
-  {
-    num: "03 // CS & ALGORITHMS",
-    title: "Core Systems & DSA",
-    badge: "03/06",
-    desc: "Algorithmic problem solving and core computer science subjects across Semesters 02 to 04.",
-    rows: [
-      { label: "Data Structures (DSA I)", val: "YET TO START", sub: "SEM 02", pct: 0, color: "#5e6a63" },
-      { label: "Competitive Coding", val: "YET TO START", sub: "SEM 02 · DSA", pct: 0, color: "#5e6a63" },
-      { label: "Operating Systems", val: "YET TO START", sub: "SEM 03", pct: 0, color: "#5e6a63" },
-      { label: "Computer Networks", val: "YET TO START", sub: "SEM 03", pct: 0, color: "#5e6a63" },
-      { label: "System Design", val: "YET TO START", sub: "SEM 03", pct: 0, color: "#5e6a63" },
-      { label: "Algorithms (DSA II)", val: "YET TO START", sub: "SEM 04", pct: 0, color: "#5e6a63" }
-    ],
-    pills: ["DSA I", "DSA II", "OS", "Networks", "System Design", "LeetCode"],
-    footerLeft: "DSA · OS · Networks · System Design",
-    footerRight: "03 / 06"
-  },
-  {
-    num: "04 // FRONTEND WEB",
-    title: "Web & UI Engineering",
-    badge: "04/06",
-    desc: "Modern web fundamentals and typed component frameworks scheduled for Semester 04.",
-    rows: [
-      { label: "HTML5", val: "YET TO START", sub: "WEB CORE", pct: 0, color: "#5e6a63" },
-      { label: "CSS3", val: "YET TO START", sub: "WEB CORE", pct: 0, color: "#5e6a63" },
-      { label: "JavaScript", val: "YET TO START", sub: "SEM 04", pct: 0, color: "#5e6a63" },
-      { label: "React", val: "YET TO START", sub: "SEM 04", pct: 0, color: "#5e6a63" },
-      { label: "Next.js", val: "YET TO START", sub: "SEM 04", pct: 0, color: "#5e6a63" },
-      { label: "Tailwind CSS", val: "YET TO START", sub: "UI SYSTEM", pct: 0, color: "#5e6a63" }
-    ],
-    pills: ["HTML5", "CSS3", "JavaScript", "React", "Next.js", "Tailwind"],
-    footerLeft: "HTML · CSS · JS · React · Next.js",
-    footerRight: "04 / 06"
-  },
-  {
-    num: "05 // BACKEND & DATA",
-    title: "APIs & Database Engines",
-    badge: "05/06",
-    desc: "Database management, server runtimes, APIs, and distributed architectures from Sem 03 to 06.",
-    rows: [
-      { label: "SQL", val: "YET TO START", sub: "DBMS · SEM 03", pct: 0, color: "#5e6a63" },
-      { label: "REST APIs", val: "YET TO START", sub: "SEM 04", pct: 0, color: "#5e6a63" },
-      { label: "Node.js", val: "YET TO START", sub: "SEM 04", pct: 0, color: "#5e6a63" },
-      { label: "FastAPI", val: "YET TO START", sub: "PYTHON API", pct: 0, color: "#5e6a63" },
-      { label: "Go", val: "YET TO START", sub: "SYSTEMS API", pct: 0, color: "#5e6a63" },
-      { label: "Distributed Systems", val: "YET TO START", sub: "SEM 06", pct: 0, color: "#5e6a63" }
-    ],
-    pills: ["SQL", "PostgreSQL", "Node.js", "FastAPI", "Go", "REST API"],
-    footerLeft: "SQL · Node.js · FastAPI · Go · APIs",
-    footerRight: "05 / 06"
-  },
-  {
-    num: "06 // AI & SPECIALIZATION",
-    title: "Machine Learning & GenAI",
-    badge: "06/06",
-    desc: "Core AI/ML specialization sequence covering machine learning, NLP, deep neural nets, and GANs.",
-    rows: [
-      { label: "Machine Learning", val: "YET TO START", sub: "SEM 05", pct: 0, color: "#5e6a63" },
-      { label: "Natural Language Processing", val: "YET TO START", sub: "SEM 05", pct: 0, color: "#5e6a63" },
-      { label: "Generative AI", val: "YET TO START", sub: "SEM 05 & 07", pct: 0, color: "#5e6a63" },
-      { label: "Deep Learning", val: "YET TO START", sub: "SEM 06", pct: 0, color: "#5e6a63" },
-      { label: "GANs", val: "YET TO START", sub: "SEM 06", pct: 0, color: "#5e6a63" },
-      { label: "Reinforcement Learning", val: "YET TO START", sub: "SEM 06", pct: 0, color: "#5e6a63" }
-    ],
-    pills: ["Machine Learning", "NLP", "GenAI", "Deep Learning", "PyTorch", "Ethical AI"],
-    footerLeft: "ML · NLP · GenAI · Deep Learning",
-    footerRight: "06 / 06"
-  }
-];
-
-const _measureCtx = cvs(1, 1).getContext('2d');
-function renderGraphCardPlate(cardIdx, w, h) {
-  const data = GRAPH_CARDS_DATA[cardIdx];
-  if (!data) return cvs(w, h);
-
-  const dpr = Math.max(1, w / 370);
-  const padX = 26 * dpr;
-  const maxW = w - (padX * 2);
-
-  // Pre-calculate minimum vertical height required to avoid any truncation
-  const dummyCtx = _measureCtx;
-  dummyCtx.font = `${Math.round(12.5 * dpr)}px "Onest", system-ui, sans-serif`;
-  const words = data.desc.split(' ');
-  let line = '';
-  let descLines = 1;
-  for (let n = 0; n < words.length; n++) {
-    const testLine = line + words[n] + ' ';
-    const metrics = dummyCtx.measureText(testLine);
-    if (metrics.width > maxW && n > 0) {
-      descLines++;
-      line = words[n] + ' ';
-    } else {
-      line = testLine;
-    }
-  }
-
-  dummyCtx.font = `450 ${Math.round(11 * dpr)}px "Onest", system-ui, sans-serif`;
-  let pillX = padX;
-  let pillLines = 1;
-  data.pills.forEach(pill => {
-    const textW = dummyCtx.measureText(pill).width;
-    const pW = textW + (18 * dpr);
-    if (pillX + pW > w - padX) {
-      pillX = padX;
-      pillLines++;
-    }
-    pillX += pW + (7 * dpr);
-  });
-
-  const estH = Math.ceil(
-    (32 + 24 + 16) * dpr + // header + title + divider
-    (19 + (descLines - 1) * 18) * dpr + // description
-    (26 + data.rows.length * 29) * dpr + // rows
-    (10 + (pillLines - 1) * 28 + 42) * dpr + // pills + breathing room
-    (38 * dpr) // footer height
-  );
-
-  const finalH = Math.max(h | 0, estH);
-  const c = cvs(Math.max(1, w | 0), Math.max(1, finalH));
-  const ctx = c.getContext('2d');
-
-  function drawRoundedRect(x, y, rw, rh, rad) {
-    if (ctx.roundRect) {
-      ctx.roundRect(x, y, rw, rh, rad);
-      return;
-    }
-    ctx.moveTo(x + rad, y);
-    ctx.lineTo(x + rw - rad, y);
-    ctx.quadraticCurveTo(x + rw, y, x + rw, y + rad);
-    ctx.lineTo(x + rw, y + rh - rad);
-    ctx.quadraticCurveTo(x + rw, y + rh, x + rw - rad, y + rh);
-    ctx.lineTo(x + rad, y + rh);
-    ctx.quadraticCurveTo(x, y + rh, x, y + rh - rad);
-    ctx.lineTo(x, y + rad);
-    ctx.quadraticCurveTo(x, y, x + rad, y);
-  }
-
-  // 1. Card Background clipping with rounded corners
-  const cardRad = 16 * dpr;
-  ctx.beginPath();
-  drawRoundedRect(0, 0, w, finalH, cardRad);
-  ctx.closePath();
-  ctx.clip();
-
-  // Dark obsidian gradient
-  const bgGrad = ctx.createLinearGradient(0, 0, w * 0.4, finalH);
-  bgGrad.addColorStop(0, '#0c1218');
-  bgGrad.addColorStop(0.5, '#090e13');
-  bgGrad.addColorStop(1, '#06090c');
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, w, finalH);
-
-  // Atmospheric radial glow at top-left
-  const radGlow = ctx.createRadialGradient(w * 0.25, finalH * 0.12, 0, w * 0.25, finalH * 0.12, w * 0.75);
-  radGlow.addColorStop(0, 'rgba(224, 35, 28, 0.14)');
-  radGlow.addColorStop(0.5, 'rgba(201, 162, 74, 0.04)');
-  radGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-  ctx.fillStyle = radGlow;
-  ctx.fillRect(0, 0, w, finalH);
-
-  // Card outline stroke
-  ctx.strokeStyle = 'rgba(223, 231, 224, 0.13)';
-  ctx.lineWidth = 1.5 * dpr;
-  ctx.stroke();
-
-  let curY = 32 * dpr;
-
-  // 2. Domain Tag (e.g. 01 // CORE)
-  ctx.font = `600 ${Math.round(10.5 * dpr)}px "Onest", system-ui, sans-serif`;
-  ctx.fillStyle = '#e0231c';
-  ctx.fillText(data.num, padX, curY);
-
-  // 3. Category Badge Pill (Top-Right)
-  ctx.font = `700 ${Math.round(9.5 * dpr)}px "Onest", system-ui, sans-serif`;
-  const badgeW = ctx.measureText(data.badge).width + (18 * dpr);
-  const badgeH = 22 * dpr;
-  const badgeX = w - padX - badgeW;
-  const badgeY = curY - (14 * dpr);
-
-  ctx.save();
-  ctx.fillStyle = 'rgba(224, 35, 28, 0.16)';
-  ctx.strokeStyle = 'rgba(224, 35, 28, 0.4)';
-  ctx.lineWidth = 1 * dpr;
-  ctx.beginPath();
-  drawRoundedRect(badgeX, badgeY, badgeW, badgeH, 11 * dpr);
-  ctx.fill();
-  ctx.stroke();
-  ctx.fillStyle = '#dfe7e0';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(data.badge, badgeX + badgeW / 2, badgeY + badgeH / 2);
-  ctx.restore();
-
-  // 4. Domain Title
-  curY += 24 * dpr;
-  ctx.font = `500 ${Math.round(18.5 * dpr)}px "Onest", system-ui, sans-serif`;
-  ctx.fillStyle = '#dfe7e0';
-  ctx.fillText(data.title, padX, curY);
-
-  // 5. Header Divider Line
-  curY += 16 * dpr;
-  ctx.strokeStyle = 'rgba(223, 231, 224, 0.08)';
-  ctx.lineWidth = 1 * dpr;
-  ctx.beginPath();
-  ctx.moveTo(padX, curY);
-  ctx.lineTo(w - padX, curY);
-  ctx.stroke();
-
-  // 6. Description (clean line wrapping)
-  curY += 19 * dpr;
-  ctx.font = `${Math.round(12.5 * dpr)}px "Onest", system-ui, sans-serif`;
-  ctx.fillStyle = '#9aa89f';
-  line = '';
-  for (let n = 0; n < words.length; n++) {
-    const testLine = line + words[n] + ' ';
-    const metrics = ctx.measureText(testLine);
-    if (metrics.width > maxW && n > 0) {
-      ctx.fillText(line, padX, curY);
-      line = words[n] + ' ';
-      curY += 18 * dpr;
-    } else {
-      line = testLine;
-    }
-  }
-  ctx.fillText(line, padX, curY);
-
-  // 7. Graph Rows (Percentage Progress Bars)
-  curY += 26 * dpr;
-  data.rows.forEach(row => {
-    const isPending = row.pct <= 0;
-    // Measure Right Value & Sub-label first
-    ctx.font = `${isPending ? 500 : 600} ${Math.round((isPending ? 10 : 11) * dpr)}px "Onest", system-ui, sans-serif`;
-    const valText = row.val;
-    const subText = ' · ' + row.sub;
-    const valW = ctx.measureText(valText).width;
-
-    ctx.font = `400 ${Math.round(10.5 * dpr)}px "Onest", system-ui, sans-serif`;
-    const subW = ctx.measureText(subText).width;
-    const rightTotalW = valW + subW;
-
-    // Available width for label with guaranteed gap
-    const availLabelW = maxW - rightTotalW - (12 * dpr);
-
-    // Left Label with collision guard
-    ctx.font = `450 ${Math.round(12.5 * dpr)}px "Onest", system-ui, sans-serif`;
-    let labelToDraw = row.label;
-    if (ctx.measureText(labelToDraw).width > availLabelW) {
-      while (labelToDraw.length > 3 && ctx.measureText(labelToDraw + '…').width > availLabelW) {
-        labelToDraw = labelToDraw.slice(0, -1);
-      }
-      labelToDraw += '…';
-    }
-
-    ctx.fillStyle = isPending ? '#aebbb2' : '#dfe7e0';
-    ctx.fillText(labelToDraw, padX, curY);
-
-    // Right Sub-label
-    ctx.font = `400 ${Math.round(10.5 * dpr)}px "Onest", system-ui, sans-serif`;
-    ctx.fillStyle = isPending ? '#6f7e75' : '#8fa095';
-    ctx.fillText(subText, w - padX - subW, curY);
-
-    // Right Value
-    ctx.font = `${isPending ? 500 : 600} ${Math.round((isPending ? 10 : 11) * dpr)}px "Onest", system-ui, sans-serif`;
-    ctx.fillStyle = isPending ? '#8fa095' : '#ff8e6c';
-    ctx.fillText(valText, w - padX - subW - valW, curY);
-
-    // Track (groove always crisp, guarded 0% fill)
-    curY += 8 * dpr;
-    const trackW = maxW;
-    const trackH = 5.5 * dpr;
-    ctx.fillStyle = 'rgba(223, 231, 224, 0.08)';
-    ctx.beginPath();
-    drawRoundedRect(padX, curY, trackW, trackH, 3 * dpr);
-    ctx.fill();
-    if (isPending) {
-      ctx.strokeStyle = 'rgba(223, 231, 224, 0.12)';
-      ctx.lineWidth = 0.8 * dpr;
-      ctx.stroke();
-    }
-
-    // Fill (guarded so 0% doesn't draw inverted corner arcs)
-    const fillW = trackW * Math.max(0, Math.min(1, row.pct));
-    if (fillW > 0.5) {
-      const fillGrad = ctx.createLinearGradient(padX, 0, padX + fillW, 0);
-      fillGrad.addColorStop(0, '#e0231c');
-      fillGrad.addColorStop(1, row.color || '#ff5a3c');
-      ctx.fillStyle = fillGrad;
-      ctx.beginPath();
-      drawRoundedRect(padX, curY, fillW, trackH, Math.min(3 * dpr, fillW / 2, trackH / 2));
-      ctx.fill();
-    }
-
-    curY += 21 * dpr;
-  });
-
-  // 8. Skill Pills
-  curY += 10 * dpr;
-  pillX = padX;
-  data.pills.forEach(pill => {
-    ctx.font = `450 ${Math.round(11 * dpr)}px "Onest", system-ui, sans-serif`;
-    const textW = ctx.measureText(pill).width;
-    const pW = textW + (18 * dpr);
-    const pH = 23 * dpr;
-
-    if (pillX + pW > w - padX) {
-      pillX = padX;
-      curY += 28 * dpr;
-    }
-
-    ctx.fillStyle = 'rgba(223, 231, 224, 0.05)';
-    ctx.strokeStyle = 'rgba(223, 231, 224, 0.12)';
-    ctx.lineWidth = 1 * dpr;
-    ctx.beginPath();
-    drawRoundedRect(pillX, curY, pW, pH, 11 * dpr);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#aab4ad';
-    ctx.fillText(pill, pillX + (9 * dpr), curY + (16 * dpr));
-
-    pillX += pW + (7 * dpr);
-  });
-
-  // 9. Card Footer Meta - safely placed with generous separation below pills
-  const footY = Math.max(finalH - (38 * dpr), curY + (42 * dpr));
-  ctx.strokeStyle = 'rgba(223, 231, 224, 0.08)';
-  ctx.lineWidth = 1 * dpr;
-  ctx.beginPath();
-  ctx.moveTo(padX, footY);
-  ctx.lineTo(w - padX, footY);
-  ctx.stroke();
-
-  ctx.font = `500 ${Math.round(10.5 * dpr)}px "Onest", system-ui, sans-serif`;
-  ctx.fillStyle = '#7d8b82';
-  ctx.fillText(data.footerLeft, padX, footY + (22 * dpr));
-
-  ctx.textAlign = 'right';
-  ctx.fillText(data.footerRight, w - padX, footY + (22 * dpr));
-  ctx.textAlign = 'left';
-
-  return c;
-}
-
-function scheduleCardCloth() {
-  if (COARSE) return;                     /* no pointer to brush it with */
-  const cards = Array.from($$('.cards .card'));
+function wireSkillsetStrip() {
+  const cardsEl = document.getElementById('cards');
+  if (!cardsEl) return;
+  const cards = Array.from(cardsEl.querySelectorAll('.card-graph-card'));
   if (!cards.length) return;
 
-  function hydrateCard(card, idx) {
-    let fr = card.querySelector('.card-fr');
-    if (!fr) {
-      fr = document.createElement('div');
-      fr.className = 'card-fr';
-      fr.setAttribute('aria-hidden', 'true');
-      card.appendChild(fr);
+  const mobileQuery = window.matchMedia('(max-width: 960px)');
+  const coarseQuery = window.matchMedia('(hover: none), (pointer: coarse)');
+  let activeIdx = -1;
+  let lastTouchTs = 0;
+  let lastInputKeyboard = false;
+  let boundsTimer = 0;
+
+  const isMobile = () => mobileQuery.matches;
+  const isTouchMode = () => isMobile() || coarseQuery.matches || (performance.now() - lastTouchTs < 800);
+
+  function syncBoundsSoon() {
+    if (!isMobile()) return;
+    measure();
+    if (SCROLL_PARTICLES) {
+      SCROLL_PARTICLES.syncBounds();
+      SCROLL_PARTICLES.apply(true);
     }
-    const dpr = (LOW || LOW_GPU) ? 1 : Math.min(devicePixelRatio || 1, 1.5);
-    let plate = null, pw = 0, ph = 0, cssW = fr.clientWidth || card.clientWidth || 370, cssH = fr.clientHeight || card.clientHeight || 560;
-    if (typeof ResizeObserver !== 'undefined') {
-      const cardRo = new ResizeObserver(es => {
-        for (const e of es) {
-          cssW = e.contentRect.width || cssW;
-          cssH = e.contentRect.height || cssH;
-        }
-      });
-      cardRo.observe(fr);
-    }
-    const get = () => {
-      const w = Math.max(1, Math.round(cssW * dpr));
-      const h = Math.max(1, Math.round(cssH * dpr));
-      if (!plate || w !== pw || h !== ph) {
-        plate = renderGraphCardPlate(idx, w, h);
-        pw = w; ph = h;
-        if (plate.height > h) {
-          const neededCssH = Math.ceil(plate.height / dpr);
-          if (cssH < neededCssH) { cssH = neededCssH; card.style.minHeight = neededCssH + 'px'; }
-        }
+    clearTimeout(boundsTimer);
+    boundsTimer = setTimeout(() => {
+      measure();
+      if (SCROLL_PARTICLES) {
+        SCROLL_PARTICLES.syncBounds();
+        SCROLL_PARTICLES.apply(true);
       }
-      return plate;
-    };
-    const out = document.createElement('canvas');
-    out.className = 'cloth-out';
-    out.setAttribute('aria-hidden', 'true');
-    fr.appendChild(out);
-    const inst = createCloth(out, get, {
-      wind: 1.8, speed: .55, amplitude: 22, drape: 14,
-      brush: 2.3, brushSize: 140, damping: 1.05, light: .62, sheen: .22, shadow: .32,
-      cornerRadius: 16, perspective: 1200, pin: 'top', backing: [.035, .045, .065]
-    });
-    if (!inst) { out.remove(); return; }
-    card.classList.add('has-cloth');
-    card.addEventListener('pointerenter', () => inst.setEdge(.22), { passive: true });
-    card.addEventListener('pointerleave', () => inst.setEdge(.048), { passive: true });
+    }, 460);
   }
 
-  /* Stagger 1 card per rAF so cloth init never blocks a frame */
-  let hydrated = false;
-  function hydrateAll(immediate) {
-    if (hydrated) return;
-    hydrated = true;
-    if (immediate) {
-      cards.forEach((c, i) => hydrateCard(c, i));
-      return;
-    }
-    function stagger(i) {
-      if (i >= cards.length) return;
-      requestAnimationFrame(() => { hydrateCard(cards[i], i); stagger(i + 1); });
-    }
-    stagger(0);
+  function setActive(nextIdx, fromMobileToggle) {
+    if (nextIdx === activeIdx) return;
+    activeIdx = nextIdx;
+    const hasActive = activeIdx >= 0;
+    const mobile = isMobile();
+    cardsEl.classList.toggle('has-active', hasActive);
+    cards.forEach((card, i) => {
+      const expanded = i === activeIdx;
+      const slim = !mobile && hasActive && !expanded;
+      card.classList.toggle('is-expanded', expanded);
+      card.classList.toggle('is-slim', slim);
+      const btn = card.querySelector('.card-expand-arrow');
+      if (btn) btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    });
+    if (fromMobileToggle) syncBoundsSoon();
   }
 
-  /* Immediate if screenshot mode or direct #pathways anchor jump */
-  if (Q.get('shot') !== null || location.hash === '#pathways') {
-    hydrateAll(true);
-    return;
-  }
-  const cardsSection = document.getElementById('pathways') || document.querySelector('.cards');
-  if (cardsSection && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      if (!entries.some(e => e.isIntersecting)) return;
-      io.disconnect();
-      hydrateAll(false);
-    }, { rootMargin: '600px 0px' });
-    io.observe(cardsSection);
-    /* Immediate hydration if user clicks a nav/chip link jumping to #pathways or hash changes */
-    $$('a[href="#pathways"], [data-chip="1"]').forEach(el => {
-      el.addEventListener('click', () => { io.disconnect(); hydrateAll(false); }, { passive: true, once: true });
+  addEventListener('keydown', e => {
+    if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') lastInputKeyboard = true;
+    if (e.key === 'Escape' && activeIdx >= 0) {
+      setActive(-1, isMobile());
+    }
+  }, { passive: true });
+
+  addEventListener('pointerdown', e => {
+    lastInputKeyboard = false;
+    if (e.pointerType === 'touch') lastTouchTs = performance.now();
+  }, { passive: true });
+
+  cardsEl.addEventListener('touchstart', () => {
+    lastTouchTs = performance.now();
+  }, { passive: true });
+
+  // Desktop: pure hover-to-expand and return to compact normal state on mouse leave
+  cardsEl.addEventListener('pointerover', e => {
+    if (e.pointerType === 'touch' || isTouchMode()) return;
+    const card = e.target && e.target.closest ? e.target.closest('.card-graph-card') : null;
+    if (!card || !cardsEl.contains(card)) return;
+    const idx = cards.indexOf(card);
+    if (idx >= 0) setActive(idx, false);
+  });
+
+  cardsEl.addEventListener('pointerleave', e => {
+    if (e.pointerType === 'touch' || isTouchMode()) return;
+    setActive(-1, false);
+  });
+
+  cardsEl.addEventListener('mouseleave', () => {
+    if (isTouchMode()) return;
+    setActive(-1, false);
+  });
+
+  // Mobile (<= 960px) & touch devices: tap to expand/collapse one skillset at a time
+  cardsEl.addEventListener('click', e => {
+    if (!isTouchMode()) return;
+    const card = e.target && e.target.closest ? e.target.closest('.card-graph-card') : null;
+    if (!card || !cardsEl.contains(card)) return;
+    const idx = cards.indexOf(card);
+    if (idx < 0) return;
+    setActive(activeIdx === idx ? -1 : idx, true);
+  });
+
+  // Keyboard accessibility
+  cardsEl.addEventListener('focusin', e => {
+    if (!lastInputKeyboard) return;
+    const card = e.target && e.target.closest ? e.target.closest('.card-graph-card') : null;
+    if (!card || !cardsEl.contains(card)) return;
+    const idx = cards.indexOf(card);
+    if (idx >= 0) setActive(idx, isMobile());
+  });
+
+  cardsEl.addEventListener('focusout', e => {
+    if (isTouchMode()) return;
+    const next = e.relatedTarget;
+    if (!next || !cardsEl.contains(next)) {
+      setActive(-1, false);
+    }
+  });
+
+  cards.forEach((card, idx) => {
+    const btn = card.querySelector('.card-expand-arrow');
+    if (!btn) return;
+    btn.addEventListener('click', e => {
+      if (!isTouchMode()) {
+        if (lastInputKeyboard) {
+          e.stopPropagation();
+          setActive(activeIdx === idx ? -1 : idx, false);
+        }
+        return;
+      }
+      e.stopPropagation();
+      setActive(activeIdx === idx ? -1 : idx, true);
     });
-    addEventListener('hashchange', () => {
-      if (location.hash === '#pathways') { io.disconnect(); hydrateAll(false); }
-    }, { passive: true });
-  } else {
-    hydrateAll(false);
-  }
+  });
+
+  const onBpChange = () => {
+    setActive(-1, false);
+    measure();
+    if (SCROLL_PARTICLES) {
+      SCROLL_PARTICLES.syncBounds();
+      SCROLL_PARTICLES.apply(true);
+    }
+  };
+  if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onBpChange);
+  else if (mobileQuery.addListener) mobileQuery.addListener(onBpChange);
 }
 
 function buildLights() {
@@ -7768,7 +7461,9 @@ function wireScrollParticles() {
         u.driven = true;
         pendingTransitionClear.delete(u.el);
         if (u.el.hasAttribute('data-rv') && !u.el.classList.contains('rv-in')) u.el.classList.add('rv-in');
-        u.el.style.transition = 'none';
+        u.el.style.transition = u.el.classList.contains('card-graph-card')
+          ? 'flex .52s var(--ease-out), border-color .35s var(--ease-out), box-shadow .42s var(--ease-out), background .35s var(--ease-out), padding .45s var(--ease-out)'
+          : 'none';
         u.el.style.opacity = e.toFixed(3);
         const dy = edge * (1 - e) * 22;
         const sc = 0.965 + 0.035 * e;
@@ -7859,7 +7554,7 @@ function wireScrollParticles() {
           const mut = mutations[m];
           const t = mut.target;
           if (!t || !t.closest) continue;
-          if (t.closest('.card-fr, .word-reveal, .word-mask, .fg')) continue;
+          if (t.closest('.word-reveal, .word-mask, .fg')) continue;
           if (isFgOnlyMutation(mut)) continue;
           relevant = true;
           break;
@@ -8284,10 +7979,9 @@ function makeGrain() {
 }
 
 /* ============================================ 12 · the card viewports
-   Card cameras are retained for use inside renderGraphCardPlate (cloth
-   backdrop). The old per-frame renderCards blit is removed — cloth canvases
-   now own each card's visual surface, so the separate WebGL viewport/scissor
-   path is no longer needed. */
+   Chapter II cards use crisp GPU-animated DOM panels (expanding 6-panel
+   strip on desktop, single-expand accordion on mobile) without per-card
+   WebGL cloth overlays. */
 
 
 /* ==================================================== 13 · the machine */
@@ -10123,8 +9817,8 @@ function start() {
   running = true; tPrev = performance.now();
   INTRO.t0 = shot !== null ? 0 : (REDUCE ? performance.now() - 4000 : performance.now());
   queue();
-  /* Defer cloth hydration so it never sits on the critical boot path */
-  scheduleCardCloth();
+  /* Wire 6-panel expanding skillset strip (desktop hover) & accordion (mobile tap) */
+  wireSkillsetStrip();
   window.__kage = window.__secret = {
     RIG: RIG, WORLD: WORLD, WORD: WORD, CAM: CAM, POST: POST,
     renderer: renderer, scene: scene, camera: camera, anchors: () => anchors,
