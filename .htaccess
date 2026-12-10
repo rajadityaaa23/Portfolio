@@ -16,6 +16,7 @@ ErrorDocument 404 /404.html
 
   # Block direct HTTP access to cron scripts, SQL schemas, config files, backups, and sync lock
   RewriteRule ^cron/ - [F,L]
+  RewriteRule ^vercel\.json$ - [F,L]
   RewriteRule ^api/(\.heatmap-config\.php|schema\.sql|schema-certs\.sql|heatmap-config\.example\.php)$ - [F,L]
   RewriteRule ^data/(backups/|\.sync\.lock$) - [F,L]
 
