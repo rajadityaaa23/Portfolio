@@ -934,6 +934,9 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 .sem-head-meta{
   min-width:0;
+  min-height:clamp(88px,7.6vw,98px);
+  display:flex;
+  align-items:stretch;
   margin-top:auto;
   padding-top:12px;
   border-top:1px solid rgba(223,231,224,0.09);
@@ -961,6 +964,8 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .sem-head-copy{
   min-width:0;
   flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
 }
 .sem-domain-tag{
   display:block;
@@ -978,16 +983,17 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 .sem-domain-title{
   margin:0;
-  font-size:clamp(12.5px,1.02vw,16.5px);
+  font-size:clamp(11.5px,0.96vw,15.5px);
   font-weight:500;
   letter-spacing:.01em;
   color:var(--bone);
-  line-height:1.22;
+  line-height:1.2;
   transition:font-size .35s var(--ease-out), color .3s var(--ease-out);
 }
 .sem-date{
   display:block;
-  margin-top:4px;
+  margin-top:auto;
+  padding-top:6px;
   font-size:clamp(9px,0.68vw,10.5px);
   color:#85928a;
   font-family:ui-monospace, 'SFMono-Regular', Menlo, monospace;
@@ -996,6 +1002,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 .sem-card.is-expanded .sem-date{
   margin-top:5px;
+  padding-top:0;
   font-size:11px;
   letter-spacing:.02em;
 }
@@ -1021,15 +1028,19 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   display:flex;
   align-items:center;
   gap:14px;
+  min-height:0;
   margin-top:0;
   padding-top:0;
   border-top:0;
+}
+.sem-card.is-expanded .sem-head-copy{
+  display:block;
 }
 .sem-card.is-expanded .sem-head-thumb{
   display:block;
 }
 .sem-card.is-expanded .sem-domain-title{
-  font-size:clamp(16px,1.42vw,22px);
+  font-size:clamp(15.5px,1.38vw,22px);
 }
 .sem-card.is-slim .sem-head{
   opacity:0;
@@ -1089,7 +1100,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 /* Expanded Detail Panel */
 .sem-expand-panel{
   position:absolute;
-  top:108px;
+  top:110px;
   left:24px;
   right:24px;
   bottom:20px;
@@ -1276,9 +1287,14 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
     gap:10px;
     flex:1 1 auto;
     min-width:0;
+    min-height:0;
     margin-top:0;
     padding-top:0;
     border-top:0;
+  }
+  .sem-card .sem-head-copy,
+  .sem-card.is-expanded .sem-head-copy{
+    display:block;
   }
   .sem-card .sem-head-thumb{
     display:block;
@@ -1322,6 +1338,8 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
     font-size:clamp(15px, 3.9vw, 18px);
   }
   .sem-card .sem-date{
+    margin-top:4px;
+    padding-top:0;
     font-size:10px;
     white-space:nowrap;
   }
@@ -2993,6 +3011,12 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   opacity:0; transform:translate3d(0,6vh,0) scale(.98);
   transition:opacity .62s var(--ease-out), transform .72s var(--ease-out);
 }
+#fg-sky .fg[data-fg="gate"]{
+  transition:opacity .42s var(--ease-out);
+}
+#fg-sky.fg-roadmap-clear .fg[data-fg="gate"]{
+  opacity:0;
+}
 
 /* Placement is keyed off [data-fg] rather than the section id, because the
    stage of the live chapter is re-parented into #fg-sky and stops being a
@@ -3081,7 +3105,8 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   .card-thumb-img, .card-head-thumb,
   .sem-card, .sem-card::before, .sem-card::after,
   .sem-head, .sem-slim-rail, .sem-expand-panel, .sem-expand-arrow,
-  .sem-thumb-img, .sem-head-thumb, .sem-checklist li{
+  .sem-thumb-img, .sem-head-thumb, .sem-checklist li,
+  #fg-sky .fg[data-fg="gate"]{
     transition:none !important;
     transition-delay:0s !important;
   }
@@ -9137,6 +9162,16 @@ function wireForegroundStages() {
   }, { rootMargin:'-12% 0px -12% 0px', threshold:[0, .12, .32, .55] });
 
   pairs.forEach(pair => observer.observe(pair.section));
+
+  const roadmapWrap = $('.roadmap-wrap');
+  if (sky && roadmapWrap) {
+    const roadmapObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        sky.classList.toggle('fg-roadmap-clear', entry.isIntersecting);
+      });
+    }, { rootMargin:'-6% 0px -6% 0px', threshold:[0, 0.05] });
+    roadmapObserver.observe(roadmapWrap);
+  }
 }
 
 /* ------------------------------------------------------ leaving the hero
