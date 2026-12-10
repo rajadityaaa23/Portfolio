@@ -11,12 +11,8 @@ $cfg = hm_load_config();
 
 $origin = isset($_SERVER['HTTP_ORIGIN']) ? trim((string) $_SERVER['HTTP_ORIGIN']) : '';
 $allowedOrigin = '';
-if ($origin !== '') {
-  if (!empty($cfg['cors_origins']) && in_array($origin, $cfg['cors_origins'], true)) {
-    $allowedOrigin = $origin;
-  } elseif (!empty($cfg['allow_vercel_previews']) && preg_match('#^https://[a-z0-9.-]+\.vercel\.app$#i', $origin)) {
-    $allowedOrigin = $origin;
-  }
+if ($origin !== '' && !empty($cfg['cors_origins']) && in_array($origin, $cfg['cors_origins'], true)) {
+  $allowedOrigin = $origin;
 }
 if ($allowedOrigin !== '') {
   header('Access-Control-Allow-Origin: ' . $allowedOrigin);

@@ -1,12 +1,12 @@
 # Aditya Raj — Portfolio
 
-Personal portfolio website built with Next.js static export and a custom Three.js WebGL scene (`public/landing-pages/kage.html`).
+Personal portfolio website built with Next.js static export (`output: "export"`) and served at `rajadityaaa23.dev`.
 
 ## Stack
 
-- Next.js 16 (App Router + static export)
-- TypeScript & Tailwind CSS (404/fallback shell)
-- Three.js / WebGL with custom GLSL shaders and interactive cloth card plates
+- Next.js 16 (static export) + TypeScript
+- Static landing page (`public/landing-pages/kage.html`) with Black/White theme toggle
+- PHP + JSON fallback APIs (`public/api/`) for live projects, certifications, and coding activity heatmap
 
 ## Local Development
 
@@ -20,30 +20,28 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Scripts
 
 ```bash
-npm run lint        # Run ESLint
-npm run build       # Build static export into out/
-npm run export:zip  # Build out/ and package cpanel-upload.zip
+npm run lint    # Run ESLint
+npm run build   # Build static export into out/
 ```
 
 ## Structure
 
 ```text
-app/
-  globals.css                       # Base shell styles
-  layout.tsx                        # Metadata and fallback HTML shell
-  not-found.tsx                     # 404 page
-  route.ts                          # Serves the portfolio page on /
+app/                              # Next.js shell, route handler, and 404 page
 public/
-  landing-pages/kage.html           # Main portfolio page and WebGL scene
-  secret-pathways-assets/           # Local fonts, Three.js bundle, foreground WebPs
-  .htaccess                         # Apache caching, compression, and routing rules
+  landing-pages/kage.html         # Main portfolio page
+  secret-pathways-assets/         # Local fonts and card thumbnails
+  api/ & cron/                    # PHP endpoints and sync scripts
+  data/                           # Cached fallback JSON snapshots
+  certs/                          # Hosted certificate PDFs
+  .htaccess                       # Apache caching, security, and routing rules
   AZ-900_ADITYA_RAJ.pdf
   Resume_ADITYA_RAJ.pdf
   profile_new.webp / profile_new.png
-vercel.json                         # Vercel static export configuration
+scripts/                          # Archive mirror sync scripts
 ```
 
 ## Deployment
 
-- **Vercel:** configured in `vercel.json` (`npm run build`, serves `out/`).
-- **Apache / cPanel:** run `npm run export:zip` and upload `cpanel-upload.zip`.
+- Pushing to `main` triggers [build-cpanel.yml](.github/workflows/build-cpanel.yml), which builds `out/` and publishes the compiled static files to `cpanel-deploy`.
+- cPanel syncs `origin/cpanel-deploy` into `public_html/`.

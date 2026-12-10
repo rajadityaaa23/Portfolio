@@ -6705,11 +6705,10 @@ function wireHeatMap() {
   syncRanges();
   render();
 
-  // Async live sync: cPanel PHP/MySQL on rajadityaaa23.dev, local fallback + CORS live refresh on Vercel
+  // Async live sync: cPanel PHP/MySQL on rajadityaaa23.dev, local JSON fallback otherwise
   const apiOverride = Q.get('heatmapApi');
   const host = (location && location.hostname) || '';
   const onOwnHost = /(^|\.)rajadityaaa23\.dev$/i.test(host);
-  const onVercel = /\.vercel\.app$/i.test(host);
   const fetchJson = url => fetch(url).then(r => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))));
 
   if (apiOverride) {
@@ -6717,12 +6716,7 @@ function wireHeatMap() {
   } else if (onOwnHost) {
     fetchJson('/api/heatmap.php').then(applyPayload).catch(() => fetchJson('/data/heatmap-fallback.json').then(applyPayload).catch(() => {}));
   } else {
-    fetchJson('/data/heatmap-fallback.json').then(data => {
-      applyPayload(data);
-      if (onVercel) {
-        fetchJson('https://rajadityaaa23.dev/api/heatmap.php').then(applyPayload).catch(() => {});
-      }
-    }).catch(() => {});
+    fetchJson('/data/heatmap-fallback.json').then(applyPayload).catch(() => {});
   }
 
   return {
@@ -6857,50 +6851,9 @@ function wireGitHubProjects() {
     renderProjects(data.projects);
   };
 
-  const CACHE_KEY = 'kage_gh_portfolio_repos_v1';
-  const CACHE_TTL = 30 * 60 * 1000;
-  const fetchGitHubDirectWithEtag = () => {
-    let cached = null;
-    try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
-    if (cached && cached.ts && (Date.now() - cached.ts < CACHE_TTL) && Array.isArray(cached.projects)) {
-      renderProjects(cached.projects);
-      return Promise.resolve();
-    }
-    const headers = { Accept: 'application/vnd.github+json' };
-    if (cached && cached.etag) headers['If-None-Match'] = cached.etag;
-    return fetch('https://api.github.com/users/rajadityaaa23/repos?sort=updated&per_page=100', { headers }).then(res => {
-      if (res.status === 304 && cached && Array.isArray(cached.projects)) {
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ...cached, ts: Date.now() })); } catch (e) {}
-        renderProjects(cached.projects);
-        return;
-      }
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const etag = res.headers.get('ETag') || '';
-      return res.json().then(repos => {
-        const mapped = (Array.isArray(repos) ? repos : []).filter(r =>
-          r && !r.private && !r.archived && Array.isArray(r.topics) && r.topics.map(t => String(t).toLowerCase()).indexOf('portfolio') !== -1
-        ).map(r => ({
-          repoName: r.name,
-          fullName: r.full_name,
-          title: String(r.name || '').replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
-          description: r.description || '',
-          htmlUrl: r.html_url,
-          homepageUrl: r.homepage || '',
-          language: r.language || '',
-          topics: r.topics || [],
-          stars: r.stargazers_count || 0,
-          pushedAt: r.pushed_at
-        }));
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), etag: etag, projects: mapped })); } catch (e) {}
-        renderProjects(mapped);
-      });
-    });
-  };
-
   const apiOverride = Q.get('projectsApi');
   const host = (location && location.hostname) || '';
   const onOwnHost = /(^|\.)rajadityaaa23\.dev$/i.test(host);
-  const onVercel = /\.vercel\.app$/i.test(host);
   const fetchJson = url => fetch(url).then(r => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))));
 
   if (apiOverride) {
@@ -6908,14 +6861,7 @@ function wireGitHubProjects() {
   } else if (onOwnHost) {
     fetchJson('/api/projects.php').then(applyPayload).catch(() => fetchJson('/data/projects-fallback.json').then(applyPayload).catch(() => {}));
   } else {
-    fetchJson('/data/projects-fallback.json').then(data => {
-      applyPayload(data);
-      if (onVercel) {
-        fetchJson('https://rajadityaaa23.dev/api/projects.php').then(applyPayload).catch(() => {
-          fetchGitHubDirectWithEtag().catch(() => {});
-        });
-      }
-    }).catch(() => {});
+    fetchJson('/data/projects-fallback.json').then(applyPayload).catch(() => {});
   }
 
   return {
@@ -7337,7 +7283,6 @@ function wireLinkedInCerts() {
   const gistOverride = Q.get('certsGist');
   const host = (location && location.hostname) || '';
   const onOwnHost = /(^|\.)rajadityaaa23\.dev$/i.test(host);
-  const onVercel = /\.vercel\.app$/i.test(host);
   const fetchJson = url => fetch(url).then(r => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))));
 
   if (apiOverride) {
@@ -7347,12 +7292,7 @@ function wireLinkedInCerts() {
   } else if (onOwnHost) {
     fetchJson('/api/certs.php').then(renderCerts).catch(() => fetchJson('/data/certifications-fallback.json').then(renderCerts).catch(() => {}));
   } else {
-    fetchJson('/data/certifications-fallback.json').then(data => {
-      renderCerts(data);
-      if (onVercel) {
-        fetchJson('https://rajadityaaa23.dev/api/certs.php').then(renderCerts).catch(() => {});
-      }
-    }).catch(() => {});
+    fetchJson('/data/certifications-fallback.json').then(renderCerts).catch(() => {});
   }
 
   return {

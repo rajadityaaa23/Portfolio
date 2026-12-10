@@ -5,7 +5,6 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && cp public/landing-pages/kage.html out/index.html && rm -rf out/index out/landing-pages",
-    "export:zip": "npm run build && (cd out && zip -r -FS ../cpanel-upload.zip .)",
     "start": "next start",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx"
   },
