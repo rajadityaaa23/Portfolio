@@ -75,12 +75,11 @@ return array(
   'certs_upload_dir' => dirname(__DIR__) . '/certs/',
   'linkedin_certs_profile_url' => 'https://www.linkedin.com/in/rajadityaaa23/details/certifications/',
 
-  // Allowed origins for cross-origin reads (e.g., Vercel preview / production domain)
+  // Allowed origins for cross-origin reads
   'cors_origins' => array(
     'https://rajadityaaa23.dev',
     'https://www.rajadityaaa23.dev',
     'http://localhost:3000',
     'http://127.0.0.1:3000',
   ),
-  'allow_vercel_previews' => true,
 );
