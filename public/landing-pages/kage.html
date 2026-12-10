@@ -69,6 +69,9 @@
   --ember:#ff5a3c;
   --gold:#c9a24a;
   --pad:clamp(20px, 3.4vw, 56px);
+  --safe-l:env(safe-area-inset-left, 0px);
+  --safe-r:env(safe-area-inset-right, 0px);
+  --safe-b:env(safe-area-inset-bottom, 0px);
   --nav-h:84px;
   --ease:cubic-bezier(.22,.61,.36,1);
   --ease-out:cubic-bezier(.16,1,.3,1);
@@ -90,6 +93,7 @@ body.is-locked{ overflow:hidden; height:100vh; }
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a,button,.card-graph-card,.sem-card,.chip,.li-cert-card,.hm-cell{ -webkit-tap-highlight-color:transparent; }
 
 /* ============================================================= layers */
 #gl{
@@ -281,7 +285,9 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
      860 against a 768 tablet — which carried the burger off the right edge.
      --vw is the layout viewport, written on every resize. */
   position:fixed; top:0; left:0; right:0; width:100%; max-width:100%; height:var(--nav-h); z-index:50;
-  display:flex; align-items:center; gap:20px; padding:0 var(--pad); box-sizing:border-box;
+  display:flex; align-items:center; gap:20px;
+  padding:0 max(var(--pad), var(--safe-r)) 0 max(var(--pad), var(--safe-l));
+  box-sizing:border-box;
   transition:transform .55s var(--ease);
 }
 /* The sticky wash sits on its own layer rather than on the bar. A
@@ -340,15 +346,15 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .nav-cta:hover{ color:#fff; transform:translate3d(0,-1px,0); }
 .nav-cta:hover::before{ opacity:1; }
 
-.nav-burger{ display:none; margin-left:auto; width:26px; height:16px; position:relative; flex:0 0 auto; }
-.nav-burger i{ position:absolute; right:0; height:1.5px; background:var(--bone); transition:transform .45s var(--ease-out); }
-.nav-burger i:nth-child(1){ top:4px; width:26px; }
-.nav-burger i:nth-child(2){ top:11px; width:17px; }
+.nav-burger{ display:none; margin-left:auto; margin-right:-9px; width:44px; height:44px; position:relative; flex:0 0 auto; }
+.nav-burger i{ position:absolute; right:9px; height:1.5px; background:var(--bone); transition:transform .45s var(--ease-out); }
+.nav-burger i:nth-child(1){ top:18px; width:26px; }
+.nav-burger i:nth-child(2){ top:25px; width:17px; }
 .nav-burger:hover i:nth-child(2){ width:26px; }
 .nav-burger:hover i:nth-child(1){ width:17px; }
 
 /* ============================================================= hero */
-.hero{ position:relative; min-height:100svh; padding:0 var(--pad); display:flex; flex-direction:column; justify-content:space-between; overflow-x:clip; }
+.hero{ position:relative; min-height:100svh; padding:0 max(var(--pad), var(--safe-r)) 0 max(var(--pad), var(--safe-l)); display:flex; flex-direction:column; justify-content:space-between; overflow-x:clip; }
 .hero::before{ content:''; position:absolute; left:0; right:0; top:0; height:46%; pointer-events:none;
   background:linear-gradient(rgba(3,6,9,.72), rgba(3,6,9,.34) 46%, transparent); }
 .hero-top{ padding-top:calc(var(--nav-h) + clamp(8px,1.6vh,22px)); max-width:min(560px,46vw); position:relative; z-index:2; will-change:transform,opacity; }
@@ -621,7 +627,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 @media (max-width:960px){
   .portrait-exit-wrap{
-    position:relative; right:auto; top:auto; margin:36px 0 28px; width:min(420px, 92vw);
+    position:relative; right:auto; top:auto; margin:28px auto 24px; width:min(400px, 100%);
   }
 }
 
@@ -1246,7 +1252,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   padding-top:11px;
   border-top:1px solid var(--line-soft);
 }
-@media (max-width:960px){
+@media (max-width:960px), (hover:none) and (pointer:coarse){
   #gate{
     overflow-anchor:none;
   }
@@ -1578,7 +1584,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .assignment-desc{
   font-size:11.5px; color:#8e9992; line-height:1.45;
 }
-@media (max-width:820px){
+@media (max-width:700px){
   .projects-grid{ grid-template-columns:1fr; }
   .incubator-card{ padding:22px 18px; }
 }
@@ -1684,6 +1690,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 .hm-scroll{
   width:100%; overflow-x:auto; overflow-y:hidden; padding-bottom:6px;
+  -webkit-overflow-scrolling:touch; touch-action:pan-x pan-y;
   scrollbar-width:thin; scrollbar-color:rgba(223,231,224,.22) transparent;
 }
 .hm-board{
@@ -1762,7 +1769,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 @keyframes cue{ 0%{transform:scaleX(0)} 42%{transform:scaleX(1)} 100%{transform:scaleX(1) translateX(100%)} }
 
 /* ============================================================= sections */
-.sec{ position:relative; padding:clamp(88px,15vh,190px) var(--pad); width:100%; max-width:100%; box-sizing:border-box; overflow-x:clip; }
+.sec{ position:relative; padding:clamp(88px,15vh,190px) max(var(--pad), var(--safe-r)) clamp(88px,15vh,190px) max(var(--pad), var(--safe-l)); width:100%; max-width:100%; box-sizing:border-box; overflow-x:clip; }
 .sec::before{
   content:''; position:absolute; inset:-22% 0; z-index:-1; pointer-events:none;
   background:radial-gradient(110% 62% at 30% 50%, rgba(4,7,10,.88), rgba(4,7,10,.62) 42%, rgba(4,7,10,.18) 74%, rgba(4,7,10,0));
@@ -2590,7 +2597,7 @@ a.les.les-cert-link:hover .cert-view-pill{ color:#a7f3d0; }
 }
 
 /* — footer */
-.foot{ position:relative; padding:clamp(50px,8vh,96px) var(--pad) 12px;
+.foot{ position:relative; padding:clamp(50px,8vh,96px) max(var(--pad), var(--safe-r)) max(12px, var(--safe-b)) max(var(--pad), var(--safe-l));
   border-top:1px solid var(--line-soft); }
 .foot-grid,.foot-base{ position:relative; }
 .foot-grid{ display:grid; grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,.6fr)); gap:clamp(22px,4vw,60px); }
@@ -2612,10 +2619,11 @@ a.les.les-cert-link:hover .cert-view-pill{ color:#a7f3d0; }
   .les p{ display:none; }
   .foot-grid{ grid-template-columns:1fr 1fr; }
 }
-@media (max-width:820px){
+@media (max-width:960px){
   .nav-links{
     display:flex; position:fixed; top:0; right:0; bottom:0; width:min(84vw,360px);
-    padding:calc(var(--nav-h) + 28px) var(--pad) 34px; flex-direction:column; align-items:flex-start; gap:0;
+    padding:calc(var(--nav-h) + 28px) max(var(--pad), var(--safe-r)) max(34px, var(--safe-b)); flex-direction:column; align-items:flex-start; gap:0;
+    overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
     background:rgba(3,6,9,.98); border-left:1px solid var(--line-soft);
     transform:translate3d(100%,0,0); opacity:0; visibility:hidden; pointer-events:none;
     transition:transform .65s var(--ease-out), opacity .4s, visibility 0s linear .65s;
@@ -2644,15 +2652,18 @@ a.les.les-cert-link:hover .cert-view-pill{ color:#a7f3d0; }
      that whole time measured against the bar. */
   .nav.menu-open{ transform:none; transition:none; }
   .nav-burger{ display:block; margin-left:auto; }
-  .nav-burger.active i:nth-child(1){ top:7px; width:26px; transform:rotate(45deg); }
-  .nav-burger.active i:nth-child(2){ top:7px; width:26px; transform:rotate(-45deg); }
+  .nav-burger.active i:nth-child(1){ top:21px; width:26px; transform:rotate(45deg); }
+  .nav-burger.active i:nth-child(2){ top:21px; width:26px; transform:rotate(-45deg); }
   html.nav-open,html.nav-open body{ overflow:hidden; }
   .chapters{ grid-template-columns:repeat(2,1fr); gap:18px 14px; }
   .chip p{ font-size:10px; }
   .gate-stats{ flex-wrap:wrap; gap:20px 34px; }
-  .li-certs-grid{ grid-template-columns:1fr; }
   .foot-grid{ grid-template-columns:1fr; }
   .hero-cue{ display:none; }
+}
+html.modal-open,html.modal-open body{ overflow:hidden; }
+@media (max-width:620px){
+  .li-certs-grid{ grid-template-columns:1fr; }
 }
 @media (max-width:560px){
   .chapters{ grid-template-columns:1fr; }
@@ -2705,7 +2716,7 @@ body[data-layout-gallery="b"] .cards{
 body[data-layout-gallery="b"] .card{
   min-height: 0;
 }
-@media (max-width: 960px){
+@media (max-width: 960px), (hover: none) and (pointer: coarse){
   #pathways{
     overflow-anchor: none;
   }
@@ -3151,7 +3162,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   body[data-layout-curriculum="b"] .les:nth-child(n){ grid-column:span 3; }
   body[data-layout-curriculum="b"] .les:last-child{ grid-column:span 6; }
 }
-@media (max-width:820px){
+@media (max-width:960px){
   /* the split collapses and the copy takes the page back */
   body[data-layout-hero="b"] .hero-top{ margin-left:0; max-width:none; }
   body[data-layout-hero="b"] .hero-foot{ width:100%; }
@@ -3198,6 +3209,139 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   body[data-layout-hero="b"] .chip .num{ font-size:clamp(22px,7.4vw,30px); }
   body[data-layout-hero="b"] .chip .tx{ padding-top:0; }
   body[data-layout-hero="b"] .chip p{ max-width:none; }
+}
+
+/* ============================================================= mobile & tablet full optimization */
+@media (max-width:960px){
+  .sec{ padding:clamp(64px,10vh,112px) max(var(--pad), var(--safe-r)) clamp(64px,10vh,112px) max(var(--pad), var(--safe-l)); }
+  .foot{ padding-top:clamp(72px,10vh,110px) !important; }
+  .foot li a{ display:inline-block; padding:5px 0; }
+  .contact-pill-links a{ padding:8px 14px; }
+  body[data-layout-curriculum="b"] .les h3 .cert-level,
+  body[data-layout-curriculum="b"] .les h3 .cert-stars{ margin-left:0; }
+  body[data-layout-curriculum="b"] .les:nth-child(6) > p{ white-space:normal; }
+}
+
+@media (max-width:560px){
+  .hero-top{ padding-top:calc(var(--nav-h) + 10px); }
+  .h-hero, .h-hero-big{ font-size:clamp(42px, 12vw, 58px); }
+  .hero-tagline-quote{ font-size:clamp(14px, 3.8vw, 18px); margin:4px 0 12px; }
+  .portrait-card{ padding:13px; border-radius:20px; }
+  .portrait-badge{ top:18px; right:18px; padding:5px 11px; font-size:9px; }
+  .portrait-img-wrap{ max-height:310px; border-radius:14px; }
+  body[data-layout-hero="b"] .chapters{ gap:14px 12px; }
+  body[data-layout-hero="b"] .chip:last-child:nth-child(odd){ grid-column:1 / -1; }
+  .incubator-card .cta{ font-size:10px; letter-spacing:.12em; padding:10px 14px; }
+  .hm-tabs{ gap:6px; }
+  .hm-tab{ padding:7px 10px; font-size:11px; gap:6px; }
+  .contact-val{ font-size:clamp(14px, 3.8vw, 16px); overflow-wrap:anywhere; }
+}
+
+@media (max-width:480px){
+  .graph-info{ font-size:11px; }
+  .graph-val{ font-size:10px; }
+  .card .card-meta{ flex-wrap:wrap; gap:6px 12px; }
+}
+
+/* Tablet Landscape & Wide Touch Accordion: 2-column skill bars & balanced hero portrait */
+@media (min-width:680px) and (hover:none) and (pointer:coarse), (min-width:680px) and (max-width:960px){
+  .card-graph-matrix{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:12px 22px;
+  }
+}
+
+@media (min-width:961px) and (max-width:1180px) and (max-height:860px){
+  .portrait-exit-wrap{
+    top:calc(var(--nav-h) + 18px);
+    width:clamp(290px, 27vw, 370px);
+  }
+  .portrait-img-wrap{
+    max-height:clamp(230px, 34vh, 330px);
+  }
+}
+
+/* Phone Landscape: compact navbar, side-by-side hero, compact modal & foreground */
+@media (max-width:960px) and (max-height:520px){
+  :root{ --nav-h:58px; }
+  .nav-links{
+    padding:calc(var(--nav-h) + 8px) max(var(--pad), var(--safe-r)) max(18px, var(--safe-b)) max(var(--pad), var(--safe-l));
+  }
+  .nav-links .nav-link{ padding:8px 0; font-size:14.5px; }
+  .nav-links .nav-link .alt{ margin-top:3px; }
+  .nav-links .nav-cta{ margin-top:10px; }
+  .sec{ padding-top:52px; padding-bottom:52px; }
+  .fin{ min-height:auto; padding-top:60px; padding-bottom:60px; }
+}
+
+@media (max-width:960px) and (max-height:520px) and (min-width:600px){
+  .hero{
+    display:grid;
+    grid-template-columns:minmax(0, 1.08fr) minmax(230px, 285px);
+    grid-template-rows:auto auto;
+    align-items:center;
+    gap:8px 24px;
+    padding-top:calc(var(--nav-h) + 4px);
+    padding-bottom:14px;
+  }
+  .hero-top{ grid-column:1; grid-row:1; padding-top:0; }
+  .h-hero, .h-hero-big{ font-size:clamp(34px, 5.4vw, 48px); margin-bottom:4px; }
+  .hero-tagline-quote{ margin:2px 0 8px; font-size:13.5px; }
+  .hero-sub{ margin-bottom:0; font-size:12.5px; line-height:1.5; }
+  .hero-spacer{ display:none; }
+  .portrait-exit-wrap{
+    grid-column:2; grid-row:1 / 3;
+    width:100%; max-width:278px; margin:0 auto;
+  }
+  .portrait-card{ padding:11px; border-radius:18px; }
+  .portrait-badge{ top:16px; right:16px; padding:4px 9px; font-size:8px; }
+  .portrait-img-wrap{ max-height:148px; aspect-ratio:1 / 0.8; border-radius:12px; }
+  .portrait-meta{ margin-top:8px; gap:2px; }
+  .portrait-meta b{ font-size:12.5px; }
+  .portrait-meta span{ font-size:10.5px; }
+  .portrait-tags{ display:none; }
+  .portrait-actions{ margin-top:8px !important; gap:8px !important; }
+  .portrait-resume-badge{ padding:5px 12px; font-size:10px; }
+  .hero-foot{ grid-column:1; grid-row:2; width:100%; padding-bottom:0; }
+  body[data-layout-hero="b"] .chapters{
+    grid-template-columns:repeat(5, minmax(0, 1fr));
+    gap:8px; padding-top:8px;
+  }
+  body[data-layout-hero="b"] .chip{ flex-direction:column; gap:2px; }
+  body[data-layout-hero="b"] .chip .num{ font-size:19px; }
+  body[data-layout-hero="b"] .chip b{ font-size:8px; line-height:1.25; }
+}
+
+@media (max-height:540px){
+  .cert-modal{ padding:10px; }
+  .cert-modal-dialog{ padding:14px 16px; max-height:94svh; gap:10px; }
+  .cert-modal-frame-wrap{ min-height:200px; }
+  .cert-modal-frame-wrap iframe{ min-height:200px !important; }
+}
+
+/* Touch Devices: prevent sticky hover lifts, prevent iOS select zoom, keep landscape foreground gentle */
+@media (hover:none) and (pointer:coarse){
+  .edu-card:hover, .project-card:hover, .li-cert-card:hover, .contact-card:hover,
+  .skill-pill:hover, .project-link:hover, .hm-tab:hover, .cert-modal-btn:hover,
+  .portrait-resume-badge:hover, .portrait-download-link:hover{
+    transform:none;
+  }
+  .edu-card:active, .project-card:active, .li-cert-card:active, .contact-card:active,
+  .sem-card:active, .card.card-graph-card:active{
+    opacity:0.92;
+  }
+  .hm-range-select{
+    font-size:16px;
+    min-height:38px;
+  }
+}
+
+@media (max-height:520px) and (hover:none) and (pointer:coarse){
+  .fg.fg-active{
+    height:min(44svh, 220px);
+    opacity:0.72;
+  }
 }
 </style>
 </head>
@@ -3304,7 +3448,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
           <span class="portrait-tag">Full-Stack</span>
           <span class="portrait-tag">GenAI</span>
         </div>
-        <div style="display:flex; gap:10px; margin-top:14px; align-items:center; flex-wrap:wrap;">
+        <div class="portrait-actions" style="display:flex; gap:10px; margin-top:14px; align-items:center; flex-wrap:wrap;">
           <a class="portrait-resume-badge" href="/Resume_ADITYA_RAJ.pdf" target="_blank" rel="noopener noreferrer" title="View Resume (Resume_ADITYA_RAJ.pdf)">
             <span>View Resume ↗</span>
           </a>
@@ -5208,6 +5352,10 @@ const qs     = (k, d) => { const v = Q.get(k); return v === null ? d : v; };
 const qn     = (k, d) => { const v = Q.get(k); return v === null ? d : parseFloat(v); };
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const COARSE = matchMedia('(hover: none)').matches || matchMedia('(pointer: coarse)').matches;
+const FINE_HOVER_MQ = matchMedia('(hover: hover) and (pointer: fine)');
+const COARSE_NO_HOVER_MQ = matchMedia('(hover: none), (pointer: coarse)');
+const isPhoneOrTablet = () => COARSE_NO_HOVER_MQ.matches && !FINE_HOVER_MQ.matches;
+let programmaticScrollUntil = 0;
 
 const clamp  = (v, a, b) => v < a ? a : (v > b ? b : v);
 const sat    = v => clamp(v, 0, 1);
@@ -7802,28 +7950,33 @@ function updateWisps(dt) {
 }
 
 /* ============================================================
-   Chapter II: Technical Expertise 6-Panel Expanding Strip & Mobile Accordion
-   Pure hover-to-expand on desktop (returns to compact on mouse leave);
-   tap-to-expand single-accordion on mobile/touch.
+   Chapter II: Technical Expertise 6-Panel Expanding Strip & Mobile/Tablet Auto-Expand
+   Pure hover-to-expand on desktop & touchscreen laptops (returns to compact on mouse leave);
+   progressive scroll-driven auto-expand + tap-to-toggle strictly on phone & tablet devices.
 ============================================================ */
 function wireSkillsetStrip() {
   const cardsEl = document.getElementById('cards');
-  if (!cardsEl) return;
+  if (!cardsEl || cardsEl.__skillsetWired) return;
+  cardsEl.__skillsetWired = true;
   const cards = Array.from(cardsEl.querySelectorAll('.card-graph-card'));
   if (!cards.length) return;
 
   const mobileQuery = window.matchMedia('(max-width: 960px)');
-  const coarseQuery = window.matchMedia('(hover: none), (pointer: coarse)');
   let activeIdx = -1;
   let lastTouchTs = 0;
   let lastInputKeyboard = false;
   let boundsTimer = 0;
+  let scrollEvalRaf = 0;
+  let scrollFollowTimer = 0;
+  const expandedSet = new Set();
+  const manualDismissed = new Set();
 
-  const isMobile = () => mobileQuery.matches;
-  const isTouchMode = () => isMobile() || coarseQuery.matches || (performance.now() - lastTouchTs < 800);
+  const isAccordionMode = () => mobileQuery.matches || isPhoneOrTablet();
+  const isScrollAutoExpand = () => isPhoneOrTablet() && isAccordionMode();
+  const isTouchMode = () => isAccordionMode() || isPhoneOrTablet() || (performance.now() - lastTouchTs < 800);
 
   function syncBoundsSoon() {
-    if (!isMobile()) return;
+    if (!isAccordionMode()) return;
     measure();
     if (SCROLL_PARTICLES) {
       SCROLL_PARTICLES.syncBounds();
@@ -7839,15 +7992,109 @@ function wireSkillsetStrip() {
     }, 460);
   }
 
+  function applyScrollExpandedDOM() {
+    cardsEl.classList.toggle('has-active', expandedSet.size > 0);
+    cards.forEach((card, i) => {
+      const expanded = expandedSet.has(i);
+      card.classList.toggle('is-expanded', expanded);
+      card.classList.remove('is-slim');
+      const btn = card.querySelector('.card-expand-arrow');
+      if (btn) btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    });
+  }
+
+  function scheduleScrollEval(delayMs) {
+    if (delayMs > 0) {
+      clearTimeout(scrollFollowTimer);
+      scrollFollowTimer = setTimeout(() => {
+        if (!scrollEvalRaf) scrollEvalRaf = requestAnimationFrame(evaluateScrollAutoExpand);
+      }, delayMs);
+      return;
+    }
+    if (!scrollEvalRaf) {
+      scrollEvalRaf = requestAnimationFrame(evaluateScrollAutoExpand);
+    }
+  }
+
+  function evaluateScrollAutoExpand() {
+    scrollEvalRaf = 0;
+    if (!isScrollAutoExpand() || document.body.classList.contains('is-locked')) return;
+    const vh = vpH();
+    if (vh <= 0) return;
+
+    let changed = false;
+    cards.forEach((card, i) => {
+      const rect = card.getBoundingClientRect();
+      if (rect.top > vh + 90) {
+        if (expandedSet.delete(i)) changed = true;
+        manualDismissed.delete(i);
+      }
+    });
+
+    const now = performance.now();
+    if (now < programmaticScrollUntil) {
+      if (changed) {
+        applyScrollExpandedDOM();
+        syncBoundsSoon();
+      }
+      scheduleScrollEval(Math.max(40, Math.ceil(programmaticScrollUntil - now + 40)));
+      return;
+    }
+
+    const enterBottomRatio = vh < 520 ? 0.84 : 0.72;
+    const exitTopRatio = vh < 520 ? 0.10 : 0.14;
+    let nextExpandIdx = -1;
+    for (let i = 0; i < cards.length; i++) {
+      if (expandedSet.has(i) || manualDismissed.has(i)) continue;
+      const rect = cards[i].getBoundingClientRect();
+      if (rect.height <= 0) continue;
+      if (rect.top <= vh * enterBottomRatio && rect.bottom >= vh * exitTopRatio) {
+        nextExpandIdx = i;
+        break;
+      }
+    }
+
+    if (nextExpandIdx >= 0) {
+      expandedSet.add(nextExpandIdx);
+      changed = true;
+      scheduleScrollEval(220);
+    }
+
+    if (changed) {
+      applyScrollExpandedDOM();
+      syncBoundsSoon();
+    }
+  }
+
   function setActive(nextIdx, fromMobileToggle) {
+    if (isScrollAutoExpand()) {
+      if (nextIdx < 0) {
+        if (expandedSet.size > 0) {
+          expandedSet.clear();
+          applyScrollExpandedDOM();
+          if (fromMobileToggle) syncBoundsSoon();
+        }
+        return;
+      }
+      if (expandedSet.has(nextIdx)) {
+        expandedSet.delete(nextIdx);
+        manualDismissed.add(nextIdx);
+      } else {
+        expandedSet.add(nextIdx);
+        manualDismissed.delete(nextIdx);
+      }
+      applyScrollExpandedDOM();
+      if (fromMobileToggle) syncBoundsSoon();
+      return;
+    }
     if (nextIdx === activeIdx) return;
     activeIdx = nextIdx;
     const hasActive = activeIdx >= 0;
-    const mobile = isMobile();
+    const accordion = isAccordionMode();
     cardsEl.classList.toggle('has-active', hasActive);
     cards.forEach((card, i) => {
       const expanded = i === activeIdx;
-      const slim = !mobile && hasActive && !expanded;
+      const slim = !accordion && hasActive && !expanded;
       card.classList.toggle('is-expanded', expanded);
       card.classList.toggle('is-slim', slim);
       const btn = card.querySelector('.card-expand-arrow');
@@ -7858,8 +8105,21 @@ function wireSkillsetStrip() {
 
   addEventListener('keydown', e => {
     if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') lastInputKeyboard = true;
-    if (e.key === 'Escape' && activeIdx >= 0) {
-      setActive(-1, isMobile());
+    if (e.key === 'Escape') {
+      if (isScrollAutoExpand()) {
+        if (expandedSet.size > 0) {
+          const vh = vpH();
+          cards.forEach((card, i) => {
+            if (expandedSet.has(i)) {
+              const r = card.getBoundingClientRect();
+              if (r.bottom >= 0 && r.top <= vh) manualDismissed.add(i);
+            }
+          });
+          setActive(-1, true);
+        }
+      } else if (activeIdx >= 0) {
+        setActive(-1, isAccordionMode());
+      }
     }
   }, { passive: true });
 
@@ -7869,7 +8129,7 @@ function wireSkillsetStrip() {
     lastInputKeyboard = false;
     if (e.pointerType === 'touch') {
       lastTouchTs = performance.now();
-      outsideTouchStart = (!isMobile() && activeIdx >= 0 && e.target && !cardsEl.contains(e.target))
+      outsideTouchStart = (!isAccordionMode() && activeIdx >= 0 && e.target && !cardsEl.contains(e.target))
         ? { x: e.clientX, y: e.clientY }
         : null;
     } else {
@@ -7881,7 +8141,7 @@ function wireSkillsetStrip() {
     if (e.pointerType === 'touch' && outsideTouchStart) {
       const moved = Math.hypot(e.clientX - outsideTouchStart.x, e.clientY - outsideTouchStart.y);
       outsideTouchStart = null;
-      if (moved < 12 && !isMobile() && activeIdx >= 0 && e.target && !cardsEl.contains(e.target)) {
+      if (moved < 12 && !isAccordionMode() && activeIdx >= 0 && e.target && !cardsEl.contains(e.target)) {
         setActive(-1, false);
       }
     }
@@ -7891,7 +8151,7 @@ function wireSkillsetStrip() {
     lastTouchTs = performance.now();
   }, { passive: true });
 
-  // Desktop: pure hover-to-expand and return to compact normal state on mouse leave
+  // Desktop & touchscreen laptops: pure hover-to-expand and return to compact normal state on mouse leave
   cardsEl.addEventListener('pointerover', e => {
     if (e.pointerType === 'touch' || isTouchMode()) return;
     const card = e.target && e.target.closest ? e.target.closest('.card-graph-card') : null;
@@ -7910,14 +8170,18 @@ function wireSkillsetStrip() {
     setActive(-1, false);
   });
 
-  // Mobile (<= 960px) & touch devices: tap to expand/collapse one skillset at a time
+  // Accordion & touch devices: tap to expand/collapse
   cardsEl.addEventListener('click', e => {
     if (!isTouchMode()) return;
     const card = e.target && e.target.closest ? e.target.closest('.card-graph-card') : null;
     if (!card || !cardsEl.contains(card)) return;
     const idx = cards.indexOf(card);
     if (idx < 0) return;
-    setActive(activeIdx === idx ? -1 : idx, true);
+    if (isScrollAutoExpand()) {
+      setActive(idx, true);
+    } else {
+      setActive(activeIdx === idx ? -1 : idx, true);
+    }
   });
 
   // Keyboard accessibility
@@ -7926,7 +8190,13 @@ function wireSkillsetStrip() {
     const card = e.target && e.target.closest ? e.target.closest('.card-graph-card') : null;
     if (!card || !cardsEl.contains(card)) return;
     const idx = cards.indexOf(card);
-    if (idx >= 0) setActive(idx, isMobile());
+    if (idx >= 0) {
+      if (isScrollAutoExpand()) {
+        if (!expandedSet.has(idx)) setActive(idx, true);
+      } else {
+        setActive(idx, isAccordionMode());
+      }
+    }
   });
 
   cardsEl.addEventListener('focusout', e => {
@@ -7949,44 +8219,74 @@ function wireSkillsetStrip() {
         return;
       }
       e.stopPropagation();
-      setActive(activeIdx === idx ? -1 : idx, true);
+      if (isScrollAutoExpand()) {
+        setActive(idx, true);
+      } else {
+        setActive(activeIdx === idx ? -1 : idx, true);
+      }
     });
   });
 
+  addEventListener('scroll', () => {
+    if (isScrollAutoExpand()) scheduleScrollEval(0);
+  }, { passive: true });
+  addEventListener('kage:unlocked', () => {
+    if (isScrollAutoExpand()) scheduleScrollEval(60);
+  });
+
   const onBpChange = () => {
-    setActive(-1, false);
+    clearTimeout(scrollFollowTimer);
+    activeIdx = -1;
+    expandedSet.clear();
+    manualDismissed.clear();
+    cardsEl.classList.remove('has-active');
+    cards.forEach(card => {
+      card.classList.remove('is-expanded', 'is-slim');
+      const btn = card.querySelector('.card-expand-arrow');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
     measure();
     if (SCROLL_PARTICLES) {
       SCROLL_PARTICLES.syncBounds();
       SCROLL_PARTICLES.apply(true);
     }
+    if (isScrollAutoExpand()) scheduleScrollEval(120);
   };
   if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onBpChange);
   else if (mobileQuery.addListener) mobileQuery.addListener(onBpChange);
+  if (FINE_HOVER_MQ.addEventListener) FINE_HOVER_MQ.addEventListener('change', onBpChange);
+  if (COARSE_NO_HOVER_MQ.addEventListener) COARSE_NO_HOVER_MQ.addEventListener('change', onBpChange);
+
+  if (isScrollAutoExpand()) scheduleScrollEval(80);
 }
 
 /* ============================================================
-   Chapter I: 8-Semester Syllabus Single-Row Expanding Strip & Mobile Accordion
-   Pure hover-to-expand on desktop (returns to compact on leave);
-   tap-to-expand single-open accordion across all 8 semesters on mobile/touch.
+   Chapter I: 8-Semester Syllabus Single-Row Expanding Strip & Mobile/Tablet Auto-Expand
+   Pure hover-to-expand on desktop & touchscreen laptops (returns to compact on leave);
+   progressive scroll-driven auto-expand + tap-to-toggle strictly on phone & tablet devices.
 ============================================================ */
 function wireRoadmapStrips() {
   const stripsEl = document.getElementById('roadmapStrips');
-  if (!stripsEl) return;
+  if (!stripsEl || stripsEl.__roadmapWired) return;
+  stripsEl.__roadmapWired = true;
   const rows = Array.from(stripsEl.querySelectorAll('.roadmap-row'));
   const cards = Array.from(stripsEl.querySelectorAll('.sem-card'));
   if (!rows.length || !cards.length) return;
 
   const mobileQuery = window.matchMedia('(max-width: 960px)');
-  const coarseQuery = window.matchMedia('(hover: none), (pointer: coarse)');
   let activeIdx = -1;
   let lastTouchTs = 0;
   let lastInputKeyboard = false;
   let boundsTimer = 0;
   let scrollCompRaf = 0;
+  let scrollEvalRaf = 0;
+  let scrollFollowTimer = 0;
+  const expandedSet = new Set();
+  const manualDismissed = new Set();
 
-  const isMobile = () => mobileQuery.matches;
-  const isTouchMode = () => isMobile() || coarseQuery.matches || (performance.now() - lastTouchTs < 800);
+  const isAccordionMode = () => mobileQuery.matches || isPhoneOrTablet();
+  const isScrollAutoExpand = () => isPhoneOrTablet() && isAccordionMode();
+  const isTouchMode = () => isAccordionMode() || isPhoneOrTablet() || (performance.now() - lastTouchTs < 800);
 
   function stopScrollComp() {
     if (scrollCompRaf) {
@@ -7999,7 +8299,7 @@ function wireRoadmapStrips() {
   addEventListener('touchmove', stopScrollComp, { passive: true });
 
   function syncBoundsSoon() {
-    if (!isMobile()) return;
+    if (!isAccordionMode()) return;
     measure();
     if (SCROLL_PARTICLES) {
       SCROLL_PARTICLES.syncBounds();
@@ -8035,12 +8335,108 @@ function wireRoadmapStrips() {
     scrollCompRaf = requestAnimationFrame(step);
   }
 
+  function applyScrollExpandedDOM() {
+    rows.forEach(row => row.classList.remove('has-active'));
+    cards.forEach((card, i) => {
+      const expanded = expandedSet.has(i);
+      card.classList.toggle('is-expanded', expanded);
+      card.classList.remove('is-slim');
+      const btn = card.querySelector('.sem-expand-arrow');
+      if (btn) btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    });
+  }
+
+  function scheduleScrollEval(delayMs) {
+    if (delayMs > 0) {
+      clearTimeout(scrollFollowTimer);
+      scrollFollowTimer = setTimeout(() => {
+        if (!scrollEvalRaf) scrollEvalRaf = requestAnimationFrame(evaluateScrollAutoExpand);
+      }, delayMs);
+      return;
+    }
+    if (!scrollEvalRaf) {
+      scrollEvalRaf = requestAnimationFrame(evaluateScrollAutoExpand);
+    }
+  }
+
+  function evaluateScrollAutoExpand() {
+    scrollEvalRaf = 0;
+    if (!isScrollAutoExpand() || document.body.classList.contains('is-locked')) return;
+    const vh = vpH();
+    if (vh <= 0) return;
+
+    let changed = false;
+    cards.forEach((card, i) => {
+      const rect = card.getBoundingClientRect();
+      if (rect.top > vh + 90) {
+        if (expandedSet.delete(i)) changed = true;
+        manualDismissed.delete(i);
+      }
+    });
+
+    const now = performance.now();
+    if (now < programmaticScrollUntil) {
+      if (changed) {
+        applyScrollExpandedDOM();
+        syncBoundsSoon();
+      }
+      scheduleScrollEval(Math.max(40, Math.ceil(programmaticScrollUntil - now + 40)));
+      return;
+    }
+
+    const enterBottomRatio = vh < 520 ? 0.84 : 0.72;
+    const exitTopRatio = vh < 520 ? 0.10 : 0.14;
+    let nextExpandIdx = -1;
+    for (let i = 0; i < cards.length; i++) {
+      if (expandedSet.has(i) || manualDismissed.has(i)) continue;
+      const rect = cards[i].getBoundingClientRect();
+      if (rect.height <= 0) continue;
+      if (rect.top <= vh * enterBottomRatio && rect.bottom >= vh * exitTopRatio) {
+        nextExpandIdx = i;
+        break;
+      }
+    }
+
+    if (nextExpandIdx >= 0) {
+      expandedSet.add(nextExpandIdx);
+      changed = true;
+      scheduleScrollEval(220);
+    }
+
+    if (changed) {
+      applyScrollExpandedDOM();
+      syncBoundsSoon();
+    }
+  }
+
   function setActive(nextIdx, fromMobileToggle) {
+    if (isScrollAutoExpand()) {
+      stopScrollComp();
+      if (nextIdx < 0) {
+        if (expandedSet.size > 0) {
+          expandedSet.clear();
+          applyScrollExpandedDOM();
+          if (fromMobileToggle) syncBoundsSoon();
+        }
+        return;
+      }
+      if (expandedSet.has(nextIdx)) {
+        expandedSet.delete(nextIdx);
+        manualDismissed.add(nextIdx);
+      } else {
+        expandedSet.add(nextIdx);
+        manualDismissed.delete(nextIdx);
+      }
+      applyScrollExpandedDOM();
+      if (fromMobileToggle) syncBoundsSoon();
+      return;
+    }
+
     if (nextIdx === activeIdx) return;
     const prevIdx = activeIdx;
-    const mobile = isMobile();
+    const accordion = isAccordionMode();
     const activeCard = nextIdx >= 0 ? cards[nextIdx] : null;
-    const shouldAnchor = Boolean(fromMobileToggle && mobile && activeCard && prevIdx >= 0 && nextIdx > prevIdx);
+    const shouldAnchor = Boolean(fromMobileToggle && accordion && activeCard && prevIdx >= 0 && nextIdx > prevIdx);
     const anchorTop = shouldAnchor ? Math.max(88, activeCard.getBoundingClientRect().top) : 0;
     if (!shouldAnchor) stopScrollComp();
 
@@ -8048,13 +8444,13 @@ function wireRoadmapStrips() {
     const activeRow = activeCard ? activeCard.closest('.roadmap-row') : null;
 
     rows.forEach(row => {
-      row.classList.toggle('has-active', !mobile && row === activeRow);
+      row.classList.toggle('has-active', !accordion && row === activeRow);
     });
 
     cards.forEach((card, i) => {
       const expanded = i === activeIdx;
       const sameRow = activeRow && card.closest('.roadmap-row') === activeRow;
-      const slim = !mobile && Boolean(activeRow) && sameRow && !expanded;
+      const slim = !accordion && Boolean(activeRow) && sameRow && !expanded;
       card.classList.toggle('is-expanded', expanded);
       card.classList.toggle('is-slim', slim);
       const btn = card.querySelector('.sem-expand-arrow');
@@ -8067,8 +8463,21 @@ function wireRoadmapStrips() {
 
   addEventListener('keydown', e => {
     if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') lastInputKeyboard = true;
-    if (e.key === 'Escape' && activeIdx >= 0) {
-      setActive(-1, isMobile());
+    if (e.key === 'Escape') {
+      if (isScrollAutoExpand()) {
+        if (expandedSet.size > 0) {
+          const vh = vpH();
+          cards.forEach((card, i) => {
+            if (expandedSet.has(i)) {
+              const r = card.getBoundingClientRect();
+              if (r.bottom >= 0 && r.top <= vh) manualDismissed.add(i);
+            }
+          });
+          setActive(-1, true);
+        }
+      } else if (activeIdx >= 0) {
+        setActive(-1, isAccordionMode());
+      }
     }
   }, { passive: true });
 
@@ -8078,7 +8487,7 @@ function wireRoadmapStrips() {
     lastInputKeyboard = false;
     if (e.pointerType === 'touch') {
       lastTouchTs = performance.now();
-      outsideTouchStart = (!isMobile() && activeIdx >= 0 && e.target && !stripsEl.contains(e.target))
+      outsideTouchStart = (!isAccordionMode() && activeIdx >= 0 && e.target && !stripsEl.contains(e.target))
         ? { x: e.clientX, y: e.clientY }
         : null;
     } else {
@@ -8090,7 +8499,7 @@ function wireRoadmapStrips() {
     if (e.pointerType === 'touch' && outsideTouchStart) {
       const moved = Math.hypot(e.clientX - outsideTouchStart.x, e.clientY - outsideTouchStart.y);
       outsideTouchStart = null;
-      if (moved < 12 && !isMobile() && activeIdx >= 0 && e.target && !stripsEl.contains(e.target)) {
+      if (moved < 12 && !isAccordionMode() && activeIdx >= 0 && e.target && !stripsEl.contains(e.target)) {
         setActive(-1, false);
       }
     }
@@ -8100,7 +8509,7 @@ function wireRoadmapStrips() {
     lastTouchTs = performance.now();
   }, { passive: true });
 
-  // Desktop: pure hover-to-expand per row and return to compact state when leaving row/strip
+  // Desktop & touchscreen laptops: pure hover-to-expand per row and return to compact state when leaving row/strip
   rows.forEach(row => {
     row.addEventListener('pointerover', e => {
       if (e.pointerType === 'touch' || isTouchMode()) return;
@@ -8127,14 +8536,18 @@ function wireRoadmapStrips() {
     });
   });
 
-  // Mobile (<= 960px) & touch devices: tap to expand/collapse one semester at a time
+  // Accordion & touch devices: tap to expand/collapse
   stripsEl.addEventListener('click', e => {
     if (!isTouchMode()) return;
     const card = e.target && e.target.closest ? e.target.closest('.sem-card') : null;
     if (!card || !stripsEl.contains(card)) return;
     const idx = cards.indexOf(card);
     if (idx < 0) return;
-    setActive(activeIdx === idx ? -1 : idx, true);
+    if (isScrollAutoExpand()) {
+      setActive(idx, true);
+    } else {
+      setActive(activeIdx === idx ? -1 : idx, true);
+    }
   });
 
   // Keyboard accessibility
@@ -8143,7 +8556,13 @@ function wireRoadmapStrips() {
     const card = e.target && e.target.closest ? e.target.closest('.sem-card') : null;
     if (!card || !stripsEl.contains(card)) return;
     const idx = cards.indexOf(card);
-    if (idx >= 0) setActive(idx, isMobile());
+    if (idx >= 0) {
+      if (isScrollAutoExpand()) {
+        if (!expandedSet.has(idx)) setActive(idx, true);
+      } else {
+        setActive(idx, isAccordionMode());
+      }
+    }
   });
 
   stripsEl.addEventListener('focusout', e => {
@@ -8166,20 +8585,46 @@ function wireRoadmapStrips() {
         return;
       }
       e.stopPropagation();
-      setActive(activeIdx === idx ? -1 : idx, true);
+      if (isScrollAutoExpand()) {
+        setActive(idx, true);
+      } else {
+        setActive(activeIdx === idx ? -1 : idx, true);
+      }
     });
   });
 
+  addEventListener('scroll', () => {
+    if (isScrollAutoExpand()) scheduleScrollEval(0);
+  }, { passive: true });
+  addEventListener('kage:unlocked', () => {
+    if (isScrollAutoExpand()) scheduleScrollEval(60);
+  });
+
   const onBpChange = () => {
-    setActive(-1, false);
+    clearTimeout(scrollFollowTimer);
+    stopScrollComp();
+    activeIdx = -1;
+    expandedSet.clear();
+    manualDismissed.clear();
+    rows.forEach(row => row.classList.remove('has-active'));
+    cards.forEach(card => {
+      card.classList.remove('is-expanded', 'is-slim');
+      const btn = card.querySelector('.sem-expand-arrow');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
     measure();
     if (SCROLL_PARTICLES) {
       SCROLL_PARTICLES.syncBounds();
       SCROLL_PARTICLES.apply(true);
     }
+    if (isScrollAutoExpand()) scheduleScrollEval(120);
   };
   if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onBpChange);
   else if (mobileQuery.addListener) mobileQuery.addListener(onBpChange);
+  if (FINE_HOVER_MQ.addEventListener) FINE_HOVER_MQ.addEventListener('change', onBpChange);
+  if (COARSE_NO_HOVER_MQ.addEventListener) COARSE_NO_HOVER_MQ.addEventListener('change', onBpChange);
+
+  if (isScrollAutoExpand()) scheduleScrollEval(80);
 }
 
 function buildLights() {
@@ -8924,7 +9369,7 @@ function wireScrollParticles() {
         pendingTransitionClear.delete(u.el);
         if (u.el.hasAttribute('data-rv') && !u.el.classList.contains('rv-in')) u.el.classList.add('rv-in');
         u.el.style.transition = (u.el.classList.contains('card-graph-card') || u.el.classList.contains('sem-card'))
-          ? (vpW() <= 960
+          ? ((vpW() <= 960 || isPhoneOrTablet())
               ? 'border-color .3s var(--ease-out), box-shadow .35s var(--ease-out), background .3s var(--ease-out)'
               : 'flex .52s var(--ease-out), border-color .35s var(--ease-out), box-shadow .42s var(--ease-out), background .35s var(--ease-out), padding .45s var(--ease-out)')
           : 'none';
@@ -9241,7 +9686,8 @@ function wireHeroExit() {
   let prevHeroY = null;
   const syncMetrics = () => {
     sideShift = REDUCE ? 0 : (vpW() * .55 + 220);
-    stacked = vpW() <= 960;
+    const heroTopEl = hero.querySelector('.hero-top');
+    stacked = portraitWrap ? (getComputedStyle(portraitWrap).position !== 'absolute' && (!heroTopEl || portraitWrap.offsetTop > heroTopEl.offsetTop + heroTopEl.offsetHeight * 0.6)) : false;
     if (stacked && portraitWrap) {
       wrapStart = Math.max(vpH() * .72, portraitWrap.offsetTop - vpH() * .08);
       wrapSpan = Math.max(240, portraitWrap.offsetHeight * .75);
@@ -9357,12 +9803,15 @@ function wireNav() {
   burger.setAttribute('aria-controls', 'navlinks');
   burger.setAttribute('aria-expanded', 'false');
   burger.addEventListener('click', () => {
-    if (vpW() > 820) return;
+    if (vpW() > 960) return;
     setMenu(!nav.classList.contains('menu-open'));
   });
   $$('.nav-link, .nav-cta').forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('click', e => {
+    if (nav.classList.contains('menu-open') && e.target && !nav.contains(e.target)) closeMenu();
+  });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-  addEventListener('resize', () => { if (vpW() > 820) closeMenu(); }, { passive:true });
+  addEventListener('resize', () => { if (vpW() > 960) closeMenu(); }, { passive:true });
   /* Which chapter each link actually points at, read off its href. The old
      rule was positional — link i lit for section i+1 — which silently assumed
      one link per section in matching order. With five links over four chapters
@@ -9400,7 +9849,9 @@ function wireNav() {
     const t = document.querySelector(href);
     if (!t) return;
     e.preventDefault();
-    const topPos = href === '#top' || href === '#hero' ? 0 : t.offsetTop - 50;
+    const offset = vpH() <= 520 ? 44 : 50;
+    const topPos = href === '#top' || href === '#hero' ? 0 : t.offsetTop - offset;
+    programmaticScrollUntil = REDUCE ? 0 : (performance.now() + 850);
     scrollTo({ top: topPos, behavior: REDUCE ? 'auto' : 'smooth' });
   }));
 }
@@ -9423,8 +9874,10 @@ function wireFocus() {
       e.preventDefault();
       const targetSel = chipTargets[chipIdx];
       const targetEl = targetSel ? document.querySelector(targetSel) : null;
+      programmaticScrollUntil = REDUCE ? 0 : (performance.now() + 850);
       if (targetEl) {
-        const topPos = targetEl.offsetTop - 50;
+        const offset = vpH() <= 520 ? 44 : 50;
+        const topPos = targetEl.offsetTop - offset;
         window.scrollTo({ top: topPos, behavior: REDUCE ? 'auto' : 'smooth' });
       } else {
         const idx = chipIdx + 1;
@@ -10603,6 +11056,7 @@ function wireLinkedInCerts() {
     activeMode = urn && !pdf ? 'post' : (pdf ? 'pdf' : 'post');
     renderModalFrame();
 
+    document.documentElement.classList.add('modal-open');
     modal.hidden = false;
     requestAnimationFrame(() => {
       modal.style.opacity = '1';
@@ -10613,6 +11067,7 @@ function wireLinkedInCerts() {
 
   const closeModal = () => {
     if (modal.hidden) return;
+    document.documentElement.classList.remove('modal-open');
     modal.style.opacity = '0';
     if (dialog) dialog.style.transform = 'translate3d(0,12px,0)';
     clearTimeout(closeTimer);
@@ -10899,6 +11354,9 @@ function fallback(err) {
   measure();
   if (HERO_EXIT) { HERO_EXIT.syncMetrics(); HERO_EXIT.apply(true); }
   if (SCROLL_PARTICLES) { SCROLL_PARTICLES.clearParticles(); SCROLL_PARTICLES.apply(true); }
+  wireSkillsetStrip();
+  wireRoadmapStrips();
+  window.dispatchEvent(new Event('kage:unlocked'));
   window.__kage = window.__secret = {
     fallback: true,
     error: String(err && err.message || err),
@@ -11291,10 +11749,11 @@ function start() {
   running = true; tPrev = performance.now();
   INTRO.t0 = shot !== null ? 0 : (REDUCE ? performance.now() - 4000 : performance.now());
   queue();
-  /* Wire 6-panel expanding skillset strip (desktop hover) & accordion (mobile tap) */
+  /* Wire 6-panel expanding skillset strip (desktop hover) & auto-expand accordion (mobile/tablet) */
   wireSkillsetStrip();
-  /* Wire single-row 8-panel expanding semester syllabus strip (desktop hover) & accordion (mobile tap) */
+  /* Wire single-row 8-panel expanding semester syllabus strip (desktop hover) & auto-expand accordion (mobile/tablet) */
   wireRoadmapStrips();
+  window.dispatchEvent(new Event('kage:unlocked'));
   window.__kage = window.__secret = {
     RIG: RIG, WORLD: WORLD, WORD: WORD, CAM: CAM, POST: POST,
     renderer: renderer, scene: scene, camera: camera, anchors: () => anchors,
