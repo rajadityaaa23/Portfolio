@@ -4,6 +4,12 @@
   "buildCommand": "npm run build",
   "outputDirectory": "out",
   "cleanUrls": true,
+  "git": {
+    "deploymentEnabled": {
+      "cpanel-deploy": false,
+      "backup/*": false
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",

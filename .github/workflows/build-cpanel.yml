@@ -52,6 +52,17 @@ jobs:
 
           : > out/.nojekyll
 
+          cat <<'EOF' > out/vercel.json
+          {
+            "$schema": "https://openapi.vercel.sh/vercel.json",
+            "git": {
+              "deploymentEnabled": {
+                "cpanel-deploy": false
+              }
+            }
+          }
+          EOF
+
       - name: Publish out/ to cpanel-deploy branch
         shell: bash
         run: |
