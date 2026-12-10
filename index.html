@@ -1125,9 +1125,9 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   inset:0;
   border-radius:inherit;
   pointer-events:none;
-  z-index:0;
+  z-index:2;
   background:radial-gradient(circle at 18% 12%, rgba(224,35,28,0.22), rgba(201,162,74,0.06) 46%, transparent 74%);
-  opacity:0.28;
+  opacity:0.26;
   transition:opacity .4s var(--ease-out);
 }
 .card.card-graph-card::after{
@@ -1139,15 +1139,53 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   height:2px;
   border-radius:999px;
   pointer-events:none;
-  z-index:3;
+  z-index:4;
   background:linear-gradient(90deg, transparent, rgba(224,35,28,0.9), rgba(255,122,89,0.92), transparent);
   transform:scaleX(0);
   opacity:0;
   transition:transform .48s var(--ease-out), opacity .35s var(--ease-out);
 }
+.card-thumb{
+  position:absolute;
+  top:48px;
+  left:6px;
+  right:6px;
+  bottom:96px;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  pointer-events:none;
+}
+.card-thumb-img{
+  width:100%;
+  height:auto;
+  max-height:100%;
+  aspect-ratio:3 / 4;
+  display:block;
+  object-fit:cover;
+  object-position:center center;
+  opacity:0.95;
+  transform:scale(1.04);
+  -webkit-mask-image:radial-gradient(46% 46% at 50% 50%, #000 38%, rgba(0,0,0,0.52) 68%, transparent 96%);
+  mask-image:radial-gradient(46% 46% at 50% 50%, #000 38%, rgba(0,0,0,0.52) 68%, transparent 96%);
+  transition:opacity .42s var(--ease-out), transform .62s var(--ease-out);
+}
+.card.card-graph-card:hover .card-thumb-img{
+  transform:scale(1.08);
+}
+.card.card-graph-card.is-expanded .card-thumb-img{
+  opacity:0.13;
+  transform:scale(1.08);
+}
+.card.card-graph-card.is-slim .card-thumb-img{
+  opacity:0.20;
+  transform:scale(0.96);
+}
 .card.card-graph-card:hover::before,
 .card.card-graph-card.is-expanded::before{
-  opacity:0.78;
+  opacity:0.65;
 }
 .card.card-graph-card.is-expanded{
   flex:5.0 1 0%;
@@ -1174,7 +1212,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 /* Header & Compact Default Face */
 .card-head{
   position:relative;
-  z-index:2;
+  z-index:3;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
@@ -1197,8 +1235,32 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .card-head-meta{
   min-width:0;
   margin-top:auto;
-  padding-top:20px;
-  border-top:1px solid rgba(223,231,224,0.07);
+  padding-top:18px;
+  border-top:1px solid rgba(223,231,224,0.09);
+}
+.card-head-thumb{
+  display:none;
+  width:46px;
+  height:46px;
+  border-radius:11px;
+  overflow:hidden;
+  flex-shrink:0;
+  position:relative;
+  background:#070a0f;
+  border:1px solid rgba(224,35,28,0.42);
+  box-shadow:0 6px 18px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.card-head-thumb img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center 48%;
+  transform:scale(1.26);
+}
+.card-head-copy{
+  min-width:0;
+  flex:1 1 auto;
 }
 .card-domain-tag{
   display:block;
@@ -1270,9 +1332,15 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   border-bottom-color:var(--line-soft);
 }
 .card.card-graph-card.is-expanded .card-head-meta{
+  display:flex;
+  align-items:center;
+  gap:14px;
   margin-top:0;
   padding-top:0;
   border-top:0;
+}
+.card.card-graph-card.is-expanded .card-head-thumb{
+  display:block;
 }
 .card.card-graph-card.is-expanded .card-domain-title{
   font-size:clamp(18px,1.45vw,22px);
@@ -1287,7 +1355,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .card-slim-rail{
   position:absolute;
   inset:20px 8px;
-  z-index:2;
+  z-index:3;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -1341,7 +1409,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   right:26px;
   bottom:22px;
   min-width:clamp(360px,40vw,440px);
-  z-index:2;
+  z-index:3;
   display:flex;
   flex-direction:column;
   opacity:0;
@@ -1972,9 +2040,33 @@ body[data-layout-gallery="b"] .card{
   }
   .card.card-graph-card .card-head-meta,
   .card.card-graph-card.is-expanded .card-head-meta{
-    margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex:1 1 auto;
+    min-width:0;
+    margin-top:0;
+    padding-top:0;
+    border-top:0;
+  }
+  .card.card-graph-card .card-head-thumb{
+    display:block;
+    width:44px;
+    height:44px;
+    border-radius:10px;
+  }
+  .card-thumb{
+    inset:8px;
+  }
+  .card-thumb-img,
+  .card.card-graph-card:hover .card-thumb-img,
+  .card.card-graph-card.is-slim .card-thumb-img{
+    opacity:0;
+    transform:none;
+  }
+  .card.card-graph-card.is-expanded .card-thumb-img{
+    opacity:0.12;
+    transform:none;
   }
   .card.card-graph-card .card-head-top{
     gap: 8px;
@@ -2312,7 +2404,8 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   .mask-name .word, .name-crimson-sheen, .mask-name:not(.word-reveal) > span{ animation:none; }
   .portrait-box, .portrait-backlight, .portrait-card::after, .portrait-badge i{ animation:none !important; }
   .card.card-graph-card, .card.card-graph-card::before, .card.card-graph-card::after,
-  .card-head, .card-slim-rail, .card-expand-panel, .card-expand-arrow, .graph-fill{
+  .card-head, .card-slim-rail, .card-expand-panel, .card-expand-arrow, .graph-fill,
+  .card-thumb-img, .card-head-thumb{
     transition:none !important;
     transition-delay:0s !important;
   }
@@ -2737,6 +2830,9 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   <div class="cards" id="cards">
     <!-- Card 01: Core Languages -->
     <article class="card card-graph-card" data-rv="up" aria-label="Programming Foundations" data-card-idx="0">
+      <div class="card-thumb" aria-hidden="true">
+        <img class="card-thumb-img" src="secret-pathways-assets/skills/skill-01-foundations.webp" alt="" width="600" height="800" loading="lazy" decoding="async" fetchpriority="low">
+      </div>
       <div class="card-head">
         <div class="card-head-top">
           <span class="card-kanji-pill">01/06</span>
@@ -2747,8 +2843,13 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
           </button>
         </div>
         <div class="card-head-meta">
-          <span class="card-domain-tag">01 // Core Languages</span>
-          <h3 class="card-domain-title">Programming Foundations</h3>
+          <span class="card-head-thumb" aria-hidden="true">
+            <img src="secret-pathways-assets/skills/skill-01-foundations.webp" alt="" width="600" height="800" decoding="async">
+          </span>
+          <div class="card-head-copy">
+            <span class="card-domain-tag">01 // Core Languages</span>
+            <h3 class="card-domain-title">Programming Foundations</h3>
+          </div>
         </div>
       </div>
 
@@ -2853,6 +2954,9 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
     <!-- Card 02: Cloud & Security -->
     <article class="card card-graph-card" data-rv="up" aria-label="Microsoft Azure & Cloud Core" data-card-idx="1">
+      <div class="card-thumb" aria-hidden="true">
+        <img class="card-thumb-img" src="secret-pathways-assets/skills/skill-02-cloud.webp" alt="" width="600" height="800" loading="lazy" decoding="async" fetchpriority="low">
+      </div>
       <div class="card-head">
         <div class="card-head-top">
           <span class="card-kanji-pill">02/06</span>
@@ -2863,8 +2967,13 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
           </button>
         </div>
         <div class="card-head-meta">
-          <span class="card-domain-tag">02 // Cloud &amp; Security</span>
-          <h3 class="card-domain-title">Microsoft Azure &amp; Cloud</h3>
+          <span class="card-head-thumb" aria-hidden="true">
+            <img src="secret-pathways-assets/skills/skill-02-cloud.webp" alt="" width="600" height="800" decoding="async">
+          </span>
+          <div class="card-head-copy">
+            <span class="card-domain-tag">02 // Cloud &amp; Security</span>
+            <h3 class="card-domain-title">Microsoft Azure &amp; Cloud</h3>
+          </div>
         </div>
       </div>
 
@@ -2969,6 +3078,9 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
     <!-- Card 03: CS & Algorithms -->
     <article class="card card-graph-card" data-rv="up" aria-label="Algorithms & Core CS Systems" data-card-idx="2">
+      <div class="card-thumb" aria-hidden="true">
+        <img class="card-thumb-img" src="secret-pathways-assets/skills/skill-03-systems.webp" alt="" width="600" height="800" loading="lazy" decoding="async" fetchpriority="low">
+      </div>
       <div class="card-head">
         <div class="card-head-top">
           <span class="card-kanji-pill">03/06</span>
@@ -2979,8 +3091,13 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
           </button>
         </div>
         <div class="card-head-meta">
-          <span class="card-domain-tag">03 // CS &amp; Algorithms</span>
-          <h3 class="card-domain-title">Core Systems &amp; DSA</h3>
+          <span class="card-head-thumb" aria-hidden="true">
+            <img src="secret-pathways-assets/skills/skill-03-systems.webp" alt="" width="600" height="800" decoding="async">
+          </span>
+          <div class="card-head-copy">
+            <span class="card-domain-tag">03 // CS &amp; Algorithms</span>
+            <h3 class="card-domain-title">Core Systems &amp; DSA</h3>
+          </div>
         </div>
       </div>
 
@@ -3084,6 +3201,9 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
     <!-- Card 04: Frontend Web -->
     <article class="card card-graph-card" data-rv="up" aria-label="Web & Frontend Engineering" data-card-idx="3">
+      <div class="card-thumb" aria-hidden="true">
+        <img class="card-thumb-img" src="secret-pathways-assets/skills/skill-04-frontend.webp" alt="" width="600" height="800" loading="lazy" decoding="async" fetchpriority="low">
+      </div>
       <div class="card-head">
         <div class="card-head-top">
           <span class="card-kanji-pill">04/06</span>
@@ -3094,8 +3214,13 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
           </button>
         </div>
         <div class="card-head-meta">
-          <span class="card-domain-tag">04 // Frontend Web</span>
-          <h3 class="card-domain-title">Web &amp; UI Engineering</h3>
+          <span class="card-head-thumb" aria-hidden="true">
+            <img src="secret-pathways-assets/skills/skill-04-frontend.webp" alt="" width="600" height="800" decoding="async">
+          </span>
+          <div class="card-head-copy">
+            <span class="card-domain-tag">04 // Frontend Web</span>
+            <h3 class="card-domain-title">Web &amp; UI Engineering</h3>
+          </div>
         </div>
       </div>
 
@@ -3199,6 +3324,9 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
     <!-- Card 05: Backend & Data -->
     <article class="card card-graph-card" data-rv="up" aria-label="Backend APIs & Database Engines" data-card-idx="4">
+      <div class="card-thumb" aria-hidden="true">
+        <img class="card-thumb-img" src="secret-pathways-assets/skills/skill-05-backend.webp" alt="" width="600" height="800" loading="lazy" decoding="async" fetchpriority="low">
+      </div>
       <div class="card-head">
         <div class="card-head-top">
           <span class="card-kanji-pill">05/06</span>
@@ -3209,8 +3337,13 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
           </button>
         </div>
         <div class="card-head-meta">
-          <span class="card-domain-tag">05 // Backend &amp; Data</span>
-          <h3 class="card-domain-title">APIs &amp; Database Engines</h3>
+          <span class="card-head-thumb" aria-hidden="true">
+            <img src="secret-pathways-assets/skills/skill-05-backend.webp" alt="" width="600" height="800" decoding="async">
+          </span>
+          <div class="card-head-copy">
+            <span class="card-domain-tag">05 // Backend &amp; Data</span>
+            <h3 class="card-domain-title">APIs &amp; Database Engines</h3>
+          </div>
         </div>
       </div>
 
@@ -3314,6 +3447,9 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
     <!-- Card 06: AI & Specialization -->
     <article class="card card-graph-card" data-rv="up" aria-label="Machine Learning & Generative AI" data-card-idx="5">
+      <div class="card-thumb" aria-hidden="true">
+        <img class="card-thumb-img" src="secret-pathways-assets/skills/skill-06-ai.webp" alt="" width="600" height="800" loading="lazy" decoding="async" fetchpriority="low">
+      </div>
       <div class="card-head">
         <div class="card-head-top">
           <span class="card-kanji-pill">06/06</span>
@@ -3324,8 +3460,13 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
           </button>
         </div>
         <div class="card-head-meta">
-          <span class="card-domain-tag">06 // AI &amp; Specialization</span>
-          <h3 class="card-domain-title">Machine Learning &amp; GenAI</h3>
+          <span class="card-head-thumb" aria-hidden="true">
+            <img src="secret-pathways-assets/skills/skill-06-ai.webp" alt="" width="600" height="800" decoding="async">
+          </span>
+          <div class="card-head-copy">
+            <span class="card-domain-tag">06 // AI &amp; Specialization</span>
+            <h3 class="card-domain-title">Machine Learning &amp; GenAI</h3>
+          </div>
         </div>
       </div>
 
