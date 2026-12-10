@@ -673,53 +673,678 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   padding:6px 14px; border-radius:999px; background:rgba(224,35,28,.15);
   border:1px solid rgba(224,35,28,.35); color:var(--bone);
 }
-.roadmap-grid{
-  display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:18px;
+.roadmap-strips{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  position:relative;
+  z-index:4;
+}
+.roadmap-row{
+  display:flex;
+  flex-direction:row;
+  align-items:stretch;
+  gap:clamp(10px,1.1vw,16px);
+  height:456px;
+  position:relative;
 }
 .sem-card{
-  background:rgba(10,14,20,.84); border:1px solid var(--line-soft);
-  border-radius:12px; padding:20px;
-  transition:transform .35s var(--ease-out); position:relative; overflow:hidden;
+  flex:1 1 0%;
+  min-width:0;
+  height:100%;
+  min-height:0;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  border-radius:16px;
+  background:linear-gradient(165deg, rgba(13,18,26,0.93), rgba(7,10,14,0.96));
+  border:1px solid rgba(223,231,224,0.12);
+  padding:20px clamp(12px,1.25vw,18px);
+  box-shadow:0 16px 38px rgba(0,0,0,0.46);
+  overflow:hidden;
+  cursor:default;
+  will-change:flex-grow;
+  transition:flex .52s var(--ease-out), border-color .35s var(--ease-out), box-shadow .42s var(--ease-out), background .35s var(--ease-out), padding .45s var(--ease-out);
+}
+.sem-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  z-index:2;
+  background:radial-gradient(circle at 18% 12%, rgba(224,35,28,0.22), rgba(201,162,74,0.06) 46%, transparent 74%);
+  opacity:0.26;
+  transition:opacity .4s var(--ease-out);
 }
 .sem-card::after{
-  content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
-  border:1px solid rgba(224,35,28,.5); background:rgba(255,255,255,.02);
-  opacity:0; transition:opacity .35s var(--ease-out);
+  content:'';
+  position:absolute;
+  top:0;
+  left:18px;
+  right:18px;
+  height:2px;
+  border-radius:999px;
+  pointer-events:none;
+  z-index:4;
+  background:linear-gradient(90deg, transparent, rgba(224,35,28,0.9), rgba(255,122,89,0.92), transparent);
+  transform:scaleX(0);
+  opacity:0;
+  transition:transform .48s var(--ease-out), opacity .35s var(--ease-out);
 }
-.sem-card:hover{ transform:translate3d(0,-3px,0); }
-.sem-card:hover::after{ opacity:1; }
-.sem-card::before{
-  content:''; position:absolute; top:0; left:0; width:3px; height:100%;
-  background:var(--vermilion); opacity:0; transition:opacity .35s;
+.sem-thumb{
+  position:absolute;
+  top:54px;
+  left:6px;
+  right:6px;
+  bottom:136px;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  pointer-events:none;
 }
-.sem-card:hover::before{ opacity:1; }
-.sem-header{
-  display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;
+.sem-thumb-img{
+  width:100%;
+  height:auto;
+  max-height:100%;
+  aspect-ratio:3 / 4;
+  display:block;
+  object-fit:cover;
+  object-position:center center;
+  opacity:0.94;
+  transform:scale(1.04);
+  -webkit-mask-image:radial-gradient(46% 46% at 50% 50%, #000 38%, rgba(0,0,0,0.52) 68%, transparent 96%);
+  mask-image:radial-gradient(46% 46% at 50% 50%, #000 38%, rgba(0,0,0,0.52) 68%, transparent 96%);
+  transition:opacity .42s var(--ease-out), transform .62s var(--ease-out);
 }
-.sem-num{
-  font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--vermilion);
+.sem-card:hover .sem-thumb-img{
+  transform:scale(1.08);
 }
-.sem-credits{
-  font-size:10px; font-weight:400; letter-spacing:.12em; color:#aab4ad;
-  background:rgba(223,231,224,.06); padding:3px 8px; border-radius:6px;
+.sem-card.is-expanded .sem-thumb-img{
+  opacity:0.085;
+  transform:scale(1.08);
 }
-.sem-title{
-  font-size:15px; font-weight:400; color:var(--bone); margin:0 0 4px;
+.sem-card.is-slim .sem-thumb-img{
+  opacity:0.20;
+  transform:scale(0.96);
+}
+.sem-card:hover::before,
+.sem-card.is-expanded::before{
+  opacity:0.65;
+}
+.sem-card.is-expanded{
+  flex:4.4 1 0%;
+  padding:22px 26px;
+  border-color:rgba(224,35,28,0.52);
+  background:linear-gradient(155deg, rgba(16,22,30,0.97), rgba(7,10,14,0.98));
+  box-shadow:0 24px 56px rgba(0,0,0,0.68), 0 0 28px rgba(224,35,28,0.16);
+}
+.sem-card.is-expanded::after{
+  transform:scaleX(1);
+  opacity:1;
+}
+.sem-card.is-slim{
+  flex:0.55 1 0%;
+  padding:20px 10px;
+  border-color:rgba(223,231,224,0.08);
+  background:rgba(8,12,17,0.86);
+  box-shadow:0 10px 26px rgba(0,0,0,0.36);
+}
+.sem-card.is-slim::before{
+  opacity:0.12;
+}
+
+/* Semester Compact Header & Expanded Header */
+.sem-head{
+  position:relative;
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:stretch;
+  gap:12px;
+  flex:1 1 auto;
+  min-height:0;
+  margin-bottom:0;
+  padding-bottom:0;
+  border-bottom:1px solid transparent;
+  transition:opacity .22s var(--ease-out), border-color .3s var(--ease-out), padding-bottom .3s var(--ease-out);
+}
+.sem-head-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  flex-shrink:0;
+}
+.sem-head-pills{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  min-width:0;
+}
+.sem-num-pill{
+  font-family:inherit;
+  font-size:clamp(8px,0.65vw,9.5px);
+  font-weight:700;
+  color:var(--bone);
+  background:rgba(224,35,28,0.16);
+  border:1px solid rgba(224,35,28,0.4);
+  border-radius:999px;
+  padding:3px clamp(6px,0.55vw,9px);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  flex-shrink:0;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.sem-status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:clamp(7.5px,0.62vw,9px);
+  font-weight:600;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  padding:3px clamp(5px,0.52vw,8px);
+  border-radius:999px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.sem-card.is-expanded .sem-num-pill{
+  font-size:10px;
+  padding:4px 10px;
+  letter-spacing:.11em;
+}
+.sem-card.is-expanded .sem-status-pill{
+  font-size:9.5px;
+  padding:4px 10px;
+  letter-spacing:.09em;
+  gap:5px;
+}
+.sem-status-dot{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+.sem-status--completed{
+  background:rgba(80,180,120,0.14);
+  border:1px solid rgba(80,180,120,0.38);
+  color:#8ce8b3;
+}
+.sem-status--completed .sem-status-dot{
+  background:#6fe0a0;
+}
+.sem-status--progress{
+  background:rgba(245,158,11,0.16);
+  border:1px solid rgba(245,158,11,0.45);
+  color:#fef08a;
+}
+.sem-status--progress .sem-status-dot{
+  background:#f59e0b;
+  box-shadow:0 0 8px rgba(245,158,11,0.9);
+  animation:pulse-dot 2s infinite ease-in-out;
+}
+.sem-status--upcoming{
+  background:rgba(223,231,224,0.06);
+  border:1px solid rgba(223,231,224,0.18);
+  color:#9aa89f;
+}
+.sem-status--upcoming .sem-status-dot{
+  background:#78837c;
+}
+.sem-expand-arrow{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  border:1px solid rgba(223,231,224,0.16);
+  background:rgba(223,231,224,0.04);
+  color:#c9d3cc;
+  flex-shrink:0;
+  padding:0;
+  transition:transform .35s var(--ease-out), border-color .3s var(--ease-out), background .3s var(--ease-out), color .3s var(--ease-out);
+}
+.sem-card.is-expanded .sem-expand-arrow{
+  width:28px;
+  height:28px;
+  transform:rotate(90deg);
+}
+.sem-card:hover .sem-expand-arrow,
+.sem-card.is-expanded .sem-expand-arrow{
+  border-color:rgba(224,35,28,0.52);
+  background:rgba(224,35,28,0.16);
+  color:#fffdf0;
+}
+.sem-head-meta{
+  min-width:0;
+  margin-top:auto;
+  padding-top:16px;
+  border-top:1px solid rgba(223,231,224,0.09);
+}
+.sem-head-thumb{
+  display:none;
+  width:46px;
+  height:46px;
+  border-radius:11px;
+  overflow:hidden;
+  flex-shrink:0;
+  position:relative;
+  background:#05080b;
+  border:1px solid rgba(224,35,28,0.42);
+  box-shadow:0 6px 18px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.sem-head-thumb img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:contain;
+  object-position:center center;
+  transform:scale(1.06);
+}
+.sem-head-copy{
+  min-width:0;
+  flex:1 1 auto;
+}
+.sem-domain-tag{
+  display:block;
+  font-size:clamp(9px,0.72vw,10px);
+  font-weight:600;
+  letter-spacing:clamp(1px,0.13vw,1.8px);
+  text-transform:uppercase;
+  color:var(--vermilion);
+  margin-bottom:5px;
+}
+.sem-card.is-expanded .sem-domain-tag{
+  font-size:10px;
+  letter-spacing:.18em;
+}
+.sem-domain-title{
+  margin:0;
+  font-size:clamp(15px,1.2vw,19px);
+  font-weight:500;
+  letter-spacing:.01em;
+  color:var(--bone);
+  line-height:1.22;
+  transition:font-size .35s var(--ease-out), color .3s var(--ease-out);
 }
 .sem-date{
-  font-size:11px; color:#7e8b83; margin-bottom:12px; display:block;
+  display:block;
+  margin-top:5px;
+  font-size:11px;
+  color:#85928a;
   font-family:ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  letter-spacing:.02em;
 }
-.sem-subjects{
-  list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px;
-  border-top:1px solid rgba(223,231,224,.06); padding-top:12px;
+
+.sem-card.is-expanded .sem-head{
+  flex-direction:row-reverse;
+  justify-content:space-between;
+  align-items:flex-start;
+  flex:0 0 auto;
+  padding-bottom:13px;
+  border-bottom-color:var(--line-soft);
 }
-.sem-subjects li{
-  font-size:12px; color:#a3afa7; line-height:1.45; display:flex; align-items:center; gap:8px;
+.sem-card.is-expanded .sem-head-top{
+  gap:8px;
 }
-.sem-subjects li::before{
-  content:''; width:4px; height:4px; border-radius:50%; background:var(--vermilion); flex-shrink:0;
-  opacity:.6;
+.sem-card.is-expanded .sem-head-meta{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-top:0;
+  padding-top:0;
+  border-top:0;
+}
+.sem-card.is-expanded .sem-head-thumb{
+  display:block;
+}
+.sem-card.is-expanded .sem-domain-title{
+  font-size:clamp(18px,1.42vw,22px);
+}
+.sem-card.is-slim .sem-head{
+  opacity:0;
+  pointer-events:none;
+  visibility:hidden;
+}
+
+/* Slim Sibling Rail (Desktop when sibling in same row is hovered) */
+.sem-slim-rail{
+  position:absolute;
+  inset:20px 8px;
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translate3d(0, 6px, 0);
+  transition:opacity .25s var(--ease-out), transform .32s var(--ease-out), visibility 0s linear .25s;
+}
+.sem-card.is-slim .sem-slim-rail{
+  opacity:1;
+  visibility:visible;
+  transform:translate3d(0, 0, 0);
+  transition:opacity .32s var(--ease-out) .1s, transform .36s var(--ease-out) .08s, visibility 0s;
+}
+.sem-slim-title-wrap{
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  max-height:300px;
+  overflow:hidden;
+}
+.sem-slim-eyebrow{
+  display:block;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--vermilion);
+  white-space:nowrap;
+}
+.sem-slim-title{
+  display:block;
+  font-size:13.5px;
+  font-weight:500;
+  letter-spacing:.02em;
+  color:var(--bone);
+  white-space:nowrap;
+}
+
+/* Expanded Detail Panel */
+.sem-expand-panel{
+  position:absolute;
+  top:106px;
+  left:26px;
+  right:26px;
+  bottom:20px;
+  min-width:clamp(420px,46vw,560px);
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translate3d(0, 10px, 0);
+  transition:opacity .14s ease, transform .2s ease, visibility 0s linear .14s;
+}
+.sem-expand-clip{
+  display:flex;
+  flex-direction:column;
+  flex:1 1 auto;
+  min-height:0;
+}
+.sem-card.is-expanded .sem-expand-panel{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:translate3d(0, 0, 0);
+  transition:opacity .34s var(--ease-out) .14s, transform .42s var(--ease-out) .12s, visibility 0s;
+}
+.sem-inner{
+  display:flex;
+  flex-direction:column;
+  flex:1 1 auto;
+  min-height:0;
+}
+.sem-desc{
+  font-size:12.5px;
+  color:#9aa89f;
+  line-height:1.45;
+  margin:0 0 12px;
+}
+.sem-checklist{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:9px 14px;
+}
+.sem-checklist li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 12px;
+  border-radius:10px;
+  background:rgba(223,231,224,0.035);
+  border:1px solid rgba(223,231,224,0.08);
+  font-size:12.2px;
+  line-height:1.35;
+  color:#d4ddd7;
+  min-width:0;
+  transition:border-color .25s var(--ease-out), background .25s var(--ease-out);
+}
+.sem-card.is-expanded .sem-checklist li:hover{
+  border-color:rgba(224,35,28,0.34);
+  background:rgba(223,231,224,0.06);
+}
+.sem-check-box{
+  width:16px;
+  height:16px;
+  border-radius:5px;
+  flex-shrink:0;
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.sem-card[data-sem-status="completed"] .sem-check-box{
+  background:rgba(80,180,120,0.18);
+  border:1px solid rgba(80,180,120,0.55);
+}
+.sem-card[data-sem-status="completed"] .sem-check-box::after{
+  content:'';
+  width:8px;
+  height:4.5px;
+  border-left:1.8px solid #8ce8b3;
+  border-bottom:1.8px solid #8ce8b3;
+  transform:rotate(-45deg) translate(0.5px, -0.5px);
+}
+.sem-card[data-sem-status="progress"] .sem-check-box{
+  background:rgba(245,158,11,0.16);
+  border:1px solid rgba(245,158,11,0.55);
+}
+.sem-card[data-sem-status="progress"] .sem-check-box::after{
+  content:'';
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#f59e0b;
+  box-shadow:0 0 6px rgba(245,158,11,0.85);
+}
+.sem-card[data-sem-status="upcoming"] .sem-check-box{
+  background:rgba(223,231,224,0.03);
+  border:1px solid rgba(223,231,224,0.22);
+}
+.sem-card[data-sem-status="upcoming"] .sem-check-box::after{
+  content:'';
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:rgba(224,35,28,0.65);
+}
+.sem-subject-name{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+}
+.sem-card-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  font-size:10.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#7d8b82;
+  margin-top:auto;
+  padding-top:11px;
+  border-top:1px solid var(--line-soft);
+}
+@media (max-width:960px){
+  #gate{
+    overflow-anchor:none;
+  }
+  .roadmap-strips{
+    gap:12px;
+  }
+  .roadmap-row{
+    flex-direction:column;
+    gap:12px;
+    height:auto;
+  }
+  .sem-card{
+    flex:none;
+    width:100%;
+    height:auto;
+    min-height:0;
+    padding:18px 18px;
+    cursor:pointer;
+    will-change:auto;
+    transition:border-color .3s var(--ease-out), box-shadow .35s var(--ease-out), background .3s var(--ease-out);
+  }
+  .sem-card.is-expanded,
+  .sem-card.is-slim{
+    flex:none;
+    padding:18px 18px;
+  }
+  .sem-card.is-slim{
+    border-color:rgba(223,231,224,0.12);
+    background:linear-gradient(165deg, rgba(13,18,26,0.93), rgba(7,10,14,0.96));
+  }
+  .sem-card.is-slim .sem-head{
+    opacity:1;
+    pointer-events:auto;
+    visibility:visible;
+  }
+  .sem-slim-rail{
+    display:none !important;
+  }
+  .sem-card .sem-head,
+  .sem-card.is-expanded .sem-head{
+    flex-direction:row-reverse;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    flex:0 0 auto;
+    padding-bottom:0;
+    border-bottom:0;
+  }
+  .sem-card .sem-head-meta,
+  .sem-card.is-expanded .sem-head-meta{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex:1 1 auto;
+    min-width:0;
+    margin-top:0;
+    padding-top:0;
+    border-top:0;
+  }
+  .sem-card .sem-head-thumb{
+    display:block;
+    width:42px;
+    height:42px;
+    border-radius:10px;
+  }
+  .sem-thumb{
+    inset:8px;
+  }
+  .sem-thumb-img,
+  .sem-card:hover .sem-thumb-img,
+  .sem-card.is-slim .sem-thumb-img{
+    opacity:0;
+    transform:none;
+  }
+  .sem-card.is-expanded .sem-thumb-img{
+    opacity:0.075;
+    transform:none;
+  }
+  .sem-card .sem-head-top{
+    gap:6px;
+  }
+  .sem-card .sem-num-pill{
+    display:none;
+  }
+  .sem-card .sem-status-pill,
+  .sem-card.is-expanded .sem-status-pill{
+    font-size:8.5px;
+    padding:3px 8px;
+    letter-spacing:.06em;
+  }
+  .sem-card .sem-domain-title,
+  .sem-card.is-expanded .sem-domain-title{
+    font-size:clamp(15px, 3.9vw, 18px);
+  }
+  .sem-card .sem-date{
+    font-size:10px;
+    white-space:nowrap;
+  }
+  .sem-card .sem-expand-arrow,
+  .sem-card.is-expanded .sem-expand-arrow{
+    width:28px;
+    height:28px;
+  }
+  .sem-card .sem-expand-arrow{
+    transform:rotate(135deg);
+  }
+  .sem-card.is-expanded .sem-expand-arrow{
+    transform:rotate(-45deg);
+  }
+  .sem-expand-panel{
+    position:static;
+    width:auto;
+    min-width:0;
+    display:grid;
+    grid-template-rows:0fr;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transform:none;
+    transition:grid-template-rows .42s var(--ease-out), opacity .26s ease, visibility 0s linear .42s;
+  }
+  .sem-card.is-expanded .sem-expand-panel{
+    grid-template-rows:1fr;
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transform:none;
+    transition:grid-template-rows .44s var(--ease-out), opacity .32s ease .08s, visibility 0s;
+  }
+  .sem-expand-clip{
+    overflow:hidden;
+    min-height:0;
+  }
+  .sem-expand-clip .sem-inner{
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px solid var(--line-soft);
+  }
+  .sem-card-meta{
+    margin-top:14px;
+  }
+}
+@media (max-width:600px){
+  .sem-checklist{
+    grid-template-columns:1fr;
+  }
 }
 
 /* ============================================================= skill pills */
@@ -2402,10 +3027,13 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   .fg-el--sway > img{ animation:none; }
   .fg.fg-retiring .fg-el{ transition:none !important; filter:none !important; }
   .mask-name .word, .name-crimson-sheen, .mask-name:not(.word-reveal) > span{ animation:none; }
-  .portrait-box, .portrait-backlight, .portrait-card::after, .portrait-badge i{ animation:none !important; }
+  .portrait-box, .portrait-backlight, .portrait-card::after, .portrait-badge i, .sem-status--progress .sem-status-dot{ animation:none !important; }
   .card.card-graph-card, .card.card-graph-card::before, .card.card-graph-card::after,
   .card-head, .card-slim-rail, .card-expand-panel, .card-expand-arrow, .graph-fill,
-  .card-thumb-img, .card-head-thumb{
+  .card-thumb-img, .card-head-thumb,
+  .sem-card, .sem-card::before, .sem-card::after,
+  .sem-head, .sem-slim-rail, .sem-expand-panel, .sem-expand-arrow,
+  .sem-thumb-img, .sem-head-thumb, .sem-checklist li{
     transition:none !important;
     transition-delay:0s !important;
   }
@@ -2655,150 +3283,500 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
       </div>
       <div class="roadmap-badge">170 Total Credits · 8 Semesters</div>
     </div>
-    <div class="roadmap-grid">
-      <!-- Semester 1 -->
-      <div class="sem-card">
-        <div class="sem-header">
-          <span class="sem-num">Semester 01</span>
-          <span class="sem-credits">24 Credits</span>
-        </div>
-        <div class="sem-title">Foundations</div>
-        <span class="sem-date">Jul 2026 → Dec 2026</span>
-        <ul class="sem-subjects">
-          <li>Engineering Mathematics</li>
-          <li>Programming for Problem Solving</li>
-          <li>Physics for Computational Tech</li>
-          <li>Cybersecurity Fundamentals</li>
-          <li>Foundation &amp; Application of AI</li>
-          <li>Design Thinking</li>
-          <li>English Communication I</li>
-        </ul>
+    <div class="roadmap-strips" id="roadmapStrips">
+      <!-- Row 1: Semesters 01 - 04 -->
+      <div class="roadmap-row" data-roadmap-row="0">
+        <!-- Semester 01 -->
+        <article class="sem-card" data-rv="up" data-sem-idx="0" data-sem-status="completed" aria-label="Semester 01: Foundations">
+          <div class="sem-thumb" aria-hidden="true">
+            <img class="sem-thumb-img" src="secret-pathways-assets/syllabus/sem-01-foundations.webp" alt="" width="600" height="800" loading="lazy" decoding="async" fetchpriority="low">
+          </div>
+          <div class="sem-head">
+            <div class="sem-head-top">
+              <div class="sem-head-pills">
+                <span class="sem-num-pill">SEM 01</span>
+                <span class="sem-status-pill sem-status--completed"><i class="sem-status-dot" aria-hidden="true"></i>Completed</span>
+              </div>
+              <button type="button" class="sem-expand-arrow" aria-expanded="false" aria-label="Expand Semester 01: Foundations">
+                <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+                  <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="sem-head-meta">
+              <span class="sem-head-thumb" aria-hidden="true">
+                <img src="secret-pathways-assets/syllabus/sem-01-foundations.webp" alt="" width="600" height="800" decoding="async">
+              </span>
+              <div class="sem-head-copy">
+                <span class="sem-domain-tag">01 // 24 Credits</span>
+                <h4 class="sem-domain-title">Foundations</h4>
+                <span class="sem-date">Jul 2026 → Dec 2026</span>
+              </div>
+            </div>
+          </div>
+          <div class="sem-slim-rail" aria-hidden="true">
+            <span class="sem-num-pill">01/08</span>
+            <div class="sem-slim-title-wrap">
+              <span class="sem-slim-eyebrow">24 Credits</span>
+              <span class="sem-slim-title">Foundations</span>
+            </div>
+            <span class="sem-expand-arrow">
+              <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+                <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="sem-expand-panel">
+            <div class="sem-expand-clip">
+              <div class="sem-inner">
+                <p class="sem-desc">First-principles engineering math, C problem solving, computational physics, and early AI &amp; cybersecurity orientation.</p>
+                <ul class="sem-checklist" aria-label="Semester 01 subjects">
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Engineering Mathematics</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Programming for Problem Solving</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Physics for Computational Tech</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Cybersecurity Fundamentals</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Foundation &amp; Application of AI</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Design Thinking</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">English Communication I</span></li>
+                </ul>
+              </div>
+              <div class="sem-card-meta">
+                <span>Jul 2026 → Dec 2026 · 24 Credits</span>
+                <span>7 Subjects · 01 / 08</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Semester 02 -->
+        <article class="sem-card" data-rv="up" data-sem-idx="1" data-sem-status="progress" aria-label="Semester 02: Python and DSA">
+          <div class="sem-thumb" aria-hidden="true">
+            <img class="sem-thumb-img" src="secret-pathways-assets/syllabus/sem-02-python-dsa.webp" alt="" width="600" height="800" loading="lazy" decoding="async" fetchpriority="low">
+          </div>
+          <div class="sem-head">
+            <div class="sem-head-top">
+              <div class="sem-head-pills">
+                <span class="sem-num-pill">SEM 02</span>
+                <span class="sem-status-pill sem-status--progress"><i class="sem-status-dot" aria-hidden="true"></i>In Progress</span>
+              </div>
+              <button type="button" class="sem-expand-arrow" aria-expanded="false" aria-label="Expand Semester 02: Python and DSA">
+                <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+                  <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="sem-head-meta">
+              <span class="sem-head-thumb" aria-hidden="true">
+                <img src="secret-pathways-assets/syllabus/sem-02-python-dsa.webp" alt="" width="600" height="800" decoding="async">
+              </span>
+              <div class="sem-head-copy">
+                <span class="sem-domain-tag">02 // 25 Credits</span>
+                <h4 class="sem-domain-title">Python &amp; DSA</h4>
+                <span class="sem-date">Jan 2027 → Jun 2027</span>
+              </div>
+            </div>
+          </div>
+          <div class="sem-slim-rail" aria-hidden="true">
+            <span class="sem-num-pill">02/08</span>
+            <div class="sem-slim-title-wrap">
+              <span class="sem-slim-eyebrow">25 Credits</span>
+              <span class="sem-slim-title">Python &amp; DSA</span>
+            </div>
+            <span class="sem-expand-arrow">
+              <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+                <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="sem-expand-panel">
+            <div class="sem-expand-clip">
+              <div class="sem-inner">
+                <p class="sem-desc">Algorithmic problem solving in Python, linear algebra &amp; vector calculus, core data structures, and network security.</p>
+                <ul class="sem-checklist" aria-label="Semester 02 subjects">
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Linear Algebra &amp; Vector Calculus</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Programming In Python</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Computer Ecosystem</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Data Structures &amp; Algorithms I</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Network Security</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">English Communication II</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Universal Human Values</span></li>
+                </ul>
+              </div>
+              <div class="sem-card-meta">
+                <span>Jan 2027 → Jun 2027 · 25 Credits</span>
+                <span>7 Subjects · 02 / 08</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Semester 03 -->
+        <article class="sem-card" data-rv="up" data-sem-idx="2" data-sem-status="upcoming" aria-label="Semester 03: Systems and Networks">
+          <div class="sem-thumb" aria-hidden="true">
+            <img class="sem-thumb-img" src="secret-pathways-assets/syllabus/sem-03-systems-networks.webp" alt="" width="600" height="800" loading="lazy" decoding="async" fetchpriority="low">
+          </div>
+          <div class="sem-head">
+            <div class="sem-head-top">
+              <div class="sem-head-pills">
+                <span class="sem-num-pill">SEM 03</span>
+                <span class="sem-status-pill sem-status--upcoming"><i class="sem-status-dot" aria-hidden="true"></i>Upcoming</span>
+              </div>
+              <button type="button" class="sem-expand-arrow" aria-expanded="false" aria-label="Expand Semester 03: Systems and Networks">
+                <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+                  <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="sem-head-meta">
+              <span class="sem-head-thumb" aria-hidden="true">
+                <img src="secret-pathways-assets/syllabus/sem-03-systems-networks.webp" alt="" width="600" height="800" decoding="async">
+              </span>
+              <div class="sem-head-copy">
+                <span class="sem-domain-tag">03 // 23 Credits</span>
+                <h4 class="sem-domain-title">Systems &amp; Networks</h4>
+                <span class="sem-date">Jul 2027 → Dec 2027</span>
+              </div>
+            </div>
+          </div>
+          <div class="sem-slim-rail" aria-hidden="true">
+            <span class="sem-num-pill">03/08</span>
+            <div class="sem-slim-title-wrap">
+              <span class="sem-slim-eyebrow">23 Credits</span>
+              <span class="sem-slim-title">Systems &amp; Networks</span>
+            </div>
+            <span class="sem-expand-arrow">
+              <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+                <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="sem-expand-panel">
+            <div class="sem-expand-clip">
+              <div class="sem-inner">
+                <p class="sem-desc">Core computer science infrastructure spanning operating systems, databases, networks, architecture, and cloud security.</p>
+                <ul class="sem-checklist" aria-label="Semester 03 subjects">
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">System Design</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Computer Organization &amp; Arch</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Database Management System</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Computer Networks</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Operating System</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Software Engineering</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Cloud Security</span></li>
+                </ul>
+              </div>
+              <div class="sem-card-meta">
+                <span>Jul 2027 → Dec 2027 · 23 Credits</span>
+                <span>7 Subjects · 03 / 08</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Semester 04 -->
+        <article class="sem-card" data-rv="up" data-sem-idx="3" data-sem-status="upcoming" aria-label="Semester 04: Full Stack and OOP">
+          <div class="sem-thumb" aria-hidden="true">
+            <img class="sem-thumb-img" src="secret-pathways-assets/syllabus/sem-04-fullstack-oop.webp" alt="" width="600" height="800" loading="lazy" decoding="async" fetchpriority="low">
+          </div>
+          <div class="sem-head">
+            <div class="sem-head-top">
+              <div class="sem-head-pills">
+                <span class="sem-num-pill">SEM 04</span>
+                <span class="sem-status-pill sem-status--upcoming"><i class="sem-status-dot" aria-hidden="true"></i>Upcoming</span>
+              </div>
+              <button type="button" class="sem-expand-arrow" aria-expanded="false" aria-label="Expand Semester 04: Full Stack and OOP">
+                <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+                  <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="sem-head-meta">
+              <span class="sem-head-thumb" aria-hidden="true">
+                <img src="secret-pathways-assets/syllabus/sem-04-fullstack-oop.webp" alt="" width="600" height="800" decoding="async">
+              </span>
+              <div class="sem-head-copy">
+                <span class="sem-domain-tag">04 // 23 Credits</span>
+                <h4 class="sem-domain-title">Full Stack &amp; OOP</h4>
+                <span class="sem-date">Jan 2028 → Jun 2028</span>
+              </div>
+            </div>
+          </div>
+          <div class="sem-slim-rail" aria-hidden="true">
+            <span class="sem-num-pill">04/08</span>
+            <div class="sem-slim-title-wrap">
+              <span class="sem-slim-eyebrow">23 Credits</span>
+              <span class="sem-slim-title">Full Stack &amp; OOP</span>
+            </div>
+            <span class="sem-expand-arrow">
+              <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+                <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="sem-expand-panel">
+            <div class="sem-expand-clip">
+              <div class="sem-inner">
+                <p class="sem-desc">Object-oriented design patterns, advanced graph &amp; dynamic programming algorithms, full-stack web apps, and image processing.</p>
+                <ul class="sem-checklist" aria-label="Semester 04 subjects">
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Object-Oriented Programming</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Algorithms &amp; Data Structures II</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Full Stack Development</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Digital Image Processing</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Soft Skills &amp; Aptitude</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Project Based Learning IV</span></li>
+                </ul>
+              </div>
+              <div class="sem-card-meta">
+                <span>Jan 2028 → Jun 2028 · 23 Credits</span>
+                <span>6 Subjects · 04 / 08</span>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
 
-      <!-- Semester 2 -->
-      <div class="sem-card">
-        <div class="sem-header">
-          <span class="sem-num">Semester 02</span>
-          <span class="sem-credits">25 Credits</span>
-        </div>
-        <div class="sem-title">Python &amp; DSA</div>
-        <span class="sem-date">Jan 2027 → Jun 2027</span>
-        <ul class="sem-subjects">
-          <li>Linear Algebra &amp; Vector Calculus</li>
-          <li>Programming In Python</li>
-          <li>Computer Ecosystem</li>
-          <li>Data Structures &amp; Algorithms I</li>
-          <li>Network Security</li>
-          <li>English Communication II</li>
-          <li>Universal Human Values</li>
-        </ul>
-      </div>
+      <!-- Row 2: Semesters 05 - 08 -->
+      <div class="roadmap-row" data-roadmap-row="1">
+        <!-- Semester 05 -->
+        <article class="sem-card" data-rv="up" data-sem-idx="4" data-sem-status="upcoming" aria-label="Semester 05: ML and GenAI Intro">
+          <div class="sem-thumb" aria-hidden="true">
+            <img class="sem-thumb-img" src="secret-pathways-assets/syllabus/sem-05-ml-genai.webp" alt="" width="600" height="800" loading="lazy" decoding="async" fetchpriority="low">
+          </div>
+          <div class="sem-head">
+            <div class="sem-head-top">
+              <div class="sem-head-pills">
+                <span class="sem-num-pill">SEM 05</span>
+                <span class="sem-status-pill sem-status--upcoming"><i class="sem-status-dot" aria-hidden="true"></i>Upcoming</span>
+              </div>
+              <button type="button" class="sem-expand-arrow" aria-expanded="false" aria-label="Expand Semester 05: ML and GenAI Intro">
+                <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+                  <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="sem-head-meta">
+              <span class="sem-head-thumb" aria-hidden="true">
+                <img src="secret-pathways-assets/syllabus/sem-05-ml-genai.webp" alt="" width="600" height="800" decoding="async">
+              </span>
+              <div class="sem-head-copy">
+                <span class="sem-domain-tag">05 // 24 Credits</span>
+                <h4 class="sem-domain-title">ML &amp; GenAI Intro</h4>
+                <span class="sem-date">Jul 2028 → Dec 2028</span>
+              </div>
+            </div>
+          </div>
+          <div class="sem-slim-rail" aria-hidden="true">
+            <span class="sem-num-pill">05/08</span>
+            <div class="sem-slim-title-wrap">
+              <span class="sem-slim-eyebrow">24 Credits</span>
+              <span class="sem-slim-title">ML &amp; GenAI Intro</span>
+            </div>
+            <span class="sem-expand-arrow">
+              <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+                <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="sem-expand-panel">
+            <div class="sem-expand-clip">
+              <div class="sem-inner">
+                <p class="sem-desc">Transition into specialized AI/ML with supervised learning, NLP pipelines, generative AI foundations, and compiler design.</p>
+                <ul class="sem-checklist" aria-label="Semester 05 subjects">
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Machine Learning Fundamentals</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Introduction to Generative AI</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Natural Language Processing</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">AI for Cyber Threat Intelligence</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Compiler Design</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Project Based Learning V</span></li>
+                </ul>
+              </div>
+              <div class="sem-card-meta">
+                <span>Jul 2028 → Dec 2028 · 24 Credits</span>
+                <span>6 Subjects · 05 / 08</span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-      <!-- Semester 3 -->
-      <div class="sem-card">
-        <div class="sem-header">
-          <span class="sem-num">Semester 03</span>
-          <span class="sem-credits">23 Credits</span>
-        </div>
-        <div class="sem-title">Systems &amp; Networks</div>
-        <span class="sem-date">Jul 2027 → Dec 2027</span>
-        <ul class="sem-subjects">
-          <li>System Design</li>
-          <li>Computer Organization &amp; Arch</li>
-          <li>Database Management System</li>
-          <li>Computer Networks</li>
-          <li>Operating System</li>
-          <li>Software Engineering</li>
-          <li>Cloud Security</li>
-        </ul>
-      </div>
+        <!-- Semester 06 -->
+        <article class="sem-card" data-rv="up" data-sem-idx="5" data-sem-status="upcoming" aria-label="Semester 06: Deep Learning and GANs">
+          <div class="sem-thumb" aria-hidden="true">
+            <img class="sem-thumb-img" src="secret-pathways-assets/syllabus/sem-06-deep-learning.webp" alt="" width="600" height="800" loading="lazy" decoding="async" fetchpriority="low">
+          </div>
+          <div class="sem-head">
+            <div class="sem-head-top">
+              <div class="sem-head-pills">
+                <span class="sem-num-pill">SEM 06</span>
+                <span class="sem-status-pill sem-status--upcoming"><i class="sem-status-dot" aria-hidden="true"></i>Upcoming</span>
+              </div>
+              <button type="button" class="sem-expand-arrow" aria-expanded="false" aria-label="Expand Semester 06: Deep Learning and GANs">
+                <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+                  <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="sem-head-meta">
+              <span class="sem-head-thumb" aria-hidden="true">
+                <img src="secret-pathways-assets/syllabus/sem-06-deep-learning.webp" alt="" width="600" height="800" decoding="async">
+              </span>
+              <div class="sem-head-copy">
+                <span class="sem-domain-tag">06 // 22 Credits</span>
+                <h4 class="sem-domain-title">Deep Learning &amp; GANs</h4>
+                <span class="sem-date">Jan 2029 → Jun 2029</span>
+              </div>
+            </div>
+          </div>
+          <div class="sem-slim-rail" aria-hidden="true">
+            <span class="sem-num-pill">06/08</span>
+            <div class="sem-slim-title-wrap">
+              <span class="sem-slim-eyebrow">22 Credits</span>
+              <span class="sem-slim-title">Deep Learning &amp; GANs</span>
+            </div>
+            <span class="sem-expand-arrow">
+              <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+                <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="sem-expand-panel">
+            <div class="sem-expand-clip">
+              <div class="sem-inner">
+                <p class="sem-desc">Deep neural architectures, adversarial synthesis, reinforcement learning, healthcare AI security, and distributed compute.</p>
+                <ul class="sem-checklist" aria-label="Semester 06 subjects">
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Deep Learning</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Generative Adversarial Networks</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Reinforcement Learning</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">AI in Healthcare Security</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Distributed System Architecture</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Project Based Learning VI</span></li>
+                </ul>
+              </div>
+              <div class="sem-card-meta">
+                <span>Jan 2029 → Jun 2029 · 22 Credits</span>
+                <span>6 Subjects · 06 / 08</span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-      <!-- Semester 4 -->
-      <div class="sem-card">
-        <div class="sem-header">
-          <span class="sem-num">Semester 04</span>
-          <span class="sem-credits">23 Credits</span>
-        </div>
-        <div class="sem-title">Full Stack &amp; OOP</div>
-        <span class="sem-date">Jan 2028 → Jun 2028</span>
-        <ul class="sem-subjects">
-          <li>Object-Oriented Programming</li>
-          <li>Algorithms &amp; Data Structures II</li>
-          <li>Full Stack Development</li>
-          <li>Digital Image Processing</li>
-          <li>Soft Skills &amp; Aptitude</li>
-          <li>Project Based Learning IV</li>
-        </ul>
-      </div>
+        <!-- Semester 07 -->
+        <article class="sem-card" data-rv="up" data-sem-idx="6" data-sem-status="upcoming" aria-label="Semester 07: Advanced AI and Training">
+          <div class="sem-thumb" aria-hidden="true">
+            <img class="sem-thumb-img" src="secret-pathways-assets/syllabus/sem-07-advanced-ai.webp" alt="" width="600" height="800" loading="lazy" decoding="async" fetchpriority="low">
+          </div>
+          <div class="sem-head">
+            <div class="sem-head-top">
+              <div class="sem-head-pills">
+                <span class="sem-num-pill">SEM 07</span>
+                <span class="sem-status-pill sem-status--upcoming"><i class="sem-status-dot" aria-hidden="true"></i>Upcoming</span>
+              </div>
+              <button type="button" class="sem-expand-arrow" aria-expanded="false" aria-label="Expand Semester 07: Advanced AI and Training">
+                <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+                  <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="sem-head-meta">
+              <span class="sem-head-thumb" aria-hidden="true">
+                <img src="secret-pathways-assets/syllabus/sem-07-advanced-ai.webp" alt="" width="600" height="800" decoding="async">
+              </span>
+              <div class="sem-head-copy">
+                <span class="sem-domain-tag">07 // 16 Credits</span>
+                <h4 class="sem-domain-title">Advanced AI &amp; Training</h4>
+                <span class="sem-date">Jul 2029 → Dec 2029</span>
+              </div>
+            </div>
+          </div>
+          <div class="sem-slim-rail" aria-hidden="true">
+            <span class="sem-num-pill">07/08</span>
+            <div class="sem-slim-title-wrap">
+              <span class="sem-slim-eyebrow">16 Credits</span>
+              <span class="sem-slim-title">Advanced AI &amp; Training</span>
+            </div>
+            <span class="sem-expand-arrow">
+              <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+                <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="sem-expand-panel">
+            <div class="sem-expand-clip">
+              <div class="sem-inner">
+                <p class="sem-desc">Frontier generative AI systems, responsible computing ethics, specialized electives, and hands-on industrial internship training.</p>
+                <ul class="sem-checklist" aria-label="Semester 07 subjects">
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Advanced Topics in Generative AI</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Ethical AI &amp; Responsible Computing</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Elective Specialization I</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Industrial Internship &amp; Training</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Project Based Learning VII</span></li>
+                </ul>
+              </div>
+              <div class="sem-card-meta">
+                <span>Jul 2029 → Dec 2029 · 16 Credits</span>
+                <span>5 Subjects · 07 / 08</span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-      <!-- Semester 5 -->
-      <div class="sem-card">
-        <div class="sem-header">
-          <span class="sem-num">Semester 05</span>
-          <span class="sem-credits">24 Credits</span>
-        </div>
-        <div class="sem-title">ML &amp; GenAI Intro</div>
-        <span class="sem-date">Jul 2028 → Dec 2028</span>
-        <ul class="sem-subjects">
-          <li>Machine Learning Fundamentals</li>
-          <li>Introduction to Generative AI</li>
-          <li>Natural Language Processing</li>
-          <li>AI for Cyber Threat Intelligence</li>
-          <li>Compiler Design</li>
-          <li>Project Based Learning V</li>
-        </ul>
-      </div>
-
-      <!-- Semester 6 -->
-      <div class="sem-card">
-        <div class="sem-header">
-          <span class="sem-num">Semester 06</span>
-          <span class="sem-credits">22 Credits</span>
-        </div>
-        <div class="sem-title">Deep Learning &amp; GANs</div>
-        <span class="sem-date">Jan 2029 → Jun 2029</span>
-        <ul class="sem-subjects">
-          <li>Deep Learning</li>
-          <li>Generative Adversarial Networks</li>
-          <li>Reinforcement Learning</li>
-          <li>AI in Healthcare Security</li>
-          <li>Distributed System Architecture</li>
-          <li>Project Based Learning VI</li>
-        </ul>
-      </div>
-
-      <!-- Semester 7 -->
-      <div class="sem-card">
-        <div class="sem-header">
-          <span class="sem-num">Semester 07</span>
-          <span class="sem-credits">16 Credits</span>
-        </div>
-        <div class="sem-title">Advanced AI &amp; Training</div>
-        <span class="sem-date">Jul 2029 → Dec 2029</span>
-        <ul class="sem-subjects">
-          <li>Advanced Topics in Generative AI</li>
-          <li>Ethical AI &amp; Responsible Computing</li>
-          <li>Elective Specialization I</li>
-          <li>Industrial Internship &amp; Training</li>
-          <li>Project Based Learning VII</li>
-        </ul>
-      </div>
-
-      <!-- Semester 8 -->
-      <div class="sem-card">
-        <div class="sem-header">
-          <span class="sem-num">Semester 08</span>
-          <span class="sem-credits">13 Credits</span>
-        </div>
-        <div class="sem-title">Industry &amp; Graduation</div>
-        <span class="sem-date">Jan 2030 → Jun 2030</span>
-        <ul class="sem-subjects">
-          <li>Advanced Elective II</li>
-          <li>Seminar on Trends in GenAI</li>
-          <li>Industry Collaboration Capstone</li>
-          <li>Project Based Learning VIII</li>
-          <li>Total: 170 Credits Completed</li>
-        </ul>
+        <!-- Semester 08 -->
+        <article class="sem-card" data-rv="up" data-sem-idx="7" data-sem-status="upcoming" aria-label="Semester 08: Industry and Graduation">
+          <div class="sem-thumb" aria-hidden="true">
+            <img class="sem-thumb-img" src="secret-pathways-assets/syllabus/sem-08-graduation.webp" alt="" width="600" height="800" loading="lazy" decoding="async" fetchpriority="low">
+          </div>
+          <div class="sem-head">
+            <div class="sem-head-top">
+              <div class="sem-head-pills">
+                <span class="sem-num-pill">SEM 08</span>
+                <span class="sem-status-pill sem-status--upcoming"><i class="sem-status-dot" aria-hidden="true"></i>Upcoming</span>
+              </div>
+              <button type="button" class="sem-expand-arrow" aria-expanded="false" aria-label="Expand Semester 08: Industry and Graduation">
+                <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+                  <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="sem-head-meta">
+              <span class="sem-head-thumb" aria-hidden="true">
+                <img src="secret-pathways-assets/syllabus/sem-08-graduation.webp" alt="" width="600" height="800" decoding="async">
+              </span>
+              <div class="sem-head-copy">
+                <span class="sem-domain-tag">08 // 13 Credits</span>
+                <h4 class="sem-domain-title">Industry &amp; Graduation</h4>
+                <span class="sem-date">Jan 2030 → Jun 2030</span>
+              </div>
+            </div>
+          </div>
+          <div class="sem-slim-rail" aria-hidden="true">
+            <span class="sem-num-pill">08/08</span>
+            <div class="sem-slim-title-wrap">
+              <span class="sem-slim-eyebrow">13 Credits</span>
+              <span class="sem-slim-title">Industry &amp; Graduation</span>
+            </div>
+            <span class="sem-expand-arrow">
+              <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true">
+                <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="sem-expand-panel">
+            <div class="sem-expand-clip">
+              <div class="sem-inner">
+                <p class="sem-desc">Final-semester industry collaboration capstone, GenAI research seminar, and completion of the 170-credit B.Tech honors track.</p>
+                <ul class="sem-checklist" aria-label="Semester 08 subjects">
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Advanced Elective II</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Seminar on Trends in GenAI</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Industry Collaboration Capstone</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Project Based Learning VIII</span></li>
+                  <li><span class="sem-check-box" aria-hidden="true"></span><span class="sem-subject-name">Total: 170 Credits Completed</span></li>
+                </ul>
+              </div>
+              <div class="sem-card-meta">
+                <span>Jan 2030 → Jun 2030 · 13 Credits</span>
+                <span>5 Subjects · 08 / 08</span>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </div>
@@ -6887,6 +7865,186 @@ function wireSkillsetStrip() {
   else if (mobileQuery.addListener) mobileQuery.addListener(onBpChange);
 }
 
+/* ============================================================
+   Chapter I: 8-Semester Syllabus 2x4 Expanding Strips & Mobile Accordion
+   Pure hover-to-expand per 4-panel row on desktop (returns to compact on leave);
+   tap-to-expand single-open accordion across all 8 semesters on mobile/touch.
+============================================================ */
+function wireRoadmapStrips() {
+  const stripsEl = document.getElementById('roadmapStrips');
+  if (!stripsEl) return;
+  const rows = Array.from(stripsEl.querySelectorAll('.roadmap-row'));
+  const cards = Array.from(stripsEl.querySelectorAll('.sem-card'));
+  if (!rows.length || !cards.length) return;
+
+  const mobileQuery = window.matchMedia('(max-width: 960px)');
+  const coarseQuery = window.matchMedia('(hover: none), (pointer: coarse)');
+  let activeIdx = -1;
+  let lastTouchTs = 0;
+  let lastInputKeyboard = false;
+  let boundsTimer = 0;
+
+  const isMobile = () => mobileQuery.matches;
+  const isTouchMode = () => isMobile() || coarseQuery.matches || (performance.now() - lastTouchTs < 800);
+
+  function syncBoundsSoon() {
+    if (!isMobile()) return;
+    measure();
+    if (SCROLL_PARTICLES) {
+      SCROLL_PARTICLES.syncBounds();
+      SCROLL_PARTICLES.apply(true);
+    }
+    clearTimeout(boundsTimer);
+    boundsTimer = setTimeout(() => {
+      measure();
+      if (SCROLL_PARTICLES) {
+        SCROLL_PARTICLES.syncBounds();
+        SCROLL_PARTICLES.apply(true);
+      }
+    }, 460);
+  }
+
+  function setActive(nextIdx, fromMobileToggle) {
+    if (nextIdx === activeIdx) return;
+    activeIdx = nextIdx;
+    const mobile = isMobile();
+    const activeCard = activeIdx >= 0 ? cards[activeIdx] : null;
+    const activeRow = activeCard ? activeCard.closest('.roadmap-row') : null;
+
+    rows.forEach(row => {
+      row.classList.toggle('has-active', !mobile && row === activeRow);
+    });
+
+    cards.forEach((card, i) => {
+      const expanded = i === activeIdx;
+      const sameRow = activeRow && card.closest('.roadmap-row') === activeRow;
+      const slim = !mobile && Boolean(activeRow) && sameRow && !expanded;
+      card.classList.toggle('is-expanded', expanded);
+      card.classList.toggle('is-slim', slim);
+      const btn = card.querySelector('.sem-expand-arrow');
+      if (btn) btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    });
+
+    if (fromMobileToggle) syncBoundsSoon();
+  }
+
+  addEventListener('keydown', e => {
+    if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') lastInputKeyboard = true;
+    if (e.key === 'Escape' && activeIdx >= 0) {
+      setActive(-1, isMobile());
+    }
+  }, { passive: true });
+
+  let outsideTouchStart = null;
+
+  addEventListener('pointerdown', e => {
+    lastInputKeyboard = false;
+    if (e.pointerType === 'touch') {
+      lastTouchTs = performance.now();
+      outsideTouchStart = (!isMobile() && activeIdx >= 0 && e.target && !stripsEl.contains(e.target))
+        ? { x: e.clientX, y: e.clientY }
+        : null;
+    } else {
+      outsideTouchStart = null;
+    }
+  }, { passive: true });
+
+  addEventListener('pointerup', e => {
+    if (e.pointerType === 'touch' && outsideTouchStart) {
+      const moved = Math.hypot(e.clientX - outsideTouchStart.x, e.clientY - outsideTouchStart.y);
+      outsideTouchStart = null;
+      if (moved < 12 && !isMobile() && activeIdx >= 0 && e.target && !stripsEl.contains(e.target)) {
+        setActive(-1, false);
+      }
+    }
+  }, { passive: true });
+
+  stripsEl.addEventListener('touchstart', () => {
+    lastTouchTs = performance.now();
+  }, { passive: true });
+
+  // Desktop: pure hover-to-expand per row and return to compact state when leaving row/strip
+  rows.forEach(row => {
+    row.addEventListener('pointerover', e => {
+      if (e.pointerType === 'touch' || isTouchMode()) return;
+      const card = e.target && e.target.closest ? e.target.closest('.sem-card') : null;
+      if (!card || !row.contains(card)) return;
+      const idx = cards.indexOf(card);
+      if (idx >= 0) setActive(idx, false);
+    });
+
+    row.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch' || isTouchMode()) return;
+      const activeCard = activeIdx >= 0 ? cards[activeIdx] : null;
+      if (activeCard && row.contains(activeCard)) {
+        setActive(-1, false);
+      }
+    });
+
+    row.addEventListener('mouseleave', () => {
+      if (isTouchMode()) return;
+      const activeCard = activeIdx >= 0 ? cards[activeIdx] : null;
+      if (activeCard && row.contains(activeCard)) {
+        setActive(-1, false);
+      }
+    });
+  });
+
+  // Mobile (<= 960px) & touch devices: tap to expand/collapse one semester at a time
+  stripsEl.addEventListener('click', e => {
+    if (!isTouchMode()) return;
+    const card = e.target && e.target.closest ? e.target.closest('.sem-card') : null;
+    if (!card || !stripsEl.contains(card)) return;
+    const idx = cards.indexOf(card);
+    if (idx < 0) return;
+    setActive(activeIdx === idx ? -1 : idx, true);
+  });
+
+  // Keyboard accessibility
+  stripsEl.addEventListener('focusin', e => {
+    if (!lastInputKeyboard) return;
+    const card = e.target && e.target.closest ? e.target.closest('.sem-card') : null;
+    if (!card || !stripsEl.contains(card)) return;
+    const idx = cards.indexOf(card);
+    if (idx >= 0) setActive(idx, isMobile());
+  });
+
+  stripsEl.addEventListener('focusout', e => {
+    if (isTouchMode()) return;
+    const next = e.relatedTarget;
+    if (!next || !stripsEl.contains(next)) {
+      setActive(-1, false);
+    }
+  });
+
+  cards.forEach((card, idx) => {
+    const btn = card.querySelector('.sem-expand-arrow');
+    if (!btn) return;
+    btn.addEventListener('click', e => {
+      if (!isTouchMode()) {
+        if (lastInputKeyboard) {
+          e.stopPropagation();
+          setActive(activeIdx === idx ? -1 : idx, false);
+        }
+        return;
+      }
+      e.stopPropagation();
+      setActive(activeIdx === idx ? -1 : idx, true);
+    });
+  });
+
+  const onBpChange = () => {
+    setActive(-1, false);
+    measure();
+    if (SCROLL_PARTICLES) {
+      SCROLL_PARTICLES.syncBounds();
+      SCROLL_PARTICLES.apply(true);
+    }
+  };
+  if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', onBpChange);
+  else if (mobileQuery.addListener) mobileQuery.addListener(onBpChange);
+}
+
 function buildLights() {
   scene.add(new THREE.HemisphereLight(0x53838f, 0x060a08, .13));
 
@@ -7279,7 +8437,7 @@ function wireScrollParticles() {
     '#gate .gate-stats > div',
     '#gate .edu-grid .edu-card',
     '#gate .roadmap-head',
-    '#gate .roadmap-grid .sem-card',
+    '#gate .roadmap-strips .sem-card',
     '#pathways .sec-head',
     '#pathways .cur-head h2, #pathways .cur-head p',
     '#pathways #cards .card',
@@ -9986,6 +11144,8 @@ function start() {
   queue();
   /* Wire 6-panel expanding skillset strip (desktop hover) & accordion (mobile tap) */
   wireSkillsetStrip();
+  /* Wire 2x4 expanding semester syllabus strips (desktop hover) & accordion (mobile tap) */
+  wireRoadmapStrips();
   window.__kage = window.__secret = {
     RIG: RIG, WORLD: WORLD, WORD: WORD, CAM: CAM, POST: POST,
     renderer: renderer, scene: scene, camera: camera, anchors: () => anchors,
