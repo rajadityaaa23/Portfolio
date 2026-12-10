@@ -684,8 +684,8 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   display:flex;
   flex-direction:row;
   align-items:stretch;
-  gap:clamp(10px,1.1vw,16px);
-  height:456px;
+  gap:clamp(7px,0.78vw,12px);
+  height:476px;
   position:relative;
 }
 .roadmap-row .sem-card{
@@ -700,7 +700,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   border-radius:16px;
   background:linear-gradient(165deg, rgba(13,18,26,0.93), rgba(7,10,14,0.96));
   border:1px solid rgba(223,231,224,0.12);
-  padding:20px clamp(12px,1.25vw,18px);
+  padding:16px clamp(8px,0.9vw,14px);
   box-shadow:0 16px 38px rgba(0,0,0,0.46);
   overflow:hidden;
   cursor:default;
@@ -735,9 +735,9 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 .sem-thumb{
   position:absolute;
-  top:54px;
-  left:6px;
-  right:6px;
+  top:72px;
+  left:4px;
+  right:4px;
   bottom:136px;
   z-index:1;
   display:flex;
@@ -776,8 +776,8 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   opacity:0.65;
 }
 .sem-card.is-expanded{
-  flex:4.4 1 0%;
-  padding:22px 26px;
+  flex:6.4 1 0%;
+  padding:22px 24px;
   border-color:rgba(224,35,28,0.52);
   background:linear-gradient(155deg, rgba(16,22,30,0.97), rgba(7,10,14,0.98));
   box-shadow:0 24px 56px rgba(0,0,0,0.68), 0 0 28px rgba(224,35,28,0.16);
@@ -787,8 +787,8 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   opacity:1;
 }
 .sem-card.is-slim{
-  flex:0.55 1 0%;
-  padding:20px 10px;
+  flex:0.54 1 0%;
+  padding:18px 4px;
   border-color:rgba(223,231,224,0.08);
   background:rgba(8,12,17,0.86);
   box-shadow:0 10px 26px rgba(0,0,0,0.36);
@@ -814,27 +814,31 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   transition:opacity .22s var(--ease-out), border-color .3s var(--ease-out), padding-bottom .3s var(--ease-out);
 }
 .sem-head-top{
+  position:relative;
   display:flex;
-  align-items:center;
+  align-items:flex-start;
   justify-content:space-between;
   gap:4px;
   flex-shrink:0;
 }
 .sem-head-pills{
   display:flex;
-  align-items:center;
-  gap:4px;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:5px;
+  width:100%;
   min-width:0;
 }
 .sem-num-pill{
   font-family:inherit;
-  font-size:clamp(8px,0.65vw,9.5px);
+  font-size:clamp(8px,0.62vw,9.5px);
   font-weight:700;
   color:var(--bone);
   background:rgba(224,35,28,0.16);
   border:1px solid rgba(224,35,28,0.4);
   border-radius:999px;
-  padding:3px clamp(6px,0.55vw,9px);
+  padding:2.5px clamp(6px,0.5vw,8px);
+  margin-right:26px;
   letter-spacing:.08em;
   text-transform:uppercase;
   flex-shrink:0;
@@ -845,18 +849,25 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   display:inline-flex;
   align-items:center;
   gap:4px;
-  font-size:clamp(7.5px,0.62vw,9px);
+  font-size:clamp(7.2px,0.56vw,8.8px);
   font-weight:600;
-  letter-spacing:.05em;
+  letter-spacing:.04em;
   text-transform:uppercase;
-  padding:3px clamp(5px,0.52vw,8px);
+  padding:2.5px clamp(5px,0.45vw,7px);
   border-radius:999px;
   white-space:nowrap;
   flex-shrink:0;
 }
+.sem-card.is-slim .sem-num-pill{
+  font-size:clamp(7.5px,0.56vw,9px);
+  padding:2.5px clamp(4px,0.38vw,7px);
+  margin-right:0;
+  letter-spacing:.04em;
+}
 .sem-card.is-expanded .sem-num-pill{
   font-size:10px;
   padding:4px 10px;
+  margin-right:0;
   letter-spacing:.11em;
 }
 .sem-card.is-expanded .sem-status-pill{
@@ -901,8 +912,8 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  width:24px;
-  height:24px;
+  width:22px;
+  height:22px;
   border-radius:999px;
   border:1px solid rgba(223,231,224,0.16);
   background:rgba(223,231,224,0.04);
@@ -910,6 +921,11 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   flex-shrink:0;
   padding:0;
   transition:transform .35s var(--ease-out), border-color .3s var(--ease-out), background .3s var(--ease-out), color .3s var(--ease-out);
+}
+.sem-head-top .sem-expand-arrow{
+  position:absolute;
+  top:0;
+  right:0;
 }
 .sem-expand-arrow:focus-visible{
   outline:2px solid #ff7a59;
@@ -920,6 +936,9 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   height:28px;
   transform:rotate(90deg);
 }
+.sem-card.is-expanded .sem-head-top .sem-expand-arrow{
+  position:static;
+}
 .sem-card:hover .sem-expand-arrow,
 .sem-card.is-expanded .sem-expand-arrow{
   border-color:rgba(224,35,28,0.52);
@@ -928,11 +947,11 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 .sem-head-meta{
   min-width:0;
-  min-height:clamp(88px,7.6vw,98px);
+  min-height:clamp(90px,7.6vw,100px);
   display:flex;
   align-items:stretch;
   margin-top:auto;
-  padding-top:14px;
+  padding-top:12px;
   border-top:1px solid rgba(223,231,224,0.09);
 }
 .sem-head-thumb{
@@ -963,34 +982,35 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 .sem-domain-tag{
   display:block;
-  font-size:clamp(9px,0.72vw,10px);
+  font-size:clamp(8px,0.62vw,9.5px);
   font-weight:600;
-  letter-spacing:clamp(1px,0.13vw,1.8px);
+  letter-spacing:clamp(0.4px,0.08vw,1.4px);
   text-transform:uppercase;
   color:var(--vermilion);
-  margin-bottom:5px;
+  margin-bottom:4px;
 }
 .sem-card.is-expanded .sem-domain-tag{
   font-size:10px;
   letter-spacing:.18em;
+  margin-bottom:5px;
 }
 .sem-domain-title{
   margin:0;
-  font-size:clamp(14.5px,1.18vw,19px);
+  font-size:clamp(11px,0.96vw,15.5px);
   font-weight:500;
   letter-spacing:.01em;
   color:var(--bone);
-  line-height:1.22;
+  line-height:1.2;
   transition:font-size .35s var(--ease-out), color .3s var(--ease-out);
 }
 .sem-date{
   display:block;
   margin-top:auto;
   padding-top:6px;
-  font-size:11px;
+  font-size:clamp(9px,0.68vw,10.5px);
   color:#85928a;
   font-family:ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  letter-spacing:.02em;
+  letter-spacing:.01em;
   line-height:1.3;
 }
 .sem-card.is-expanded .sem-date{
@@ -1016,6 +1036,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   flex-direction:row;
   align-items:center;
   gap:6px;
+  width:auto;
 }
 .sem-card.is-expanded .sem-head-meta{
   display:flex;
@@ -1033,17 +1054,17 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   display:block;
 }
 .sem-card.is-expanded .sem-domain-title{
-  font-size:clamp(18px,1.42vw,22px);
+  font-size:clamp(15.5px,1.38vw,22px);
 }
 .sem-card.is-slim .sem-head{
   opacity:0;
   pointer-events:none;
 }
 
-/* Slim Sibling Rail (Desktop when sibling in same row is hovered) */
+/* Slim Sibling Rail (Desktop when sibling in row is hovered) */
 .sem-slim-rail{
   position:absolute;
-  inset:20px 8px;
+  inset:18px 4px;
   z-index:3;
   display:flex;
   flex-direction:column;
@@ -1094,10 +1115,10 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .sem-expand-panel{
   position:absolute;
   top:110px;
-  left:26px;
-  right:26px;
+  left:24px;
+  right:24px;
   bottom:20px;
-  min-width:clamp(420px,46vw,560px);
+  min-width:clamp(380px,42vw,540px);
   z-index:3;
   display:flex;
   flex-direction:column;
@@ -1316,9 +1337,11 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
     flex-direction:row;
     align-items:center;
     gap:6px;
+    width:auto;
   }
   .sem-card .sem-num-pill{
     display:none;
+    margin-right:0;
   }
   .sem-card .sem-status-pill,
   .sem-card.is-expanded .sem-status-pill{
@@ -1340,6 +1363,10 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   .sem-card.is-expanded .sem-expand-arrow{
     width:28px;
     height:28px;
+  }
+  .sem-card .sem-head-top .sem-expand-arrow,
+  .sem-card.is-expanded .sem-head-top .sem-expand-arrow{
+    position:static;
   }
   .sem-card .sem-expand-arrow{
     transform:rotate(135deg);
@@ -3350,7 +3377,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
       <div class="roadmap-badge">170 Total Credits · 8 Semesters</div>
     </div>
     <div class="roadmap-strips" id="roadmapStrips">
-      <!-- Row 1: Semesters 01 - 04 -->
+      <!-- Single Horizontal Row: Semesters 01 - 08 -->
       <div class="roadmap-row" data-roadmap-row="0">
         <!-- Semester 01 -->
         <article class="sem-card" data-rv="up" data-sem-idx="0" data-sem-status="completed" aria-label="Semester 01: Foundations">
@@ -3598,10 +3625,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
             </div>
           </div>
         </article>
-      </div>
 
-      <!-- Row 2: Semesters 05 - 08 -->
-      <div class="roadmap-row" data-roadmap-row="1">
         <!-- Semester 05 -->
         <article class="sem-card" data-rv="up" data-sem-idx="4" data-sem-status="upcoming" aria-label="Semester 05: ML and GenAI Intro">
           <div class="sem-thumb" aria-hidden="true">
@@ -7932,8 +7956,8 @@ function wireSkillsetStrip() {
 }
 
 /* ============================================================
-   Chapter I: 8-Semester Syllabus 2x4 Expanding Strips & Mobile Accordion
-   Pure hover-to-expand per 4-panel row on desktop (returns to compact on leave);
+   Chapter I: 8-Semester Syllabus Single-Row Expanding Strip & Mobile Accordion
+   Pure hover-to-expand on desktop (returns to compact on leave);
    tap-to-expand single-open accordion across all 8 semesters on mobile/touch.
 ============================================================ */
 function wireRoadmapStrips() {
@@ -11259,7 +11283,7 @@ function start() {
   queue();
   /* Wire 6-panel expanding skillset strip (desktop hover) & accordion (mobile tap) */
   wireSkillsetStrip();
-  /* Wire 2x4 expanding semester syllabus strips (desktop hover) & accordion (mobile tap) */
+  /* Wire single-row 8-panel expanding semester syllabus strip (desktop hover) & accordion (mobile tap) */
   wireRoadmapStrips();
   window.__kage = window.__secret = {
     RIG: RIG, WORLD: WORLD, WORD: WORD, CAM: CAM, POST: POST,
