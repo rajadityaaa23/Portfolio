@@ -1112,7 +1112,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   border-radius:16px;
   background:linear-gradient(165deg, rgba(13,18,26,0.93), rgba(7,10,14,0.96));
   border:1px solid rgba(223,231,224,0.12);
-  padding:22px 18px;
+  padding:22px clamp(12px,1.25vw,18px);
   box-shadow:0 16px 38px rgba(0,0,0,0.46);
   overflow:hidden;
   cursor:default;
@@ -1202,12 +1202,16 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 .card-domain-tag{
   display:block;
-  font-size:10px;
+  font-size:clamp(9px,0.72vw,10px);
   font-weight:600;
-  letter-spacing:.2em;
+  letter-spacing:clamp(1px,0.14vw,2px);
   text-transform:uppercase;
   color:var(--vermilion);
   margin-bottom:6px;
+}
+.card.card-graph-card.is-expanded .card-domain-tag{
+  font-size:10px;
+  letter-spacing:.2em;
 }
 .card-domain-title{
   margin:0;
@@ -1336,7 +1340,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   left:26px;
   right:26px;
   bottom:22px;
-  min-width:440px;
+  min-width:clamp(360px,40vw,440px);
   z-index:2;
   display:flex;
   flex-direction:column;
@@ -1913,6 +1917,9 @@ body[data-layout-gallery="b"] .card{
   min-height: 0;
 }
 @media (max-width: 960px){
+  #pathways{
+    overflow-anchor: none;
+  }
   #pathways .cur-head{
     grid-template-columns: 1fr;
     gap: 14px;
@@ -6637,9 +6644,28 @@ function wireSkillsetStrip() {
     }
   }, { passive: true });
 
+  let outsideTouchStart = null;
+
   addEventListener('pointerdown', e => {
     lastInputKeyboard = false;
-    if (e.pointerType === 'touch') lastTouchTs = performance.now();
+    if (e.pointerType === 'touch') {
+      lastTouchTs = performance.now();
+      outsideTouchStart = (!isMobile() && activeIdx >= 0 && e.target && !cardsEl.contains(e.target))
+        ? { x: e.clientX, y: e.clientY }
+        : null;
+    } else {
+      outsideTouchStart = null;
+    }
+  }, { passive: true });
+
+  addEventListener('pointerup', e => {
+    if (e.pointerType === 'touch' && outsideTouchStart) {
+      const moved = Math.hypot(e.clientX - outsideTouchStart.x, e.clientY - outsideTouchStart.y);
+      outsideTouchStart = null;
+      if (moved < 12 && !isMobile() && activeIdx >= 0 && e.target && !cardsEl.contains(e.target)) {
+        setActive(-1, false);
+      }
+    }
   }, { passive: true });
 
   cardsEl.addEventListener('touchstart', () => {
