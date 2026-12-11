@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin-certs.php
+Disallow: /api/
+Disallow: /cron/
+Disallow: /data/
+
+Sitemap: https://rajadityaaa23.dev/sitemap.xml
