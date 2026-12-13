@@ -3601,7 +3601,7 @@ body[data-layout-footer="b"] .foot-brand p{
 }
 .foot-launch a:hover{ transform:translate3d(0,-2px,0); opacity:.94; }
 .foot-launch a:focus-visible{ outline:2px solid var(--vermilion); outline-offset:3px; }
-.foot-launch img{ width:255px; max-width:100%; height:auto; display:block; border-radius:8px; }
+.foot-launch img{ width:255px; max-width:100%; height:auto; aspect-ratio:255 / 55; display:block; border-radius:8px; }
 .foot-launch a[data-fallback="true"]::after{
   content:attr(data-fallback-label);
   display:inline-flex; align-items:center; max-width:100%; padding:10px 14px;
@@ -5909,6 +5909,16 @@ const vpW = () => _vpW;
 const vpH = () => _vpH;
 
 let HEAT_MAP = null, GH_PROJECTS = null, LI_CERTS = null, SCROLL_STAGE = null, BACKDROP_CTRL = null, REVEAL_IO = null;
+
+const waitMs = ms => new Promise(resolve => setTimeout(resolve, ms));
+let _ownHostApiTail = Promise.resolve();
+function enqueueOwnHostApiJson(url) {
+  const run = _ownHostApiTail
+    .then(() => waitMs(160))
+    .then(() => fetch(url).then(r => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))));
+  _ownHostApiTail = run.catch(() => {});
+  return run;
+}
 
 function flipStripLayout(container, cards, applyClassesFn) {
   if (!container || !cards.length) return;
@@ -8330,7 +8340,7 @@ function wireHeatMap() {
   if (apiOverride) {
     fetchJson(apiOverride).then(applyPayload).catch(() => fetchJson('/data/heatmap-fallback.json').then(applyPayload).catch(() => {}));
   } else if (onOwnHost) {
-    fetchJson('/api/heatmap.php').then(applyPayload).catch(() => fetchJson('/data/heatmap-fallback.json').then(applyPayload).catch(() => {}));
+    enqueueOwnHostApiJson('/api/heatmap.php').then(applyPayload).catch(() => fetchJson('/data/heatmap-fallback.json').then(applyPayload).catch(() => {}));
   } else {
     fetchJson('/data/heatmap-fallback.json').then(applyPayload).catch(() => {});
   }
@@ -8477,7 +8487,7 @@ function wireGitHubProjects() {
   if (apiOverride) {
     fetchJson(apiOverride).then(applyPayload).catch(() => fetchJson('/data/projects-fallback.json').then(applyPayload).catch(() => {}));
   } else if (onOwnHost) {
-    fetchJson('/api/projects.php').then(applyPayload).catch(() => fetchJson('/data/projects-fallback.json').then(applyPayload).catch(() => {}));
+    enqueueOwnHostApiJson('/api/projects.php').then(applyPayload).catch(() => fetchJson('/data/projects-fallback.json').then(applyPayload).catch(() => {}));
   } else {
     fetchJson('/data/projects-fallback.json').then(applyPayload).catch(() => {});
   }
@@ -8984,7 +8994,7 @@ function wireLinkedInCerts() {
   } else if (gistOverride) {
     fetchJson(gistOverride).then(renderCerts).catch(() => {});
   } else if (onOwnHost) {
-    fetchJson('/api/certs.php').then(renderCerts).catch(() => fetchJson('/data/certifications-fallback.json').then(renderCerts).catch(() => {}));
+    enqueueOwnHostApiJson('/api/certs.php').then(renderCerts).catch(() => fetchJson('/data/certifications-fallback.json').then(renderCerts).catch(() => {}));
   } else {
     fetchJson('/data/certifications-fallback.json').then(renderCerts).catch(() => {});
   }
