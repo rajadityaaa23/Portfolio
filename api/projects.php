@@ -60,29 +60,76 @@ if (!empty($_GET['refresh']) && !empty($cfg['sync_secret']) && isset($_GET['key'
 }
 
 $cachePath = isset($cfg['projects_cache_file']) ? $cfg['projects_cache_file'] : '';
+$projectsLock = !empty($cfg['projects_lock_file']) ? $cfg['projects_lock_file'] : (dirname(__DIR__) . '/data/backups/.projects.lock');
 $payload = null;
 if (!$forceSync && $cachePath && is_file($cachePath) && is_readable($cachePath)) {
   $decoded = json_decode((string) file_get_contents($cachePath), true);
-  if (is_array($decoded) && isset($decoded['projects'])) {
+  if (is_array($decoded) && isset($decoded['projects']) && is_array($decoded['projects'])) {
     $payload = $decoded;
   }
 }
 
+if (!$forceSync && $payload === null) {
+  $pdo = hm_pdo($cfg);
+  if ($pdo) {
+    $dbPayload = hm_read_mysql_projects($pdo, $cfg);
+    if ($dbPayload !== null) {
+      $payload = $dbPayload;
+      if ($cachePath !== '') {
+        hm_write_cache_atomic($cachePath, $payload);
+      }
+    }
+  }
+}
+
+if (!$forceSync && $payload === null) {
+  $payload = hm_load_existing_projects($cfg);
+}
+
 $now = time();
 $ttl = isset($cfg['refresh_ttl_seconds']) ? (int) $cfg['refresh_ttl_seconds'] : 900;
+$cooldown = isset($cfg['lazy_cooldown_seconds']) ? (int) $cfg['lazy_cooldown_seconds'] : 120;
 $generatedTs = ($payload && !empty($payload['generatedAt'])) ? strtotime($payload['generatedAt']) : 0;
 $age = $generatedTs ? max(0, $now - $generatedTs) : $ttl + 1;
 
-if ($forceSync || $payload === null || (!empty($cfg['enable_lazy_refresh']) && $age > $ttl)) {
+if ($forceSync || $payload === null) {
   $pdo = hm_pdo($cfg);
   $payload = hm_sync_github_projects($cfg, $pdo);
-  $age = 0;
-}
-
-if ($payload === null) {
-  $payload = hm_load_existing_projects($cfg);
+  if ($payload === null) {
+    $payload = hm_load_existing_projects($cfg);
+  }
+  if ($payload === null) {
+    http_response_code(503);
+    echo json_encode(array('ok' => false, 'error' => 'Projects data unavailable'));
+    exit;
+  }
+  $newTs = !empty($payload['generatedAt']) ? strtotime($payload['generatedAt']) : 0;
+  $payload['ageSeconds'] = $newTs ? max(0, $now - $newTs) : 0;
+  header('Cache-Control: public, max-age=120, stale-while-revalidate=600');
+  echo json_encode($payload, JSON_UNESCAPED_SLASHES);
+  exit;
 }
 
 $payload['ageSeconds'] = $age;
 header('Cache-Control: public, max-age=120, stale-while-revalidate=600');
-echo json_encode($payload, JSON_UNESCAPED_SLASHES);
+$jsonBody = json_encode($payload, JSON_UNESCAPED_SLASHES);
+if ($jsonBody === false) {
+  $jsonBody = '{}';
+}
+
+if (!empty($cfg['enable_lazy_refresh']) && $age > $ttl) {
+  $lockFp = hm_try_acquire_cooldown_lock($projectsLock, $cooldown);
+  if ($lockFp !== null) {
+    hm_finish_client_response($jsonBody);
+    @set_time_limit(20);
+    try {
+      $pdo = hm_pdo($cfg);
+      hm_sync_github_projects($cfg, $pdo);
+    } finally {
+      hm_release_cooldown_lock($lockFp, $projectsLock);
+    }
+    exit;
+  }
+}
+
+echo $jsonBody;

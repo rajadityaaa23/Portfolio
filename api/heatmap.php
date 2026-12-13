@@ -89,33 +89,56 @@ if (!$forceSync && $payload === null) {
   }
 }
 
-$now = time();
-$ttl = isset($cfg['refresh_ttl_seconds']) ? (int) $cfg['refresh_ttl_seconds'] : 900;
-$cooldown = isset($cfg['lazy_cooldown_seconds']) ? (int) $cfg['lazy_cooldown_seconds'] : 120;
-$generatedTs = ($payload && !empty($payload['generatedAt'])) ? strtotime($payload['generatedAt']) : 0;
-$age = $generatedTs ? max(0, $now - $generatedTs) : $ttl + 1;
-$lockMtime = is_file($cfg['lock_file']) ? (int) @filemtime($cfg['lock_file']) : 0;
-
-if ($forceSync || ($payload === null) || (!empty($cfg['enable_lazy_refresh']) && $age > $ttl && ($now - $lockMtime) > $cooldown)) {
-  $syncRes = hm_sync_all($cfg);
-  if (!empty($syncRes['payload'])) {
-    $payload = $syncRes['payload'];
-    $age = 0;
-  }
-}
-
-if ($payload === null) {
+if (!$forceSync && $payload === null) {
   $payload = hm_load_existing_snapshot($cfg);
 }
 
-if ($payload === null) {
-  http_response_code(503);
-  echo json_encode(array('ok' => false, 'error' => 'Heatmap data unavailable'));
+$now = time();
+$ttl = isset($cfg['refresh_ttl_seconds']) ? (int) $cfg['refresh_ttl_seconds'] : 900;
+$cooldown = isset($cfg['lazy_cooldown_seconds']) ? (int) $cfg['lazy_cooldown_seconds'] : 120;
+$maxLazy = isset($cfg['max_lazy_platforms_per_request']) ? (int) $cfg['max_lazy_platforms_per_request'] : 2;
+$generatedTs = ($payload && !empty($payload['generatedAt'])) ? strtotime($payload['generatedAt']) : 0;
+$age = $generatedTs ? max(0, $now - $generatedTs) : $ttl + 1;
+
+if ($forceSync || $payload === null) {
+  $syncRes = hm_sync_all($cfg, null, $forceSync ? true : false);
+  if (!empty($syncRes['payload'])) {
+    $payload = $syncRes['payload'];
+    $age = 0;
+  } elseif ($payload === null) {
+    $payload = hm_load_existing_snapshot($cfg);
+  }
+  if ($payload === null) {
+    http_response_code(503);
+    echo json_encode(array('ok' => false, 'error' => 'Heatmap data unavailable'));
+    exit;
+  }
+  $payload['ageSeconds'] = $age;
+  $payload['stale'] = ($age > $ttl * 2);
+  header('Cache-Control: public, max-age=120, stale-while-revalidate=600');
+  echo json_encode($payload, JSON_UNESCAPED_SLASHES);
   exit;
 }
 
 $payload['ageSeconds'] = $age;
 $payload['stale'] = ($age > $ttl * 2);
-
 header('Cache-Control: public, max-age=120, stale-while-revalidate=600');
-echo json_encode($payload, JSON_UNESCAPED_SLASHES);
+$jsonBody = json_encode($payload, JSON_UNESCAPED_SLASHES);
+if ($jsonBody === false) {
+  $jsonBody = '{}';
+}
+
+if (!empty($cfg['enable_lazy_refresh']) && $age > $ttl) {
+  $lockFp = hm_try_acquire_cooldown_lock($cfg['lock_file'], $cooldown);
+  if ($lockFp !== null) {
+    hm_finish_client_response($jsonBody);
+    @set_time_limit(25);
+    hm_sync_all($cfg, null, false, array(
+      'lock_fp' => $lockFp,
+      'max_platforms' => $maxLazy,
+    ));
+    exit;
+  }
+}
+
+echo $jsonBody;

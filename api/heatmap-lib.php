@@ -3,9 +3,60 @@
  * Universal Coding Heat Map & Projects Archive Library (PHP 7.4+ / 8.x compatible)
  */
 
-function hm_load_config() {
-  $defaults = require __DIR__ . '/heatmap-config.example.php';
+function hm_config($override = array()) {
+  $defaults = array(
+    'timezone' => 'Asia/Kolkata',
+    'refresh_ttl_seconds' => 900,
+    'lazy_cooldown_seconds' => 120,
+    'enable_lazy_refresh' => true,
+    'max_lazy_platforms_per_request' => 2,
+    'recent_prune_days' => 7,
+    'github_project_topic' => 'portfolio',
+    'cache_file' => dirname(__DIR__) . '/data/heatmap-cache.json',
+    'fallback_file' => dirname(__DIR__) . '/data/heatmap-fallback.json',
+    'projects_cache_file' => dirname(__DIR__) . '/data/projects-cache.json',
+    'projects_fallback_file' => dirname(__DIR__) . '/data/projects-fallback.json',
+    'backup_dir' => dirname(__DIR__) . '/data/backups',
+    'lock_file' => dirname(__DIR__) . '/data/.sync.lock',
+    'projects_lock_file' => dirname(__DIR__) . '/data/backups/.projects.lock',
+    'certs_lock_file' => dirname(__DIR__) . '/data/backups/.certs.lock',
+    'certs_cache_file' => dirname(__DIR__) . '/data/certs-cache.json',
+    'certs_fallback_file' => dirname(__DIR__) . '/data/certifications-fallback.json',
+    'certs_upload_dir' => dirname(__DIR__) . '/certs/',
+    'linkedin_certs_profile_url' => 'https://www.linkedin.com/in/rajadityaaa23/details/certifications/',
+  );
+  $examplePath = __DIR__ . '/heatmap-config.example.php';
+  if (is_file($examplePath) && is_readable($examplePath)) {
+    $example = include $examplePath;
+    if (is_array($example)) {
+      $defaults = array_replace_recursive($defaults, $example);
+    }
+  }
+  if (is_array($override) && !empty($override)) {
+    $defaults = array_replace_recursive($defaults, $override);
+  }
+  if ((int) $defaults['max_lazy_platforms_per_request'] < 1) {
+    $defaults['max_lazy_platforms_per_request'] = 2;
+  }
+  if ((int) $defaults['lazy_cooldown_seconds'] < 1) {
+    $defaults['lazy_cooldown_seconds'] = 120;
+  }
+  if ((int) $defaults['refresh_ttl_seconds'] < 60) {
+    $defaults['refresh_ttl_seconds'] = 900;
+  }
+  if (empty($defaults['lock_file'])) {
+    $defaults['lock_file'] = dirname(__DIR__) . '/data/.sync.lock';
+  }
+  if (empty($defaults['projects_lock_file'])) {
+    $defaults['projects_lock_file'] = dirname(__DIR__) . '/data/backups/.projects.lock';
+  }
+  if (empty($defaults['certs_lock_file'])) {
+    $defaults['certs_lock_file'] = dirname(__DIR__) . '/data/backups/.certs.lock';
+  }
+  return $defaults;
+}
 
+function hm_load_config() {
   // Priority 1: Outside webroot (/home/<user>/.heatmap-config.php)
   $outside = dirname(__DIR__, 2) . '/.heatmap-config.php';
   // Priority 2: Protected inside /api/.heatmap-config.php (blocked by .htaccess)
@@ -24,7 +75,7 @@ function hm_load_config() {
     }
   }
 
-  $cfg = array_replace_recursive($defaults, $override);
+  $cfg = hm_config($override);
 
   $envMap = array(
     'HM_DB_HOST'     => array('db', 'host'),
@@ -340,58 +391,536 @@ function hm_normalize_date($raw) {
   return null;
 }
 
-function hm_http_request($url, $method = 'GET', $headers = array(), $body = null, $timeout = 12) {
-  $ua = 'Mozilla/5.0 (compatible; AdityaPortfolioSync/1.0)';
-  if (function_exists('curl_init')) {
-    $ch = curl_init($url);
-    $reqHeaders = array_merge(array('User-Agent: ' . $ua), $headers);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-    curl_setopt($ch, CURLOPT_MAXREDIRS, 3);
-    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 6);
-    curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
-    curl_setopt($ch, CURLOPT_HTTPHEADER, $reqHeaders);
-    curl_setopt($ch, CURLOPT_ENCODING, '');
-    if (strtoupper($method) === 'POST') {
-      curl_setopt($ch, CURLOPT_POST, true);
-      curl_setopt($ch, CURLOPT_POSTFIELDS, (string) $body);
-    }
-    $res = curl_exec($ch);
-    $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    $err = curl_error($ch);
-    curl_close($ch);
-    if ($res === false) {
-      return array('ok' => false, 'status' => $status, 'error' => $err ?: 'cURL failure', 'body' => '');
-    }
-    return array('ok' => ($status >= 200 && $status < 300), 'status' => $status, 'error' => '', 'body' => $res);
+function hm_resolve_ipv4($host) {
+  static $cache = array();
+  $host = trim((string) $host);
+  if ($host === '') {
+    return array();
+  }
+  $lower = strtolower($host);
+  if (isset($cache[$lower])) {
+    return $cache[$lower];
+  }
+  $clean = trim($host, '[]');
+  if (filter_var($clean, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false) {
+    $cache[$lower] = array($clean);
+    return $cache[$lower];
+  }
+  if (filter_var($clean, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) !== false) {
+    $cache[$lower] = array();
+    return $cache[$lower];
   }
 
-  $hdrText = "User-Agent: " . $ua . "\r\n";
-  foreach ($headers as $h) {
-    $hdrText .= $h . "\r\n";
+  $ips = array();
+  if (function_exists('dns_get_record')) {
+    $records = @dns_get_record($host, DNS_A);
+    if (is_array($records)) {
+      foreach ($records as $rec) {
+        if (!empty($rec['ip']) && filter_var($rec['ip'], FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false) {
+          if (!in_array($rec['ip'], $ips, true)) {
+            $ips[] = $rec['ip'];
+          }
+        }
+      }
+    }
   }
+  if (empty($ips) && function_exists('gethostbynamel')) {
+    $list = @gethostbynamel($host);
+    if (is_array($list)) {
+      foreach ($list as $ip) {
+        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false && !in_array($ip, $ips, true)) {
+          $ips[] = $ip;
+        }
+      }
+    }
+  }
+  if (empty($ips) && function_exists('gethostbyname')) {
+    $ip = @gethostbyname($host);
+    if ($ip !== $host && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false) {
+      $ips[] = $ip;
+    }
+  }
+
+  $cache[$lower] = $ips;
+  return $ips;
+}
+
+function hm_resolve_redirect_url($baseUrl, $location) {
+  $location = trim((string) $location);
+  if ($location === '') {
+    return '';
+  }
+  if (preg_match('#^https?://#i', $location)) {
+    return $location;
+  }
+  $base = @parse_url($baseUrl);
+  if (!is_array($base) || empty($base['scheme']) || empty($base['host'])) {
+    return '';
+  }
+  $scheme = strtolower($base['scheme']);
+  if (strpos($location, '//') === 0) {
+    return $scheme . ':' . $location;
+  }
+  $portPart = !empty($base['port']) ? (':' . (int) $base['port']) : '';
+  $origin = $scheme . '://' . $base['host'] . $portPart;
+  if (strpos($location, '/') === 0) {
+    return $origin . $location;
+  }
+  if (strpos($location, '?') === 0) {
+    $basePath = !empty($base['path']) ? $base['path'] : '/';
+    return $origin . $basePath . $location;
+  }
+  $basePath = !empty($base['path']) ? $base['path'] : '/';
+  if (substr($basePath, -1) === '/') {
+    $dir = $basePath;
+  } else {
+    $dn = str_replace('\\', '/', dirname($basePath));
+    $dir = ($dn === '/' || $dn === '.') ? '/' : (rtrim($dn, '/') . '/');
+  }
+  return $origin . $dir . $location;
+}
+
+function hm_decode_chunked($data) {
+  $data = (string) $data;
+  $out = '';
+  $pos = 0;
+  $len = strlen($data);
+  while ($pos < $len) {
+    $eol = strpos($data, "\r\n", $pos);
+    $eolLen = 2;
+    if ($eol === false) {
+      $eol = strpos($data, "\n", $pos);
+      $eolLen = 1;
+    }
+    if ($eol === false) {
+      break;
+    }
+    $hexLine = substr($data, $pos, $eol - $pos);
+    $semi = strpos($hexLine, ';');
+    if ($semi !== false) {
+      $hexLine = substr($hexLine, 0, $semi);
+    }
+    $hexTrim = trim($hexLine);
+    if ($hexTrim === '' || !preg_match('/^[0-9a-fA-F]+$/', $hexTrim)) {
+      break;
+    }
+    $chunkSize = (int) hexdec($hexTrim);
+    $pos = $eol + $eolLen;
+    if ($chunkSize <= 0) {
+      break;
+    }
+    if ($pos + $chunkSize > $len) {
+      $out .= substr($data, $pos);
+      break;
+    }
+    $out .= substr($data, $pos, $chunkSize);
+    $pos += $chunkSize;
+    if ($pos + 2 <= $len && substr($data, $pos, 2) === "\r\n") {
+      $pos += 2;
+    } elseif ($pos + 1 <= $len && substr($data, $pos, 1) === "\n") {
+      $pos += 1;
+    }
+  }
+  return $out;
+}
+
+function hm_curl_single_hop($url, $method, $reqHeaders, $body, $timeout, $pinIp) {
+  $parts = @parse_url($url);
+  $scheme = (is_array($parts) && !empty($parts['scheme'])) ? strtolower($parts['scheme']) : 'https';
+  $host = (is_array($parts) && !empty($parts['host'])) ? $parts['host'] : '';
+  $port = (is_array($parts) && !empty($parts['port'])) ? (int) $parts['port'] : ($scheme === 'https' ? 443 : 80);
+
+  $ch = curl_init($url);
+  if ($ch === false) {
+    return array('res' => false, 'status' => 0, 'err' => 'curl_init failed', 'location' => '');
+  }
+  $respHeaders = array();
+  curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+  curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
+  curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 4);
+  curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
+  curl_setopt($ch, CURLOPT_HTTPHEADER, $reqHeaders);
+  curl_setopt($ch, CURLOPT_ENCODING, '');
+  curl_setopt($ch, CURLOPT_HEADERFUNCTION, function ($chHandle, $headerLine) use (&$respHeaders) {
+    $respHeaders[] = $headerLine;
+    return strlen($headerLine);
+  });
+  if (defined('CURLOPT_IPRESOLVE') && defined('CURL_IPRESOLVE_V4')) {
+    curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
+  }
+  if (defined('CURLOPT_DNS_USE_GLOBAL_CACHE')) {
+    curl_setopt($ch, CURLOPT_DNS_USE_GLOBAL_CACHE, false);
+  }
+  if (defined('CURLOPT_NOSIGNAL')) {
+    curl_setopt($ch, CURLOPT_NOSIGNAL, 1);
+  }
+  if ($pinIp !== '' && $host !== '' && defined('CURLOPT_RESOLVE')) {
+    curl_setopt($ch, CURLOPT_RESOLVE, array($host . ':' . $port . ':' . $pinIp));
+  }
+  if (strtoupper($method) === 'POST') {
+    curl_setopt($ch, CURLOPT_POST, true);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, (string) $body);
+  }
+
+  $res = curl_exec($ch);
+  $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+  $err = curl_error($ch);
+  curl_close($ch);
+
+  $location = '';
+  foreach ($respHeaders as $hLine) {
+    if (preg_match('/^Location:\s*(.+)$/i', trim($hLine), $lm)) {
+      $location = trim($lm[1]);
+    }
+  }
+  return array(
+    'res' => $res,
+    'status' => $status,
+    'err' => $err,
+    'location' => $location,
+  );
+}
+
+function hm_http_request($url, $method = 'GET', $headers = array(), $body = null, $timeout = 10) {
+  $ua = 'Mozilla/5.0 (compatible; AdityaPortfolioSync/1.0)';
+  $timeout = max(2, (int) $timeout);
+  $hasUa = false;
+  $cleanHeaders = array();
+  if (is_array($headers)) {
+    foreach ($headers as $h) {
+      $hStr = trim((string) $h);
+      if ($hStr === '') {
+        continue;
+      }
+      if (stripos($hStr, 'user-agent:') === 0) {
+        $hasUa = true;
+      }
+      $cleanHeaders[] = $hStr;
+    }
+  }
+  $reqHeaders = $hasUa ? $cleanHeaders : array_merge(array('User-Agent: ' . $ua), $cleanHeaders);
+  $lastError = '';
+
+  // Layer 1: PHP IPv4 pre-resolution + cURL CURLOPT_RESOLVE with manual up to 3-hop redirects
+  if (function_exists('curl_init')) {
+    $currentUrl = $url;
+    $currentMethod = strtoupper((string) $method);
+    $currentBody = $body;
+
+    for ($hop = 0; $hop <= 3; $hop++) {
+      $parts = @parse_url($currentUrl);
+      $scheme = (is_array($parts) && !empty($parts['scheme'])) ? strtolower($parts['scheme']) : '';
+      $host = (is_array($parts) && !empty($parts['host'])) ? $parts['host'] : '';
+      if (($scheme !== 'http' && $scheme !== 'https') || $host === '') {
+        $lastError = 'Invalid URL';
+        break;
+      }
+
+      $ips = hm_resolve_ipv4($host);
+      $firstIp = !empty($ips) ? $ips[0] : '';
+      $hopRes = hm_curl_single_hop($currentUrl, $currentMethod, $reqHeaders, $currentBody, $timeout, $firstIp);
+
+      if ($hopRes['res'] === false || $hopRes['status'] === 0) {
+        $retryIp = (count($ips) > 1) ? $ips[1] : '';
+        $hopRes = hm_curl_single_hop($currentUrl, $currentMethod, $reqHeaders, $currentBody, $timeout, $retryIp);
+      }
+
+      if ($hopRes['res'] === false || $hopRes['status'] === 0) {
+        $lastError = ($hopRes['err'] !== '') ? $hopRes['err'] : 'cURL failure';
+        break;
+      }
+
+      if ($hopRes['status'] >= 300 && $hopRes['status'] < 400 && $hopRes['location'] !== '') {
+        if ($hop >= 3) {
+          return array(
+            'ok' => false,
+            'status' => $hopRes['status'],
+            'error' => 'cURL redirect limit exceeded',
+            'body' => (string) $hopRes['res'],
+          );
+        }
+        $nextUrl = hm_resolve_redirect_url($currentUrl, $hopRes['location']);
+        $nextParts = @parse_url($nextUrl);
+        $nextScheme = (is_array($nextParts) && !empty($nextParts['scheme'])) ? strtolower($nextParts['scheme']) : '';
+        if (($nextScheme !== 'http' && $nextScheme !== 'https') || empty($nextParts['host'])) {
+          return array(
+            'ok' => false,
+            'status' => $hopRes['status'],
+            'error' => 'Invalid redirect target',
+            'body' => (string) $hopRes['res'],
+          );
+        }
+        if ($hopRes['status'] === 303 || (($hopRes['status'] === 301 || $hopRes['status'] === 302) && $currentMethod === 'POST')) {
+          $currentMethod = 'GET';
+          $currentBody = null;
+        }
+        $currentUrl = $nextUrl;
+        continue;
+      }
+
+      return array(
+        'ok' => ($hopRes['status'] >= 200 && $hopRes['status'] < 300),
+        'status' => $hopRes['status'],
+        'error' => '',
+        'body' => (string) $hopRes['res'],
+      );
+    }
+  }
+
+  // Layer 2: PHP file_get_contents() stream context fallback
+  $streamHeaders = $reqHeaders;
+  $streamHeaders[] = 'Connection: close';
   $opts = array(
     'http' => array(
-      'method'  => strtoupper($method),
-      'header'  => $hdrText,
-      'timeout' => $timeout,
-      'ignore_errors' => true,
+      'method'           => strtoupper((string) $method),
+      'header'           => implode("\r\n", $streamHeaders) . "\r\n",
+      'timeout'          => $timeout,
+      'protocol_version' => '1.1',
+      'ignore_errors'    => true,
+      'max_redirects'    => 3,
+    ),
+    'ssl' => array(
+      'verify_peer'      => true,
+      'verify_peer_name' => true,
+      'SNI_enabled'      => true,
     ),
   );
-  if ($body !== null) {
+  if ($body !== null && strtoupper((string) $method) !== 'GET' && strtoupper((string) $method) !== 'HEAD') {
     $opts['http']['content'] = (string) $body;
   }
+  $http_response_header = array();
   $ctx = stream_context_create($opts);
   $res = @file_get_contents($url, false, $ctx);
   $status = 0;
-  if (isset($http_response_header[0]) && preg_match('/HTTP\/\S+\s+(\d{3})/', $http_response_header[0], $m)) {
-    $status = (int) $m[1];
+  $isGzip = false;
+  if (isset($http_response_header) && is_array($http_response_header)) {
+    foreach ($http_response_header as $hLine) {
+      if (preg_match('/^HTTP\/\S+\s+(\d{3})/', $hLine, $m)) {
+        $status = (int) $m[1];
+        $isGzip = false;
+      } elseif (stripos($hLine, 'content-encoding:') === 0 && stripos($hLine, 'gzip') !== false) {
+        $isGzip = true;
+      }
+    }
   }
+  if ($res !== false && $status > 0) {
+    $bodyStr = (string) $res;
+    if (($isGzip || substr($bodyStr, 0, 2) === "\x1f\x8b") && function_exists('gzdecode')) {
+      $decoded = @gzdecode($bodyStr);
+      if ($decoded !== false) {
+        $bodyStr = $decoded;
+      }
+    }
+    return array(
+      'ok'     => ($status >= 200 && $status < 300),
+      'status' => $status,
+      'error'  => '',
+      'body'   => $bodyStr,
+    );
+  }
+  if ($lastError === '') {
+    $lastError = 'HTTP stream request failed';
+  }
+
+  // Layer 3: Direct stream_socket_client() IPv4 fallback with 3-hop redirects, chunked decoding, and gzdecode
+  if (function_exists('stream_socket_client')) {
+    $currentUrl = $url;
+    $currentMethod = strtoupper((string) $method);
+    $currentBody = $body;
+
+    for ($hop = 0; $hop <= 3; $hop++) {
+      $parts = @parse_url($currentUrl);
+      $scheme = (is_array($parts) && !empty($parts['scheme'])) ? strtolower($parts['scheme']) : '';
+      $host = (is_array($parts) && !empty($parts['host'])) ? $parts['host'] : '';
+      if (($scheme !== 'http' && $scheme !== 'https') || $host === '') {
+        break;
+      }
+      $port = !empty($parts['port']) ? (int) $parts['port'] : ($scheme === 'https' ? 443 : 80);
+      $ips = hm_resolve_ipv4($host);
+      if (empty($ips)) {
+        $lastError = 'DNS IPv4 resolution failed for ' . $host;
+        break;
+      }
+
+      $sock = false;
+      $connectErr = '';
+      $maxIps = min(2, count($ips));
+      for ($i = 0; $i < $maxIps; $i++) {
+        $ip = $ips[$i];
+        $remote = ($scheme === 'https' ? 'ssl://' : 'tcp://') . $ip . ':' . $port;
+        $sockCtx = stream_context_create(array(
+          'ssl' => array(
+            'verify_peer'      => true,
+            'verify_peer_name' => true,
+            'peer_name'        => $host,
+            'SNI_enabled'      => true,
+          ),
+        ));
+        $errno = 0;
+        $errstr = '';
+        $sock = @stream_socket_client($remote, $errno, $errstr, min(4, $timeout), STREAM_CLIENT_CONNECT, $sockCtx);
+        if ($sock !== false) {
+          break;
+        }
+        $connectErr = $errstr ? $errstr : ('Socket error ' . $errno);
+      }
+
+      if ($sock === false) {
+        $lastError = $connectErr ?: 'Socket connect failed';
+        break;
+      }
+
+      @stream_set_timeout($sock, $timeout);
+      $reqPath = (!empty($parts['path']) ? $parts['path'] : '/') . (!empty($parts['query']) ? ('?' . $parts['query']) : '');
+      $isDefaultPort = (($scheme === 'https' && $port === 443) || ($scheme === 'http' && $port === 80));
+      $hostHeader = $host . ($isDefaultPort ? '' : (':' . $port));
+
+      $reqLines = array(
+        $currentMethod . ' ' . $reqPath . ' HTTP/1.1',
+        'Host: ' . $hostHeader,
+        'User-Agent: ' . $ua,
+        'Accept-Encoding: identity',
+        'Connection: close',
+      );
+      foreach ($cleanHeaders as $h) {
+        $lowerH = strtolower($h);
+        if (strpos($lowerH, 'host:') === 0 || strpos($lowerH, 'user-agent:') === 0 || strpos($lowerH, 'connection:') === 0 || strpos($lowerH, 'accept-encoding:') === 0 || strpos($lowerH, 'content-length:') === 0) {
+          continue;
+        }
+        $reqLines[] = $h;
+      }
+      $payloadStr = '';
+      if ($currentBody !== null && $currentMethod !== 'GET' && $currentMethod !== 'HEAD') {
+        $payloadStr = (string) $currentBody;
+        $reqLines[] = 'Content-Length: ' . strlen($payloadStr);
+      }
+      $rawReq = implode("\r\n", $reqLines) . "\r\n\r\n" . $payloadStr;
+
+      $written = 0;
+      $totalLen = strlen($rawReq);
+      $writeFailed = false;
+      while ($written < $totalLen) {
+        $n = @fwrite($sock, substr($rawReq, $written));
+        if ($n === false || $n === 0) {
+          $writeFailed = true;
+          break;
+        }
+        $written += $n;
+      }
+      if ($writeFailed) {
+        @fclose($sock);
+        $lastError = 'Socket write failed';
+        break;
+      }
+
+      $rawResp = '';
+      $timedOut = false;
+      while (!feof($sock)) {
+        $chunk = @fread($sock, 8192);
+        if ($chunk === false) {
+          break;
+        }
+        if ($chunk === '') {
+          $meta = @stream_get_meta_data($sock);
+          if (!empty($meta['timed_out'])) {
+            $timedOut = true;
+            break;
+          }
+          continue;
+        }
+        $rawResp .= $chunk;
+      }
+      @fclose($sock);
+
+      if ($timedOut || $rawResp === '') {
+        $lastError = $timedOut ? 'Socket read timed out' : 'Empty socket response';
+        break;
+      }
+
+      // Strip informational 100 Continue block if present
+      $rawResp = preg_replace('/^HTTP\/\d\.\d\s+100\b.*?\r?\n\r?\n/s', '', $rawResp);
+      $sepPos = strpos($rawResp, "\r\n\r\n");
+      $sepLen = 4;
+      if ($sepPos === false) {
+        $sepPos = strpos($rawResp, "\n\n");
+        $sepLen = 2;
+      }
+      if ($sepPos === false) {
+        $lastError = 'Malformed HTTP socket response';
+        break;
+      }
+
+      $hdrBlock = substr($rawResp, 0, $sepPos);
+      $respBody = substr($rawResp, $sepPos + $sepLen);
+      $hdrLines = preg_split('/\r?\n/', $hdrBlock);
+      $sockStatus = 0;
+      $sockLocation = '';
+      $isChunked = false;
+      $isRespGzip = false;
+
+      if (is_array($hdrLines)) {
+        foreach ($hdrLines as $idx => $line) {
+          if ($idx === 0 && preg_match('/^HTTP\/\S+\s+(\d{3})/', trim($line), $sm)) {
+            $sockStatus = (int) $sm[1];
+            continue;
+          }
+          if (preg_match('/^Location:\s*(.+)$/i', trim($line), $lm)) {
+            $sockLocation = trim($lm[1]);
+          } elseif (preg_match('/^Transfer-Encoding:\s*(.+)$/i', trim($line), $tm) && stripos($tm[1], 'chunked') !== false) {
+            $isChunked = true;
+          } elseif (preg_match('/^Content-Encoding:\s*(.+)$/i', trim($line), $cm) && stripos($cm[1], 'gzip') !== false) {
+            $isRespGzip = true;
+          }
+        }
+      }
+
+      if ($sockStatus <= 0) {
+        $lastError = 'Missing HTTP status from socket';
+        break;
+      }
+
+      if ($isChunked) {
+        $respBody = hm_decode_chunked($respBody);
+      }
+      if (($isRespGzip || substr($respBody, 0, 2) === "\x1f\x8b") && function_exists('gzdecode')) {
+        $decoded = @gzdecode($respBody);
+        if ($decoded !== false) {
+          $respBody = $decoded;
+        }
+      }
+
+      if ($sockStatus >= 300 && $sockStatus < 400 && $sockLocation !== '') {
+        if ($hop >= 3) {
+          return array('ok' => false, 'status' => $sockStatus, 'error' => 'Socket redirect limit exceeded', 'body' => $respBody);
+        }
+        $nextUrl = hm_resolve_redirect_url($currentUrl, $sockLocation);
+        $nextParts = @parse_url($nextUrl);
+        $nextScheme = (is_array($nextParts) && !empty($nextParts['scheme'])) ? strtolower($nextParts['scheme']) : '';
+        if (($nextScheme !== 'http' && $nextScheme !== 'https') || empty($nextParts['host'])) {
+          return array('ok' => false, 'status' => $sockStatus, 'error' => 'Invalid redirect target', 'body' => $respBody);
+        }
+        if ($sockStatus === 303 || (($sockStatus === 301 || $sockStatus === 302) && $currentMethod === 'POST')) {
+          $currentMethod = 'GET';
+          $currentBody = null;
+        }
+        $currentUrl = $nextUrl;
+        continue;
+      }
+
+      return array(
+        'ok'     => ($sockStatus >= 200 && $sockStatus < 300),
+        'status' => $sockStatus,
+        'error'  => '',
+        'body'   => $respBody,
+      );
+    }
+  }
+
   return array(
-    'ok'     => ($res !== false && $status >= 200 && $status < 300),
-    'status' => $status,
-    'error'  => ($res === false ? 'HTTP stream request failed' : ''),
-    'body'   => ($res === false ? '' : $res),
+    'ok'     => false,
+    'status' => 0,
+    'error'  => $lastError ?: 'HTTP request failed',
+    'body'   => '',
   );
 }
 
@@ -739,6 +1268,9 @@ function hm_load_existing_projects($cfg) {
 }
 
 function hm_upsert_mysql_platform($pdo, $platform, $meta, $res, $cfg) {
+  if (!is_array($res) || !empty($res['deferred'])) {
+    return;
+  }
   $nowSql = gmdate('Y-m-d H:i:s');
   $sourceTier = isset($res['source']) ? (string) $res['source'] : 'public';
   $newRank = hm_source_rank($sourceTier);
@@ -913,6 +1445,43 @@ function hm_read_mysql_payload($pdo, $cfg) {
   );
 }
 
+function hm_read_mysql_projects($pdo, $cfg) {
+  if (!$pdo) {
+    return null;
+  }
+  $topic = isset($cfg['github_project_topic']) ? strtolower((string) $cfg['github_project_topic']) : 'portfolio';
+  $projects = array();
+  try {
+    $rows = $pdo->query('SELECT * FROM portfolio_projects WHERE is_visible = 1 ORDER BY pushed_at DESC, first_seen_at DESC')->fetchAll();
+    if (!is_array($rows) || empty($rows)) {
+      return null;
+    }
+    foreach ($rows as $row) {
+      $projects[] = array(
+        'repoName' => $row['repo_name'],
+        'fullName' => $row['full_name'],
+        'title' => $row['title'],
+        'description' => $row['description'],
+        'htmlUrl' => $row['html_url'],
+        'homepageUrl' => $row['homepage_url'] ? $row['homepage_url'] : '',
+        'language' => $row['primary_language'] ? $row['primary_language'] : '',
+        'topics' => json_decode((string) $row['topics_json'], true) ?: array(),
+        'stars' => (int) $row['stars'],
+        'pushedAt' => $row['pushed_at'] ? gmdate('c', strtotime($row['pushed_at'] . ' UTC')) : gmdate('c'),
+      );
+    }
+    return array(
+      'generatedAt' => gmdate('c'),
+      'syncMode' => 'mysql+cron',
+      'topicFilter' => $topic,
+      'ok' => true,
+      'projects' => $projects,
+    );
+  } catch (\Throwable $e) {
+    return null;
+  }
+}
+
 function hm_sync_github_projects($cfg, $pdo = null, $forcedProjects = null) {
   $handle = isset($cfg['handles']['github']) ? $cfg['handles']['github'] : 'rajadityaaa23';
   $topic = isset($cfg['github_project_topic']) ? strtolower((string) $cfg['github_project_topic']) : 'portfolio';
@@ -970,6 +1539,15 @@ function hm_sync_github_projects($cfg, $pdo = null, $forcedProjects = null) {
     }
   }
 
+  $cacheFile = !empty($cfg['projects_cache_file']) ? $cfg['projects_cache_file'] : '';
+  $existingHealthy = null;
+  if ($cacheFile && is_file($cacheFile) && is_readable($cacheFile)) {
+    $dec = json_decode((string) file_get_contents($cacheFile), true);
+    if (is_array($dec) && !empty($dec['ok']) && isset($dec['projects']) && is_array($dec['projects'])) {
+      $existingHealthy = $dec;
+    }
+  }
+
   $projects = array();
   if ($pdo) {
     if ($syncOk && is_array($fetchedList)) {
@@ -1022,27 +1600,21 @@ function hm_sync_github_projects($cfg, $pdo = null, $forcedProjects = null) {
       }
     }
 
-    try {
-      $rows = $pdo->query('SELECT * FROM portfolio_projects WHERE is_visible = 1 ORDER BY pushed_at DESC, first_seen_at DESC')->fetchAll();
-      foreach ($rows as $row) {
-        $projects[] = array(
-          'repoName' => $row['repo_name'],
-          'fullName' => $row['full_name'],
-          'title' => $row['title'],
-          'description' => $row['description'],
-          'htmlUrl' => $row['html_url'],
-          'homepageUrl' => $row['homepage_url'] ? $row['homepage_url'] : '',
-          'language' => $row['primary_language'] ? $row['primary_language'] : '',
-          'topics' => json_decode((string) $row['topics_json'], true) ?: array(),
-          'stars' => (int) $row['stars'],
-          'pushedAt' => $row['pushed_at'] ? gmdate('c', strtotime($row['pushed_at'] . ' UTC')) : gmdate('c'),
-        );
-      }
-    } catch (\Throwable $e) {
-      $projects = $syncOk && is_array($fetchedList) ? $fetchedList : array();
+    if (!$syncOk && $existingHealthy !== null) {
+      return $existingHealthy;
+    }
+
+    $dbPayload = hm_read_mysql_projects($pdo, $cfg);
+    if ($dbPayload !== null) {
+      $projects = $dbPayload['projects'];
+    } else {
+      $projects = ($syncOk && is_array($fetchedList)) ? $fetchedList : array();
     }
     $mode = 'mysql+cron';
   } else {
+    if (!$syncOk && $existingHealthy !== null) {
+      return $existingHealthy;
+    }
     $existing = hm_load_existing_projects($cfg);
     $projects = ($syncOk && is_array($fetchedList)) ? $fetchedList : (isset($existing['projects']) ? $existing['projects'] : array());
     $mode = $syncOk ? 'json-cache' : (isset($existing['syncMode']) ? $existing['syncMode'] : 'fallback');
@@ -1055,8 +1627,8 @@ function hm_sync_github_projects($cfg, $pdo = null, $forcedProjects = null) {
     'ok' => $syncOk,
     'projects' => $projects,
   );
-  if (!empty($cfg['projects_cache_file'])) {
-    hm_write_cache_atomic($cfg['projects_cache_file'], $payload);
+  if ($syncOk && $cacheFile !== '') {
+    hm_write_cache_atomic($cacheFile, $payload);
   }
   return $payload;
 }
@@ -1093,39 +1665,231 @@ function hm_write_archive_backup($cfg, $payload) {
   }
 }
 
-function hm_sync_all($cfg, $forcedSourceResults = null) {
-  $lockPath = $cfg['lock_file'];
-  $lockDir = dirname($lockPath);
-  if (!is_dir($lockDir)) {
-    @mkdir($lockDir, 0755, true);
+function hm_finish_client_response($body = null) {
+  @ignore_user_abort(true);
+  if (function_exists('litespeed_finish_request')) {
+    if ($body !== null) {
+      echo $body;
+    }
+    if (ob_get_level() > 0) {
+      @ob_end_flush();
+    }
+    @flush();
+    @litespeed_finish_request();
+    return;
   }
+  if (function_exists('fastcgi_finish_request')) {
+    if ($body !== null) {
+      echo $body;
+    }
+    if (ob_get_level() > 0) {
+      @ob_end_flush();
+    }
+    @flush();
+    @fastcgi_finish_request();
+    return;
+  }
+
+  $payload = $body;
+  if ($payload === null) {
+    $payload = '';
+    if (ob_get_level() > 0) {
+      $captured = @ob_get_clean();
+      if ($captured !== false) {
+        $payload = $captured;
+      }
+    }
+  }
+  if (function_exists('apache_setenv')) {
+    @apache_setenv('no-gzip', '1');
+  }
+  @ini_set('zlib.output_compression', '0');
+  while (ob_get_level() > 0) {
+    @ob_end_clean();
+  }
+  ob_start();
+  echo $payload;
+  $size = ob_get_length();
+  if (!headers_sent()) {
+    header('Content-Length: ' . $size);
+    header('Connection: close');
+  }
+  @ob_end_flush();
+  @flush();
+}
+
+function hm_read_lock_timestamp($lockPath) {
+  if (!$lockPath || !is_file($lockPath) || !is_readable($lockPath)) {
+    return 0;
+  }
+  $raw = @file_get_contents($lockPath);
+  if ($raw !== false) {
+    $trimmed = trim((string) $raw);
+    if ($trimmed !== '' && ctype_digit($trimmed)) {
+      return (int) $trimmed;
+    }
+  }
+  clearstatcache(true, $lockPath);
+  $mt = @filemtime($lockPath);
+  return ($mt !== false) ? (int) $mt : 0;
+}
+
+function hm_try_acquire_cooldown_lock($lockPath, $cooldownSeconds = 0) {
+  if (!$lockPath) {
+    return null;
+  }
+  $dir = dirname($lockPath);
+  if (!is_dir($dir)) {
+    @mkdir($dir, 0755, true);
+  }
+  $cooldownSeconds = (int) $cooldownSeconds;
+  $existed = is_file($lockPath);
+  if ($cooldownSeconds > 0 && $existed) {
+    $lastTs = hm_read_lock_timestamp($lockPath);
+    if ($lastTs > 0 && (time() - $lastTs) <= $cooldownSeconds) {
+      return null;
+    }
+  }
+
   $fp = @fopen($lockPath, 'c+');
-  if ($fp && !flock($fp, LOCK_EX | LOCK_NB)) {
-    fclose($fp);
-    return array('skipped' => true, 'reason' => 'Sync already in progress');
+  if (!$fp) {
+    return null;
   }
-  if ($fp) {
+  if (!@flock($fp, LOCK_EX | LOCK_NB)) {
+    @fclose($fp);
+    return null;
+  }
+  if ($cooldownSeconds > 0 && $existed) {
+    @rewind($fp);
+    $raw = @stream_get_contents($fp);
+    $trimmed = ($raw !== false) ? trim((string) $raw) : '';
+    if ($trimmed !== '' && ctype_digit($trimmed)) {
+      $lastTs = (int) $trimmed;
+    } else {
+      clearstatcache(true, $lockPath);
+      $mt = @filemtime($lockPath);
+      $lastTs = ($mt !== false) ? (int) $mt : 0;
+    }
+    if ($lastTs > 0 && (time() - $lastTs) <= $cooldownSeconds) {
+      @flock($fp, LOCK_UN);
+      @fclose($fp);
+      return null;
+    }
+  }
+
+  @ftruncate($fp, 0);
+  @rewind($fp);
+  @fwrite($fp, (string) time());
+  @fflush($fp);
+  @touch($lockPath);
+  return $fp;
+}
+
+function hm_release_cooldown_lock($fp, $lockPath = '') {
+  if ($fp && is_resource($fp)) {
+    @ftruncate($fp, 0);
+    @rewind($fp);
+    @fwrite($fp, (string) time());
+    @fflush($fp);
+    @flock($fp, LOCK_UN);
+    @fclose($fp);
+  }
+  if ($lockPath !== '') {
     @touch($lockPath);
+  }
+}
+
+function hm_sync_all($cfg, $forcedSourceResults = null, $syncProjects = true, $options = array()) {
+  $lockPath = $cfg['lock_file'];
+  if (is_array($options) && !empty($options['lock_fp']) && is_resource($options['lock_fp'])) {
+    $fp = $options['lock_fp'];
+  } else {
+    $fp = hm_try_acquire_cooldown_lock($lockPath, 0);
+    if (!$fp) {
+      return array('skipped' => true, 'reason' => 'Sync already in progress');
+    }
   }
 
   try {
     $handles = $cfg['handles'];
     $tz = $cfg['timezone'];
     $metas = hm_platform_meta($handles);
+    $existing = hm_load_existing_snapshot($cfg);
+    $existingPlatforms = ($existing && isset($existing['platforms']) && is_array($existing['platforms'])) ? $existing['platforms'] : array();
+    $pdo = hm_pdo($cfg);
+
+    $maxPlatforms = (is_array($options) && isset($options['max_platforms'])) ? (int) $options['max_platforms'] : 0;
+    $isStaggered = (!is_array($forcedSourceResults) && $maxPlatforms > 0 && $maxPlatforms < count($metas));
 
     if (is_array($forcedSourceResults)) {
       $results = $forcedSourceResults;
     } else {
-      $results = array(
-        'github'     => hm_fetch_github($handles['github'], $cfg['github_token'], $tz),
-        'leetcode'   => hm_fetch_leetcode($handles['leetcode']),
-        'codeforces' => hm_fetch_codeforces($handles['codeforces'], $tz),
-        'codechef'   => hm_fetch_codechef($handles['codechef']),
-        'hackerrank' => hm_fetch_hackerrank($handles['hackerrank']),
-      );
+      $selectedKeys = array_keys($metas);
+      if ($isStaggered) {
+        $mysqlStatus = array();
+        if ($pdo) {
+          try {
+            $stRows = $pdo->query('SELECT platform, last_success_at, last_attempt_at FROM platform_sync_status')->fetchAll();
+            foreach ($stRows as $stRow) {
+              $mysqlStatus[$stRow['platform']] = $stRow;
+            }
+          } catch (\Throwable $e) {
+          }
+        }
+        $orderList = array();
+        $pos = 0;
+        foreach ($metas as $k => $_meta) {
+          $ts = 0;
+          if (isset($mysqlStatus[$k])) {
+            $stTime = !empty($mysqlStatus[$k]['last_attempt_at'])
+              ? $mysqlStatus[$k]['last_attempt_at']
+              : (!empty($mysqlStatus[$k]['last_success_at']) ? $mysqlStatus[$k]['last_success_at'] : '');
+            if ($stTime !== '') {
+              $parsedTs = strtotime($stTime . ' UTC');
+              if ($parsedTs !== false) {
+                $ts = (int) $parsedTs;
+              }
+            }
+          } elseif (isset($existingPlatforms[$k]) && !empty($existingPlatforms[$k]['syncedAt'])) {
+            $parsedTs = strtotime((string) $existingPlatforms[$k]['syncedAt']);
+            if ($parsedTs !== false) {
+              $ts = (int) $parsedTs;
+            }
+          }
+          $orderList[] = array('key' => $k, 'ts' => $ts, 'pos' => $pos);
+          $pos++;
+        }
+        usort($orderList, function ($a, $b) {
+          if ($a['ts'] !== $b['ts']) {
+            return ($a['ts'] < $b['ts']) ? -1 : 1;
+          }
+          return ($a['pos'] < $b['pos']) ? -1 : 1;
+        });
+        $selectedKeys = array();
+        for ($i = 0; $i < $maxPlatforms && $i < count($orderList); $i++) {
+          $selectedKeys[] = $orderList[$i]['key'];
+        }
+      }
+
+      $selectedMap = array_flip($selectedKeys);
+      $results = array();
+      if (isset($selectedMap['github'])) {
+        $results['github'] = hm_fetch_github($handles['github'], $cfg['github_token'], $tz);
+      }
+      if (isset($selectedMap['leetcode'])) {
+        $results['leetcode'] = hm_fetch_leetcode($handles['leetcode']);
+      }
+      if (isset($selectedMap['codeforces'])) {
+        $results['codeforces'] = hm_fetch_codeforces($handles['codeforces'], $tz);
+      }
+      if (isset($selectedMap['codechef'])) {
+        $results['codechef'] = hm_fetch_codechef($handles['codechef']);
+      }
+      if (isset($selectedMap['hackerrank'])) {
+        $results['hackerrank'] = hm_fetch_hackerrank($handles['hackerrank']);
+      }
     }
 
-    $pdo = hm_pdo($cfg);
     if ($pdo) {
       foreach ($results as $key => $res) {
         if (isset($metas[$key])) {
@@ -1134,19 +1898,38 @@ function hm_sync_all($cfg, $forcedSourceResults = null) {
       }
       $payload = hm_read_mysql_payload($pdo, $cfg);
     } else {
-      $existing = hm_load_existing_snapshot($cfg);
-      $existingPlatforms = ($existing && isset($existing['platforms'])) ? $existing['platforms'] : array();
       $nowIso = gmdate('c');
       $pruneDays = isset($cfg['recent_prune_days']) ? max(1, (int) $cfg['recent_prune_days']) : 7;
       $recentCutoff = gmdate('Y-m-d', strtotime('-' . $pruneDays . ' days'));
       $platforms = array();
 
       foreach ($metas as $key => $meta) {
-        $prevObj = isset($existingPlatforms[$key]) ? $existingPlatforms[$key] : array();
+        $prevObj = isset($existingPlatforms[$key]) && is_array($existingPlatforms[$key]) ? $existingPlatforms[$key] : array();
+
+        // Deferred / unselected platforms in staggered batches preserve their existing platform object verbatim
+        if (!array_key_exists($key, $results)) {
+          if (!empty($prevObj)) {
+            $platforms[$key] = $prevObj;
+          } else {
+            $platforms[$key] = array(
+              'label' => $meta['label'],
+              'unit' => $meta['unit'],
+              'handle' => $meta['handle'],
+              'url' => $meta['url'],
+              'ok' => true,
+              'archived' => false,
+              'syncedAt' => $nowIso,
+              'source' => 'deferred',
+              'days' => array(),
+            );
+          }
+          continue;
+        }
+
         $prevDays = (isset($prevObj['days']) && is_array($prevObj['days'])) ? $prevObj['days'] : array();
         $prevTier = isset($prevObj['source']) ? $prevObj['source'] : 'public';
         $prevRank = hm_source_rank($prevTier);
-        $res = isset($results[$key]) ? $results[$key] : array('ok' => false, 'error' => 'Not fetched');
+        $res = $results[$key];
 
         if (!empty($res['ok'])) {
           $merged = $prevDays;
@@ -1213,16 +1996,13 @@ function hm_sync_all($cfg, $forcedSourceResults = null) {
     hm_write_cache_atomic($cfg['cache_file'], $payload);
     hm_write_archive_backup($cfg, $payload);
 
-    if (!is_array($forcedSourceResults)) {
+    if ($syncProjects && !is_array($forcedSourceResults)) {
       hm_sync_github_projects($cfg, $pdo);
     }
 
     return array('skipped' => false, 'payload' => $payload);
   } finally {
-    if ($fp) {
-      flock($fp, LOCK_UN);
-      fclose($fp);
-    }
+    hm_release_cooldown_lock($fp, $lockPath);
   }
 }
 
@@ -1342,16 +2122,63 @@ function hm_load_cert_fallback($cfg) {
   if ($path && is_file($path) && is_readable($path)) {
     $dec = json_decode((string) file_get_contents($path), true);
     if (is_array($dec) && isset($dec['certifications']) && is_array($dec['certifications'])) {
+      $dec['schemaVersion'] = (!empty($dec['schemaVersion']) && (int) $dec['schemaVersion'] >= 2) ? (int) $dec['schemaVersion'] : 2;
       $dec['linkedinProfileUrl'] = $defaultProfile;
       return $dec;
     }
   }
+  $normalized = array();
+  foreach (hm_baseline_certs($defaultProfile) as $row) {
+    $item = hm_normalize_cert_item($row, $defaultProfile);
+    if ($item) {
+      $normalized[] = $item;
+    }
+  }
   return array(
+    'schemaVersion' => 2,
     'generatedAt' => gmdate('c'),
     'syncMode' => 'baseline-snapshot',
     'linkedinProfileUrl' => $defaultProfile,
-    'certifications' => hm_baseline_certs($defaultProfile),
+    'certifications' => $normalized,
   );
+}
+
+function hm_read_mysql_certs($cfg, $pdo) {
+  if (!$pdo) {
+    return null;
+  }
+  $defaultProfile = !empty($cfg['linkedin_certs_profile_url']) ? $cfg['linkedin_certs_profile_url'] : 'https://www.linkedin.com/in/rajadityaaa23/details/certifications/';
+  hm_ensure_certs_schema($pdo, true);
+  try {
+    $totalRows = (int) $pdo->query('SELECT COUNT(*) FROM linkedin_certifications')->fetchColumn();
+    if ($totalRows <= 0) {
+      return null;
+    }
+    $rows = $pdo->query('SELECT * FROM linkedin_certifications WHERE is_published = 1 ORDER BY sort_order ASC, COALESCE(issued_date, "1970-01-01") DESC, id DESC')->fetchAll();
+    $bySlug = array();
+    foreach ($rows as $row) {
+      $item = hm_normalize_cert_item($row, $defaultProfile);
+      if ($item) {
+        $bySlug[$item['slug']] = $item;
+      }
+    }
+    $certs = array_values($bySlug);
+    usort($certs, function ($a, $b) {
+      if ($a['sortOrder'] !== $b['sortOrder']) {
+        return ($a['sortOrder'] < $b['sortOrder']) ? -1 : 1;
+      }
+      return strcmp((string) $b['issuedDate'], (string) $a['issuedDate']);
+    });
+    return array(
+      'schemaVersion' => 2,
+      'generatedAt' => gmdate('c'),
+      'syncMode' => 'mysql+admin',
+      'linkedinProfileUrl' => $defaultProfile,
+      'certifications' => $certs,
+    );
+  } catch (\Throwable $e) {
+    return null;
+  }
 }
 
 function hm_build_certs_payload($cfg, $pdo = null) {
@@ -1428,7 +2255,7 @@ function hm_build_certs_payload($cfg, $pdo = null) {
 
 function hm_sync_certs_cache($cfg, $pdo = null) {
   $payload = hm_build_certs_payload($cfg, $pdo);
-  if (!empty($cfg['certs_cache_file'])) {
+  if (!empty($cfg['certs_cache_file']) && is_array($payload) && !empty($payload['schemaVersion']) && (int) $payload['schemaVersion'] >= 2) {
     hm_write_cache_atomic($cfg['certs_cache_file'], $payload);
   }
   return $payload;

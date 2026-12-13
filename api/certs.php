@@ -29,6 +29,7 @@ if (!empty($_GET['refresh']) && !empty($cfg['sync_secret']) && isset($_GET['key'
 }
 
 $cachePath = isset($cfg['certs_cache_file']) ? $cfg['certs_cache_file'] : '';
+$certsLock = !empty($cfg['certs_lock_file']) ? $cfg['certs_lock_file'] : (dirname(__DIR__) . '/data/backups/.certs.lock');
 $payload = null;
 if (!$forceRefresh && $cachePath && is_file($cachePath) && is_readable($cachePath)) {
   $decoded = json_decode((string) file_get_contents($cachePath), true);
@@ -37,18 +38,64 @@ if (!$forceRefresh && $cachePath && is_file($cachePath) && is_readable($cachePat
   }
 }
 
+if (!$forceRefresh && $payload === null) {
+  $pdo = hm_pdo($cfg);
+  if ($pdo) {
+    $dbPayload = hm_read_mysql_certs($cfg, $pdo);
+    if ($dbPayload !== null) {
+      $payload = $dbPayload;
+      if ($cachePath !== '' && !empty($payload['schemaVersion']) && (int) $payload['schemaVersion'] >= 2) {
+        hm_write_cache_atomic($cachePath, $payload);
+      }
+    }
+  }
+}
+
+if (!$forceRefresh && $payload === null) {
+  $payload = hm_load_cert_fallback($cfg);
+  if (is_array($payload)) {
+    $payload['schemaVersion'] = (!empty($payload['schemaVersion']) && (int) $payload['schemaVersion'] >= 2) ? (int) $payload['schemaVersion'] : 2;
+  }
+}
+
 $now = time();
 $ttl = isset($cfg['refresh_ttl_seconds']) ? (int) $cfg['refresh_ttl_seconds'] : 900;
+$cooldown = isset($cfg['lazy_cooldown_seconds']) ? (int) $cfg['lazy_cooldown_seconds'] : 120;
 $generatedTs = ($payload && !empty($payload['generatedAt'])) ? strtotime($payload['generatedAt']) : 0;
 $age = $generatedTs ? max(0, $now - $generatedTs) : $ttl + 1;
 
-if ($forceRefresh || $payload === null || (!empty($cfg['enable_lazy_refresh']) && $age > $ttl)) {
+if ($forceRefresh || $payload === null) {
   $pdo = hm_pdo($cfg);
   $payload = hm_sync_certs_cache($cfg, $pdo);
   $age = 0;
 }
 
+if (!is_array($payload)) {
+  $payload = hm_load_cert_fallback($cfg);
+}
+
+$payload['schemaVersion'] = (!empty($payload['schemaVersion']) && (int) $payload['schemaVersion'] >= 2) ? (int) $payload['schemaVersion'] : 2;
 $payload['ok'] = true;
 $payload['ageSeconds'] = $age;
 header('Cache-Control: public, max-age=120, stale-while-revalidate=600');
-echo json_encode($payload, JSON_UNESCAPED_SLASHES);
+$jsonBody = json_encode($payload, JSON_UNESCAPED_SLASHES);
+if ($jsonBody === false) {
+  $jsonBody = '{}';
+}
+
+if (!$forceRefresh && !empty($cfg['enable_lazy_refresh']) && $age > $ttl) {
+  $lockFp = hm_try_acquire_cooldown_lock($certsLock, $cooldown);
+  if ($lockFp !== null) {
+    hm_finish_client_response($jsonBody);
+    @set_time_limit(20);
+    try {
+      $pdo = hm_pdo($cfg);
+      hm_sync_certs_cache($cfg, $pdo);
+    } finally {
+      hm_release_cooldown_lock($lockFp, $certsLock);
+    }
+    exit;
+  }
+}
+
+echo $jsonBody;

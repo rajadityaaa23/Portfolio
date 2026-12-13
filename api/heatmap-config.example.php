@@ -14,6 +14,7 @@ return array(
   'refresh_ttl_seconds' => 900, // 15 minutes
   'lazy_cooldown_seconds' => 120,
   'enable_lazy_refresh' => true,
+  'max_lazy_platforms_per_request' => 2,
 
   // Only allow recent day corrections inside this window; anything older is permanently locked with GREATEST()
   'recent_prune_days' => 7,
@@ -65,6 +66,8 @@ return array(
   'projects_fallback_file' => dirname(__DIR__) . '/data/projects-fallback.json',
   'backup_dir' => dirname(__DIR__) . '/data/backups',
   'lock_file' => dirname(__DIR__) . '/data/.sync.lock',
+  'projects_lock_file' => dirname(__DIR__) . '/data/backups/.projects.lock',
+  'certs_lock_file' => dirname(__DIR__) . '/data/backups/.certs.lock',
 
   // LinkedIn Verified Certifications & Self-Hosted Admin Portal settings
   // Generate bcrypt hash via: php -r "echo password_hash('your-strong-password', PASSWORD_BCRYPT);"
