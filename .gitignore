@@ -44,3 +44,8 @@ yarn-error.log*
 *.pem
 .vscode/
 .idea/
+
+# Local GSD Planning & Story Video
+.planning/
+unslop-story/
+unslop-story.mp4
