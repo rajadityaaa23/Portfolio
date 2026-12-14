@@ -129,16 +129,33 @@ if ($method === 'POST') {
       if (!$hashConfigured) {
         $errorMsg = 'Admin password hash is not configured yet in .heatmap-config.php.';
       } else {
-        $pass = isset($_POST['password']) ? (string) $_POST['password'] : '';
-        if ($pass !== '' && password_verify($pass, $adminHash)) {
-          session_regenerate_id(true);
-          $_SESSION['certs_authed'] = true;
-          $_SESSION['certs_csrf'] = bin2hex(random_bytes(32));
-          header('Location: admin-certs.php');
-          exit;
+        $nowTs = time();
+        $lockUntil = isset($_SESSION['certs_lock_until']) ? (int) $_SESSION['certs_lock_until'] : 0;
+        if ($lockUntil > $nowTs) {
+          $waitSec = $lockUntil - $nowTs;
+          $errorMsg = 'Too many failed login attempts. Try again in ' . $waitSec . ' second(s).';
+        } else {
+          $pass = isset($_POST['password']) ? (string) $_POST['password'] : '';
+          if ($pass !== '' && password_verify($pass, $adminHash)) {
+            $_SESSION['certs_login_fails'] = 0;
+            unset($_SESSION['certs_lock_until']);
+            session_regenerate_id(true);
+            $_SESSION['certs_authed'] = true;
+            $_SESSION['certs_csrf'] = bin2hex(random_bytes(32));
+            header('Location: admin-certs.php');
+            exit;
+          }
+          $fails = (isset($_SESSION['certs_login_fails']) ? (int) $_SESSION['certs_login_fails'] : 0) + 1;
+          $_SESSION['certs_login_fails'] = $fails;
+          sleep(1);
+          if ($fails >= 5) {
+            $lockSeconds = min(900, (int) pow(2, min(10, $fails - 5)) * 15);
+            $_SESSION['certs_lock_until'] = time() + $lockSeconds;
+            $errorMsg = 'Too many failed login attempts. Locked out for ' . $lockSeconds . ' second(s).';
+          } else {
+            $errorMsg = 'Invalid password.';
+          }
         }
-        sleep(1);
-        $errorMsg = 'Invalid password.';
       }
     }
   }

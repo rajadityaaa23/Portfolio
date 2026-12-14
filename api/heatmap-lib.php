@@ -391,10 +391,29 @@ function hm_normalize_date($raw) {
   return null;
 }
 
+function hm_is_public_ipv4($ip) {
+  $ip = trim((string) $ip);
+  if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+    return false;
+  }
+  $parts = explode('.', $ip);
+  if (count($parts) !== 4) {
+    return false;
+  }
+  $a = (int) $parts[0];
+  $b = (int) $parts[1];
+  // Block 0.0.0.0/8 ("this network"), 127.0.0.0/8 (loopback), 169.254.0.0/16 (link-local),
+  // 100.64.0.0/10 (Carrier-Grade NAT RFC 6598), and 224.0.0.0/4+ (multicast/reserved)
+  if ($a === 0 || $a === 127 || ($a === 169 && $b === 254) || ($a === 100 && $b >= 64 && $b <= 127) || $a >= 224) {
+    return false;
+  }
+  return true;
+}
+
 function hm_resolve_ipv4($host) {
   static $cache = array();
   $host = trim((string) $host);
-  if ($host === '') {
+  if ($host === '' || preg_match('/[\r\n\s]/', $host)) {
     return array();
   }
   $lower = strtolower($host);
@@ -403,7 +422,7 @@ function hm_resolve_ipv4($host) {
   }
   $clean = trim($host, '[]');
   if (filter_var($clean, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false) {
-    $cache[$lower] = array($clean);
+    $cache[$lower] = hm_is_public_ipv4($clean) ? array($clean) : array();
     return $cache[$lower];
   }
   if (filter_var($clean, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) !== false) {
@@ -417,6 +436,10 @@ function hm_resolve_ipv4($host) {
     if (is_array($records)) {
       foreach ($records as $rec) {
         if (!empty($rec['ip']) && filter_var($rec['ip'], FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false) {
+          if (!hm_is_public_ipv4($rec['ip'])) {
+            $cache[$lower] = array();
+            return array();
+          }
           if (!in_array($rec['ip'], $ips, true)) {
             $ips[] = $rec['ip'];
           }
@@ -428,8 +451,14 @@ function hm_resolve_ipv4($host) {
     $list = @gethostbynamel($host);
     if (is_array($list)) {
       foreach ($list as $ip) {
-        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false && !in_array($ip, $ips, true)) {
-          $ips[] = $ip;
+        if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false) {
+          if (!hm_is_public_ipv4($ip)) {
+            $cache[$lower] = array();
+            return array();
+          }
+          if (!in_array($ip, $ips, true)) {
+            $ips[] = $ip;
+          }
         }
       }
     }
@@ -437,6 +466,10 @@ function hm_resolve_ipv4($host) {
   if (empty($ips) && function_exists('gethostbyname')) {
     $ip = @gethostbyname($host);
     if ($ip !== $host && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false) {
+      if (!hm_is_public_ipv4($ip)) {
+        $cache[$lower] = array();
+        return array();
+      }
       $ips[] = $ip;
     }
   }
@@ -446,7 +479,7 @@ function hm_resolve_ipv4($host) {
 }
 
 function hm_resolve_redirect_url($baseUrl, $location) {
-  $location = trim((string) $location);
+  $location = trim(str_replace(array("\r", "\n"), '', (string) $location));
   if ($location === '') {
     return '';
   }
@@ -539,6 +572,17 @@ function hm_curl_single_hop($url, $method, $reqHeaders, $body, $timeout, $pinIp)
   curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
   curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 4);
   curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
+  curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+  curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
+  if (defined('CURLOPT_PROTOCOLS') && defined('CURLPROTO_HTTP') && defined('CURLPROTO_HTTPS')) {
+    curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
+  }
+  if (defined('CURLOPT_REDIR_PROTOCOLS') && defined('CURLPROTO_HTTP') && defined('CURLPROTO_HTTPS')) {
+    curl_setopt($ch, CURLOPT_REDIR_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
+  }
+  if (defined('CURLOPT_MAXFILESIZE')) {
+    curl_setopt($ch, CURLOPT_MAXFILESIZE, 5 * 1024 * 1024);
+  }
   curl_setopt($ch, CURLOPT_HTTPHEADER, $reqHeaders);
   curl_setopt($ch, CURLOPT_ENCODING, '');
   curl_setopt($ch, CURLOPT_HEADERFUNCTION, function ($chHandle, $headerLine) use (&$respHeaders) {
@@ -584,11 +628,12 @@ function hm_curl_single_hop($url, $method, $reqHeaders, $body, $timeout, $pinIp)
 function hm_http_request($url, $method = 'GET', $headers = array(), $body = null, $timeout = 10) {
   $ua = 'Mozilla/5.0 (compatible; AdityaPortfolioSync/1.0)';
   $timeout = max(2, (int) $timeout);
+  $maxBytes = 5 * 1024 * 1024;
   $hasUa = false;
   $cleanHeaders = array();
   if (is_array($headers)) {
     foreach ($headers as $h) {
-      $hStr = trim((string) $h);
+      $hStr = trim(str_replace(array("\r", "\n"), '', (string) $h));
       if ($hStr === '') {
         continue;
       }
@@ -601,6 +646,18 @@ function hm_http_request($url, $method = 'GET', $headers = array(), $body = null
   $reqHeaders = $hasUa ? $cleanHeaders : array_merge(array('User-Agent: ' . $ua), $cleanHeaders);
   $lastError = '';
 
+  $url = trim(str_replace(array("\r", "\n"), '', (string) $url));
+  $initParts = @parse_url($url);
+  $initScheme = (is_array($initParts) && !empty($initParts['scheme'])) ? strtolower($initParts['scheme']) : '';
+  $initHost = (is_array($initParts) && !empty($initParts['host'])) ? $initParts['host'] : '';
+  if (($initScheme !== 'http' && $initScheme !== 'https') || $initHost === '') {
+    return array('ok' => false, 'status' => 0, 'error' => 'Invalid URL', 'body' => '');
+  }
+  $initIps = hm_resolve_ipv4($initHost);
+  if (empty($initIps)) {
+    return array('ok' => false, 'status' => 0, 'error' => 'Blocked or unresolvable host', 'body' => '');
+  }
+
   // Layer 1: PHP IPv4 pre-resolution + cURL CURLOPT_RESOLVE with manual up to 3-hop redirects
   if (function_exists('curl_init')) {
     $currentUrl = $url;
@@ -612,17 +669,18 @@ function hm_http_request($url, $method = 'GET', $headers = array(), $body = null
       $scheme = (is_array($parts) && !empty($parts['scheme'])) ? strtolower($parts['scheme']) : '';
       $host = (is_array($parts) && !empty($parts['host'])) ? $parts['host'] : '';
       if (($scheme !== 'http' && $scheme !== 'https') || $host === '') {
-        $lastError = 'Invalid URL';
-        break;
+        return array('ok' => false, 'status' => 0, 'error' => 'Invalid URL', 'body' => '');
       }
 
       $ips = hm_resolve_ipv4($host);
-      $firstIp = !empty($ips) ? $ips[0] : '';
+      if (empty($ips)) {
+        return array('ok' => false, 'status' => 0, 'error' => 'Blocked or unresolvable host', 'body' => '');
+      }
+      $firstIp = $ips[0];
       $hopRes = hm_curl_single_hop($currentUrl, $currentMethod, $reqHeaders, $currentBody, $timeout, $firstIp);
 
-      if ($hopRes['res'] === false || $hopRes['status'] === 0) {
-        $retryIp = (count($ips) > 1) ? $ips[1] : '';
-        $hopRes = hm_curl_single_hop($currentUrl, $currentMethod, $reqHeaders, $currentBody, $timeout, $retryIp);
+      if (($hopRes['res'] === false || $hopRes['status'] === 0) && count($ips) > 1) {
+        $hopRes = hm_curl_single_hop($currentUrl, $currentMethod, $reqHeaders, $currentBody, $timeout, $ips[1]);
       }
 
       if ($hopRes['res'] === false || $hopRes['status'] === 0) {
@@ -642,12 +700,22 @@ function hm_http_request($url, $method = 'GET', $headers = array(), $body = null
         $nextUrl = hm_resolve_redirect_url($currentUrl, $hopRes['location']);
         $nextParts = @parse_url($nextUrl);
         $nextScheme = (is_array($nextParts) && !empty($nextParts['scheme'])) ? strtolower($nextParts['scheme']) : '';
-        if (($nextScheme !== 'http' && $nextScheme !== 'https') || empty($nextParts['host'])) {
+        $nextHost = (is_array($nextParts) && !empty($nextParts['host'])) ? $nextParts['host'] : '';
+        if (($nextScheme !== 'http' && $nextScheme !== 'https') || $nextHost === '') {
           return array(
             'ok' => false,
             'status' => $hopRes['status'],
             'error' => 'Invalid redirect target',
-            'body' => (string) $hopRes['res'],
+            'body' => '',
+          );
+        }
+        $nextIps = hm_resolve_ipv4($nextHost);
+        if (empty($nextIps)) {
+          return array(
+            'ok' => false,
+            'status' => $hopRes['status'],
+            'error' => 'Blocked redirect target',
+            'body' => '',
           );
         }
         if ($hopRes['status'] === 303 || (($hopRes['status'] === 301 || $hopRes['status'] === 302) && $currentMethod === 'POST')) {
@@ -658,58 +726,107 @@ function hm_http_request($url, $method = 'GET', $headers = array(), $body = null
         continue;
       }
 
+      $bodyStr = (string) $hopRes['res'];
+      if (strlen($bodyStr) > $maxBytes) {
+        return array('ok' => false, 'status' => $hopRes['status'], 'error' => 'Response exceeds 5 MB limit', 'body' => '');
+      }
+
       return array(
         'ok' => ($hopRes['status'] >= 200 && $hopRes['status'] < 300),
         'status' => $hopRes['status'],
         'error' => '',
-        'body' => (string) $hopRes['res'],
+        'body' => $bodyStr,
       );
     }
   }
 
-  // Layer 2: PHP file_get_contents() stream context fallback
+  // Layer 2: PHP file_get_contents() stream context fallback (manual redirects, no automatic follow_location)
   $streamHeaders = $reqHeaders;
   $streamHeaders[] = 'Connection: close';
-  $opts = array(
-    'http' => array(
-      'method'           => strtoupper((string) $method),
-      'header'           => implode("\r\n", $streamHeaders) . "\r\n",
-      'timeout'          => $timeout,
-      'protocol_version' => '1.1',
-      'ignore_errors'    => true,
-      'max_redirects'    => 3,
-    ),
-    'ssl' => array(
-      'verify_peer'      => true,
-      'verify_peer_name' => true,
-      'SNI_enabled'      => true,
-    ),
-  );
-  if ($body !== null && strtoupper((string) $method) !== 'GET' && strtoupper((string) $method) !== 'HEAD') {
-    $opts['http']['content'] = (string) $body;
-  }
-  $http_response_header = array();
-  $ctx = stream_context_create($opts);
-  $res = @file_get_contents($url, false, $ctx);
-  $status = 0;
-  $isGzip = false;
-  if (isset($http_response_header) && is_array($http_response_header)) {
-    foreach ($http_response_header as $hLine) {
-      if (preg_match('/^HTTP\/\S+\s+(\d{3})/', $hLine, $m)) {
-        $status = (int) $m[1];
-        $isGzip = false;
-      } elseif (stripos($hLine, 'content-encoding:') === 0 && stripos($hLine, 'gzip') !== false) {
-        $isGzip = true;
+  $currentUrl = $url;
+  $currentMethod = strtoupper((string) $method);
+  $currentBody = $body;
+
+  for ($hop = 0; $hop <= 3; $hop++) {
+    $parts = @parse_url($currentUrl);
+    $scheme = (is_array($parts) && !empty($parts['scheme'])) ? strtolower($parts['scheme']) : '';
+    $host = (is_array($parts) && !empty($parts['host'])) ? $parts['host'] : '';
+    if (($scheme !== 'http' && $scheme !== 'https') || $host === '') {
+      return array('ok' => false, 'status' => 0, 'error' => 'Invalid URL', 'body' => '');
+    }
+    $ips = hm_resolve_ipv4($host);
+    if (empty($ips)) {
+      return array('ok' => false, 'status' => 0, 'error' => 'Blocked or unresolvable host', 'body' => '');
+    }
+
+    $opts = array(
+      'http' => array(
+        'method'           => $currentMethod,
+        'header'           => implode("\r\n", $streamHeaders) . "\r\n",
+        'timeout'          => $timeout,
+        'protocol_version' => '1.1',
+        'ignore_errors'    => true,
+        'follow_location'  => 0,
+        'max_redirects'    => 0,
+      ),
+      'ssl' => array(
+        'verify_peer'      => true,
+        'verify_peer_name' => true,
+        'SNI_enabled'      => true,
+      ),
+    );
+    if ($currentBody !== null && $currentMethod !== 'GET' && $currentMethod !== 'HEAD') {
+      $opts['http']['content'] = (string) $currentBody;
+    }
+    $http_response_header = array();
+    $ctx = stream_context_create($opts);
+    $res = @file_get_contents($currentUrl, false, $ctx, 0, $maxBytes + 1);
+    $status = 0;
+    $isGzip = false;
+    $location = '';
+    if (isset($http_response_header) && is_array($http_response_header)) {
+      foreach ($http_response_header as $hLine) {
+        if (preg_match('/^HTTP\/\S+\s+(\d{3})/', $hLine, $m)) {
+          $status = (int) $m[1];
+          $isGzip = false;
+          $location = '';
+        } elseif (stripos($hLine, 'content-encoding:') === 0 && stripos($hLine, 'gzip') !== false) {
+          $isGzip = true;
+        } elseif (preg_match('/^Location:\s*(.+)$/i', trim($hLine), $lm)) {
+          $location = trim($lm[1]);
+        }
       }
     }
-  }
-  if ($res !== false && $status > 0) {
+    if ($res === false || $status <= 0) {
+      break;
+    }
     $bodyStr = (string) $res;
+    if (strlen($bodyStr) > $maxBytes) {
+      return array('ok' => false, 'status' => $status, 'error' => 'Response exceeds 5 MB limit', 'body' => '');
+    }
     if (($isGzip || substr($bodyStr, 0, 2) === "\x1f\x8b") && function_exists('gzdecode')) {
       $decoded = @gzdecode($bodyStr);
       if ($decoded !== false) {
         $bodyStr = $decoded;
       }
+    }
+    if ($status >= 300 && $status < 400 && $location !== '') {
+      if ($hop >= 3) {
+        return array('ok' => false, 'status' => $status, 'error' => 'Stream redirect limit exceeded', 'body' => '');
+      }
+      $nextUrl = hm_resolve_redirect_url($currentUrl, $location);
+      $nextParts = @parse_url($nextUrl);
+      $nextScheme = (is_array($nextParts) && !empty($nextParts['scheme'])) ? strtolower($nextParts['scheme']) : '';
+      $nextHost = (is_array($nextParts) && !empty($nextParts['host'])) ? $nextParts['host'] : '';
+      if (($nextScheme !== 'http' && $nextScheme !== 'https') || $nextHost === '' || empty(hm_resolve_ipv4($nextHost))) {
+        return array('ok' => false, 'status' => $status, 'error' => 'Blocked or invalid redirect target', 'body' => '');
+      }
+      if ($status === 303 || (($status === 301 || $status === 302) && $currentMethod === 'POST')) {
+        $currentMethod = 'GET';
+        $currentBody = null;
+      }
+      $currentUrl = $nextUrl;
+      continue;
     }
     return array(
       'ok'     => ($status >= 200 && $status < 300),
@@ -733,13 +850,12 @@ function hm_http_request($url, $method = 'GET', $headers = array(), $body = null
       $scheme = (is_array($parts) && !empty($parts['scheme'])) ? strtolower($parts['scheme']) : '';
       $host = (is_array($parts) && !empty($parts['host'])) ? $parts['host'] : '';
       if (($scheme !== 'http' && $scheme !== 'https') || $host === '') {
-        break;
+        return array('ok' => false, 'status' => 0, 'error' => 'Invalid URL', 'body' => '');
       }
       $port = !empty($parts['port']) ? (int) $parts['port'] : ($scheme === 'https' ? 443 : 80);
       $ips = hm_resolve_ipv4($host);
       if (empty($ips)) {
-        $lastError = 'DNS IPv4 resolution failed for ' . $host;
-        break;
+        return array('ok' => false, 'status' => 0, 'error' => 'Blocked or unresolvable host', 'body' => '');
       }
 
       $sock = false;
@@ -772,8 +888,9 @@ function hm_http_request($url, $method = 'GET', $headers = array(), $body = null
 
       @stream_set_timeout($sock, $timeout);
       $reqPath = (!empty($parts['path']) ? $parts['path'] : '/') . (!empty($parts['query']) ? ('?' . $parts['query']) : '');
+      $reqPath = str_replace(array("\r", "\n"), '', $reqPath);
       $isDefaultPort = (($scheme === 'https' && $port === 443) || ($scheme === 'http' && $port === 80));
-      $hostHeader = $host . ($isDefaultPort ? '' : (':' . $port));
+      $hostHeader = str_replace(array("\r", "\n"), '', $host) . ($isDefaultPort ? '' : (':' . $port));
 
       $reqLines = array(
         $currentMethod . ' ' . $reqPath . ' HTTP/1.1',
@@ -815,6 +932,7 @@ function hm_http_request($url, $method = 'GET', $headers = array(), $body = null
 
       $rawResp = '';
       $timedOut = false;
+      $tooLarge = false;
       while (!feof($sock)) {
         $chunk = @fread($sock, 8192);
         if ($chunk === false) {
@@ -828,10 +946,17 @@ function hm_http_request($url, $method = 'GET', $headers = array(), $body = null
           }
           continue;
         }
+        if (strlen($rawResp) + strlen($chunk) > $maxBytes) {
+          $tooLarge = true;
+          break;
+        }
         $rawResp .= $chunk;
       }
       @fclose($sock);
 
+      if ($tooLarge) {
+        return array('ok' => false, 'status' => 0, 'error' => 'Socket response exceeds 5 MB limit', 'body' => '');
+      }
       if ($timedOut || $rawResp === '') {
         $lastError = $timedOut ? 'Socket read timed out' : 'Empty socket response';
         break;
@@ -891,13 +1016,14 @@ function hm_http_request($url, $method = 'GET', $headers = array(), $body = null
 
       if ($sockStatus >= 300 && $sockStatus < 400 && $sockLocation !== '') {
         if ($hop >= 3) {
-          return array('ok' => false, 'status' => $sockStatus, 'error' => 'Socket redirect limit exceeded', 'body' => $respBody);
+          return array('ok' => false, 'status' => $sockStatus, 'error' => 'Socket redirect limit exceeded', 'body' => '');
         }
         $nextUrl = hm_resolve_redirect_url($currentUrl, $sockLocation);
         $nextParts = @parse_url($nextUrl);
         $nextScheme = (is_array($nextParts) && !empty($nextParts['scheme'])) ? strtolower($nextParts['scheme']) : '';
-        if (($nextScheme !== 'http' && $nextScheme !== 'https') || empty($nextParts['host'])) {
-          return array('ok' => false, 'status' => $sockStatus, 'error' => 'Invalid redirect target', 'body' => $respBody);
+        $nextHost = (is_array($nextParts) && !empty($nextParts['host'])) ? $nextParts['host'] : '';
+        if (($nextScheme !== 'http' && $nextScheme !== 'https') || $nextHost === '' || empty(hm_resolve_ipv4($nextHost))) {
+          return array('ok' => false, 'status' => $sockStatus, 'error' => 'Blocked or invalid redirect target', 'body' => '');
         }
         if ($sockStatus === 303 || (($sockStatus === 301 || $sockStatus === 302) && $currentMethod === 'POST')) {
           $currentMethod = 'GET';
@@ -2006,18 +2132,24 @@ function hm_sync_all($cfg, $forcedSourceResults = null, $syncProjects = true, $o
   }
 }
 
+function hm_is_allowed_cors_origin($cfg, $origin = null) {
+  if ($origin === null) {
+    $origin = isset($_SERVER['HTTP_ORIGIN']) ? trim((string) $_SERVER['HTTP_ORIGIN']) : '';
+  }
+  if ($origin === '') {
+    return true;
+  }
+  $corsOrigins = (!empty($cfg['cors_origins']) && is_array($cfg['cors_origins'])) ? $cfg['cors_origins'] : array();
+  return in_array($origin, $corsOrigins, true);
+}
+
 function hm_send_cors_headers($cfg, $methods = 'GET, OPTIONS', $allowHeaders = 'Content-Type') {
   $origin = isset($_SERVER['HTTP_ORIGIN']) ? trim((string) $_SERVER['HTTP_ORIGIN']) : '';
-  $allowedOrigin = '';
-  if ($origin !== '' && !empty($cfg['cors_origins']) && in_array($origin, $cfg['cors_origins'], true)) {
-    $allowedOrigin = $origin;
+  $corsOrigins = (!empty($cfg['cors_origins']) && is_array($cfg['cors_origins'])) ? $cfg['cors_origins'] : array();
+  if ($origin !== '' && in_array($origin, $corsOrigins, true)) {
+    header('Access-Control-Allow-Origin: ' . $origin);
   }
-  if ($allowedOrigin !== '') {
-    header('Access-Control-Allow-Origin: ' . $allowedOrigin);
-    header('Vary: Origin');
-  } else {
-    header('Access-Control-Allow-Origin: *');
-  }
+  header('Vary: Origin');
   header('Access-Control-Allow-Methods: ' . $methods);
   header('Access-Control-Allow-Headers: ' . $allowHeaders);
   header('Content-Type: application/json; charset=utf-8');
