@@ -7,7 +7,7 @@
 require_once __DIR__ . '/heatmap-lib.php';
 
 $cfg = hm_load_config();
-hm_send_cors_headers($cfg, 'GET, OPTIONS', 'Content-Type');
+hm_send_cors_headers($cfg, 'GET, OPTIONS', 'Content-Type, X-Heatmap-Secret');
 
 $method = isset($_SERVER['REQUEST_METHOD']) ? strtoupper($_SERVER['REQUEST_METHOD']) : 'GET';
 if ($method === 'OPTIONS') {
@@ -22,8 +22,9 @@ if ($method !== 'GET') {
 }
 
 $forceRefresh = false;
-if (!empty($_GET['refresh']) && !empty($cfg['sync_secret']) && isset($_GET['key'])) {
-  if (hash_equals((string) $cfg['sync_secret'], (string) $_GET['key'])) {
+$hdrSecret = isset($_SERVER['HTTP_X_HEATMAP_SECRET']) ? (string) $_SERVER['HTTP_X_HEATMAP_SECRET'] : '';
+if (!empty($_GET['refresh']) && !empty($cfg['sync_secret']) && $hdrSecret !== '') {
+  if (hash_equals((string) $cfg['sync_secret'], $hdrSecret)) {
     $forceRefresh = true;
   }
 }

@@ -8,23 +8,7 @@
 require_once __DIR__ . '/heatmap-lib.php';
 
 $cfg = hm_load_config();
-
-// Dynamic CORS header handling for rajadityaaa23.dev and localhost
-$origin = isset($_SERVER['HTTP_ORIGIN']) ? trim((string) $_SERVER['HTTP_ORIGIN']) : '';
-$allowedOrigin = '';
-if ($origin !== '' && !empty($cfg['cors_origins']) && in_array($origin, $cfg['cors_origins'], true)) {
-  $allowedOrigin = $origin;
-}
-if ($allowedOrigin !== '') {
-  header('Access-Control-Allow-Origin: ' . $allowedOrigin);
-  header('Vary: Origin');
-} else {
-  header('Access-Control-Allow-Origin: *');
-}
-header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, X-Heatmap-Secret');
-header('Content-Type: application/json; charset=utf-8');
-header('X-Content-Type-Options: nosniff');
+hm_send_cors_headers($cfg, 'GET, POST, OPTIONS', 'Content-Type, X-Heatmap-Secret');
 
 $method = isset($_SERVER['REQUEST_METHOD']) ? strtoupper($_SERVER['REQUEST_METHOD']) : 'GET';
 if ($method === 'OPTIONS') {
@@ -34,6 +18,11 @@ if ($method === 'OPTIONS') {
 
 // Optional secret-protected ingest/manual sync push (e.g., if a GitHub Action pushes private/WAF-protected platform counts)
 if ($method === 'POST') {
+  if (!hm_is_allowed_cors_origin($cfg)) {
+    http_response_code(403);
+    echo json_encode(array('ok' => false, 'error' => 'Forbidden origin'));
+    exit;
+  }
   $secret = isset($cfg['sync_secret']) ? (string) $cfg['sync_secret'] : '';
   $hdr = isset($_SERVER['HTTP_X_HEATMAP_SECRET']) ? (string) $_SERVER['HTTP_X_HEATMAP_SECRET'] : '';
   if ($secret === '' || $hdr === '' || !hash_equals($secret, $hdr)) {
@@ -41,7 +30,23 @@ if ($method === 'POST') {
     echo json_encode(array('ok' => false, 'error' => 'Forbidden'));
     exit;
   }
-  $raw = file_get_contents('php://input');
+  $maxBytes = 1048576;
+  $contentLength = isset($_SERVER['CONTENT_LENGTH']) ? (int) $_SERVER['CONTENT_LENGTH'] : 0;
+  if ($contentLength > $maxBytes) {
+    http_response_code(413);
+    echo json_encode(array('ok' => false, 'error' => 'Payload too large'));
+    exit;
+  }
+  $inFp = @fopen('php://input', 'rb');
+  $raw = $inFp ? @stream_get_contents($inFp, $maxBytes + 1) : false;
+  if ($inFp) {
+    @fclose($inFp);
+  }
+  if ($raw === false || strlen($raw) > $maxBytes) {
+    http_response_code(413);
+    echo json_encode(array('ok' => false, 'error' => 'Payload too large'));
+    exit;
+  }
   $body = json_decode((string) $raw, true);
   if (!is_array($body) || empty($body['platforms']) || !is_array($body['platforms'])) {
     http_response_code(400);
@@ -54,10 +59,17 @@ if ($method === 'POST') {
   exit;
 }
 
-// Protected on-demand refresh query
+if ($method !== 'GET') {
+  http_response_code(405);
+  echo json_encode(array('ok' => false, 'error' => 'Method not allowed'));
+  exit;
+}
+
+// Protected on-demand refresh query (secret passed via X-Heatmap-Secret header, never URL query string)
 $forceSync = false;
-if (!empty($_GET['refresh']) && !empty($cfg['sync_secret']) && isset($_GET['key'])) {
-  if (hash_equals((string) $cfg['sync_secret'], (string) $_GET['key'])) {
+$hdrSecret = isset($_SERVER['HTTP_X_HEATMAP_SECRET']) ? (string) $_SERVER['HTTP_X_HEATMAP_SECRET'] : '';
+if (!empty($_GET['refresh']) && !empty($cfg['sync_secret']) && $hdrSecret !== '') {
+  if (hash_equals((string) $cfg['sync_secret'], $hdrSecret)) {
     $forceSync = true;
   }
 }

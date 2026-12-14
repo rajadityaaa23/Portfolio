@@ -1,7 +1,8 @@
 # Apache configuration for Next.js Static Export on cPanel / Apache
 
-# 1. Custom 404 Error Page
+# 1. Custom 404 Error Page & Disable Directory Listings Safely (LiteSpeed/cPanel safe)
 ErrorDocument 404 /404.html
+IndexIgnore *
 
 # 2. Canonical HTTPS Redirect (localhost-safe) & Clean URL Routing
 <IfModule mod_rewrite.c>
@@ -14,10 +15,12 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP_HOST} !^127\.0\.0\.1(:[0-9]+)?$ [NC]
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # Block direct HTTP access to cron scripts, SQL schemas, config files, backups, and sync lock
+  # Block direct HTTP access to cron scripts, SQL schemas, config files, backups, lock files, and PHP inside certs/
   RewriteRule ^cron/ - [F,L]
   RewriteRule ^api/(\.heatmap-config\.php|schema\.sql|schema-certs\.sql|heatmap-config\.example\.php)$ - [F,L]
   RewriteRule ^data/(backups/|\.sync\.lock$) - [F,L]
+  RewriteRule ^data/.*\.lock$ - [NC,F,L]
+  RewriteRule ^certs/.*\.(php[0-9]?|phtml|phar)$ - [NC,F,L]
 
   # Redirect clean URLs to .html files if they exist
   RewriteCond %{REQUEST_FILENAME} !-d
