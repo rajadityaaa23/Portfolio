@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" id="themeColorMeta" content="#FAF9F6">
+<meta name="theme-color" id="themeColorMeta" content="#FDF6DF">
 <script>
 (function(){
   try {
@@ -14,7 +14,7 @@
     var t = (p === 'dark' || p === 'light') ? p : (s === 'dark' ? 'dark' : 'light');
     document.documentElement.dataset.theme = t;
     var m = document.getElementById('themeColorMeta');
-    if (m) m.setAttribute('content', t === 'dark' ? '#0A0B0E' : '#FAF9F6');
+    if (m) m.setAttribute('content', t === 'dark' ? '#0A0B0E' : '#FDF6DF');
   } catch (e) {
     document.documentElement.dataset.theme = 'light';
   }
@@ -62,7 +62,7 @@
   ]
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='9' fill='%23FAF9F6'/%3E%3Cpolygon points='22,4 36,10 40,22 36,34 22,40 8,34 4,22 8,10' fill='none' stroke='%2309090B' stroke-opacity='.28' stroke-width='1.3'/%3E%3Ccircle cx='22' cy='22' r='10.5' fill='%23B91C1C' fill-opacity='.14' stroke='%23B91C1C' stroke-width='1.3'/%3E%3Ccircle cx='33.5' cy='10.5' r='2.2' fill='%23E0231C'/%3E%3Cpath d='M11.5 29.5L17 14.5L22 29.5M13.6 24.5H19.9M24 29.5V14.5H29C31.8 14.5 31.8 22 29 22H24M27.6 22L32.2 29.5' fill='none' stroke='%2309090B' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='9' fill='%23FDF6DF'/%3E%3Cpolygon points='22,4 36,10 40,22 36,34 22,40 8,34 4,22 8,10' fill='none' stroke='%2309090B' stroke-opacity='.28' stroke-width='1.3'/%3E%3Ccircle cx='22' cy='22' r='10.5' fill='%23B91C1C' fill-opacity='.14' stroke='%23B91C1C' stroke-width='1.3'/%3E%3Ccircle cx='33.5' cy='10.5' r='2.2' fill='%23E0231C'/%3E%3Cpath d='M11.5 29.5L17 14.5L22 29.5M13.6 24.5H19.9M24 29.5V14.5H29C31.8 14.5 31.8 22 29 22H24M27.6 22L32.2 29.5' fill='none' stroke='%2309090B' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 <link rel="preload" href="/profile_new.webp" as="image" fetchpriority="high">
@@ -77,8 +77,8 @@
 /* ============================================================= tokens */
 :root{
   color-scheme: light;
-  --ink:#FAF9F6;
-  --ink-2:#F2F0EA;
+  --ink:#FDF6DF;
+  --ink-2:#F7EBC5;
   --bone:#09090B;
   --bone-strong:#000000;
   --bone-soft:#111115;
@@ -96,8 +96,8 @@
   --vermilion:#E0231C;
   --ember:#991B1B;
   --gold:#B91C1C;
-  --nav-bg:rgba(250,249,246,.92);
-  --nav-drawer-bg:#FFFFFF;
+  --nav-bg:rgba(253,246,223,.92);
+  --nav-drawer-bg:#FAF0D1;
   --nav-cta-bg:#09090B;
   --nav-cta-bd:#09090B;
   --nav-cta-ink:#FFFFFF;
@@ -108,29 +108,29 @@
   --cta-accent-ink:#FFFFFF;
   --cta-accent-hover-bg:#09090B;
   --cta-accent-hover-ink:#FFFFFF;
-  --surface-card:#FFFFFF;
-  --surface-edu:#FFFFFF;
-  --surface-contact:#FFFFFF;
-  --surface-contact-hi:#FFFFFF;
-  --surface-card-grad:#FFFFFF;
-  --surface-card-active:#FFFFFF;
-  --surface-card-slim:#F5F3EE;
-  --surface-portrait:#FFFFFF;
+  --surface-card:#FAF0D1;
+  --surface-edu:#FAF0D1;
+  --surface-contact:#FAF0D1;
+  --surface-contact-hi:#FDF6DF;
+  --surface-card-grad:#FAF0D1;
+  --surface-card-active:#FDF6DF;
+  --surface-card-slim:#F7EBC5;
+  --surface-portrait:#FAF0D1;
   --surface-portrait-shadow:0 16px 38px -12px rgba(9,9,11,.12);
   --surface-card-shadow:0 2px 10px rgba(9,9,11,.045);
   --surface-card-shadow-active:0 14px 32px rgba(9,9,11,.09), 0 0 0 1px rgba(185,28,28,.28);
-  --surface-subtle:#F6F5F0;
-  --surface-subtle-2:#EEECE5;
+  --surface-subtle:#F9EFC9;
+  --surface-subtle-2:#F3E4B5;
   --surface-pill:rgba(9,9,11,.05);
   --surface-pill-bd:rgba(9,9,11,.14);
-  --surface-assignment:#F7F6F2;
-  --surface-les:#FFFFFF;
-  --surface-les-2:#FAF9F6;
-  --surface-les-expert:#FDF4F4;
+  --surface-assignment:#F7EBC5;
+  --surface-les:#FAF0D1;
+  --surface-les-2:#FDF6DF;
+  --surface-les-expert:#F9E9D8;
   --surface-modal-bg:rgba(9,9,11,.44);
-  --surface-modal-dialog:#FFFFFF;
-  --surface-frame:#F2F0EA;
-  --surface-select-opt:#FFFFFF;
+  --surface-modal-dialog:#FAF0D1;
+  --surface-frame:#F7EBC5;
+  --surface-select-opt:#FAF0D1;
   --select-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' stroke='%2309090B' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --name-vessel-stroke:rgba(9,9,11,.78);
   --name-vessel-fill:rgba(255,255,255,.32);
@@ -139,8 +139,8 @@
   --text-shadow-display:none;
   --text-shadow-body:none;
   --quote-shadow:none;
-  --gold-tx:#991B1B;
-  --gold-tx-bright:#991B1B;
+  --gold-tx:#7A1616;
+  --gold-tx-bright:#7A1616;
   --gold-accent:#B91C1C;
   --gold-bg:rgba(185,28,28,.08);
   --gold-bd:rgba(185,28,28,.28);
@@ -161,7 +161,7 @@
   --track-bg:rgba(9,9,11,.08);
   --track-bd:rgba(9,9,11,.08);
   --cta-primary-tx:#991B1B;
-  --hm-0-bg:#ECEAE3;
+  --hm-0-bg:#F1E3B6;
   --hm-0-bd:rgba(9,9,11,.08);
   --hm-1-bg:#FECACA;
   --hm-1-bd:#FCA5A5;
@@ -306,6 +306,36 @@ a,button,.card-graph-card,.sem-card,.li-cert-card,.hm-cell{ -webkit-tap-highligh
   transition:opacity .85s var(--ease-out);
 }
 .kage-bg-canvas.is-ready{ opacity:1; }
+/* Warm golden-amber atmospheric sun-wash for light mode (GPU-composited transform + opacity only) */
+@keyframes sunwash-drift-a{
+  0%, 100%{ transform:translate3d(-4%, -3%, 0) scale3d(1, 1, 1); opacity:0.78; }
+  50%{ transform:translate3d(4%, 3%, 0) scale3d(1.06, 1.04, 1); opacity:0.95; }
+}
+@keyframes sunwash-drift-b{
+  0%, 100%{ transform:translate3d(3%, 2%, 0) scale3d(1, 1, 1); opacity:0.62; }
+  50%{ transform:translate3d(-4%, -3%, 0) scale3d(1.07, 1.05, 1); opacity:0.84; }
+}
+.light-sunwash{
+  position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+  opacity:1; transition:opacity .45s var(--ease-out);
+}
+:root[data-theme="dark"] .light-sunwash{ opacity:0; }
+.light-sunwash-orb{
+  position:absolute; border-radius:50%; will-change:transform, opacity; pointer-events:none;
+}
+.light-sunwash-orb--a{
+  top:-18%; right:-10%; width:72vw; height:72vw; max-width:960px; max-height:960px;
+  background:radial-gradient(circle, rgba(245,158,11,0.20) 0%, rgba(251,191,36,0.10) 42%, rgba(253,246,223,0) 72%);
+  animation:sunwash-drift-a 16s ease-in-out infinite;
+}
+.light-sunwash-orb--b{
+  bottom:-22%; left:-14%; width:68vw; height:68vw; max-width:900px; max-height:900px;
+  background:radial-gradient(circle, rgba(224,35,28,0.09) 0%, rgba(245,158,11,0.12) 40%, rgba(253,246,223,0) 72%);
+  animation:sunwash-drift-b 20s ease-in-out infinite;
+}
+@media (prefers-reduced-motion:reduce){
+  .light-sunwash-orb--a, .light-sunwash-orb--b{ animation:none; }
+}
 .scroll-particle-canvas{
   position:fixed; inset:0; width:100%; height:100%; display:block;
   z-index:14; pointer-events:none;
@@ -505,7 +535,7 @@ h1,h2,h3{ font-weight:500; margin:0; letter-spacing:-.005em; color:var(--bone-st
   animation:theme-iris-sweep .32s var(--ease-out) forwards;
 }
 .theme-iris[data-iris="light"]{
-  background:radial-gradient(circle, rgba(250,249,246,0.08) 0%, rgba(250,249,246,0.52) 64%, rgba(185,28,28,0.28) 88%, transparent 100%);
+  background:radial-gradient(circle, rgba(253,246,223,0.08) 0%, rgba(253,246,223,0.52) 64%, rgba(185,28,28,0.28) 88%, transparent 100%);
 }
 .theme-iris[data-iris="dark"]{
   background:radial-gradient(circle, rgba(10,11,14,0.14) 0%, rgba(10,11,14,0.60) 64%, rgba(255,90,60,0.28) 88%, transparent 100%);
@@ -585,11 +615,97 @@ h1,h2,h3{ font-weight:500; margin:0; letter-spacing:-.005em; color:var(--bone-st
 .nav-burger:hover i:nth-child(1){ width:17px; }
 
 /* ============================================================= hero */
-.hero{ position:relative; min-height:100svh; padding:calc(var(--nav-h) + clamp(16px,2.8vh,36px)) max(var(--pad), var(--safe-r)) clamp(40px,6vh,72px) max(var(--pad), var(--safe-l)); display:flex; flex-direction:column; justify-content:center; overflow-x:clip; }
-.hero-top{ padding-top:0; max-width:min(560px,46vw); position:relative; z-index:2; will-change:transform, opacity; }
+.hero{ position:relative; min-height:100svh; padding:calc(var(--nav-h) + clamp(14px,2.4vh,30px)) max(var(--pad), var(--safe-r)) clamp(40px,6vh,72px) max(var(--pad), var(--safe-l)); display:flex; flex-direction:column; justify-content:flex-start; gap:clamp(28px, 4.5vh, 48px); overflow-x:clip; }
+.hero-upper{ position:relative; width:100%; min-height:clamp(540px, 74vh, 670px); display:flex; align-items:center; }
+.hero-top{ padding-top:0; max-width:min(580px,47vw); position:relative; z-index:2; will-change:transform, opacity; }
 .hero-top .eyebrow{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
 .hero h1{ margin-bottom:14px; }
-.hero-sub{ max-width:322px; text-shadow:var(--text-shadow-body); margin-bottom:18px; color:var(--bone-soft); }
+.hero-sub{ max-width:340px; text-shadow:var(--text-shadow-body); margin-bottom:16px; color:var(--bone-soft); }
+
+/* ============================================================= hero social links & activity */
+.hero-social-block{
+  margin-top:14px; width:100%; max-width:540px;
+  display:flex; flex-direction:column; gap:10px;
+  will-change:transform, opacity;
+}
+.hero-social-label{
+  font-size:10px; font-weight:500; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--muted); display:flex; align-items:center; gap:8px;
+}
+.hero-social-grid{
+  display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px;
+}
+.hero-social-box{
+  display:flex; align-items:center; gap:9px; padding:9px 11px; border-radius:10px;
+  background:var(--surface-contact); border:1px solid var(--line);
+  box-shadow:var(--surface-card-shadow); text-decoration:none; color:var(--bone-strong);
+  min-width:0; transition:transform .26s var(--ease-out), opacity .24s var(--ease-out);
+}
+.hero-social-box:hover{
+  transform:translate3d(0, -2px, 0); border-color:var(--accent-bd);
+}
+.hero-social-box--primary{
+  border-color:var(--accent-bd); background:var(--surface-contact-hi);
+}
+.hero-social-ico{
+  width:26px; height:26px; border-radius:7px; flex:0 0 auto;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:var(--gold-bg); border:1px solid var(--gold-bd); color:var(--gold-tx);
+}
+.hero-social-txt{
+  display:flex; flex-direction:column; min-width:0;
+}
+.hero-social-txt b{
+  font-size:11.5px; font-weight:500; color:var(--bone-strong); line-height:1.2;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.hero-social-txt span{
+  font-size:9.5px; color:var(--muted-soft); line-height:1.25;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.hero-cp-row{
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px;
+  padding:8px 10px; border-radius:10px;
+  background:var(--surface-subtle); border:1px solid var(--line-soft);
+}
+.hero-cp-title{
+  font-size:9.5px; font-weight:500; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted); margin-right:4px;
+}
+.hero-cp-pill{
+  font-size:10.5px; font-weight:500; letter-spacing:.05em;
+  padding:4px 10px; border-radius:999px;
+  background:var(--surface-pill); border:1px solid var(--surface-pill-bd);
+  color:var(--bone-strong); text-decoration:none;
+  transition:transform .24s var(--ease-out), opacity .24s var(--ease-out);
+}
+.hero-cp-pill:hover{
+  transform:translate3d(0, -1px, 0); border-color:var(--accent-bd); color:var(--accent-strong);
+}
+.hero-activity{
+  width:100%; max-width:1280px; margin:0 auto; position:relative; z-index:2;
+  padding-top:clamp(12px, 2vh, 24px);
+  will-change:transform, opacity;
+}
+.hero-activity .heatmap-panel{
+  max-width:100%; margin-top:24px;
+}
+.hm-sync-btn{
+  appearance:none; -webkit-appearance:none; cursor:pointer;
+  background:var(--surface-pill); border:1px solid var(--line);
+  color:var(--bone-strong); border-radius:8px; padding:7px 12px;
+  font-family:inherit; font-size:11px; font-weight:500; letter-spacing:.08em; text-transform:uppercase;
+  transition:transform .24s var(--ease-out), opacity .24s var(--ease-out);
+}
+.hm-sync-btn:hover{ transform:translate3d(0, -1px, 0); border-color:var(--accent-bd); color:var(--accent-strong); }
+.hm-sync-btn.is-syncing{ opacity:.65; }
+@media (max-width:960px){
+  .hero-upper{ flex-direction:column; align-items:stretch; min-height:auto; }
+  .hero-social-block{ max-width:none; }
+}
+@media (max-width:560px){
+  .hero-social-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
 
 /* ============================================================= resume badges */
 .portrait-resume-badge {
@@ -1655,15 +1771,37 @@ h1,h2,h3{ font-weight:500; margin:0; letter-spacing:-.005em; color:var(--bone-st
 .incubator-stack{
   font-size:11px; color:var(--bone-dim); font-family:ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
+@keyframes card-expand-in{
+  from{ opacity:0; transform:translate3d(0, 8px, 0) scale3d(0.985, 0.985, 1); }
+  to{ opacity:1; transform:translate3d(0, 0, 0) scale3d(1, 1, 1); }
+}
+.expand-hint{
+  font-size:10px; font-weight:500; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--accent); margin-top:auto; padding-top:4px; opacity:.9;
+}
 .projects-grid{
   display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; margin:24px 0 24px;
+  align-items:start;
 }
 .project-card{
-  position:relative; display:flex; flex-direction:column; gap:12px; min-width:0;
+  position:relative; display:flex; flex-direction:column; gap:10px; min-width:0;
   background:var(--surface-subtle); border:1px solid var(--line); border-radius:12px;
-  padding:24px 20px 20px; overflow:visible;
+  padding:18px 20px; overflow:visible; cursor:pointer;
   transition:transform .42s cubic-bezier(.22,1,.36,1), opacity .28s var(--ease-out);
   transform-style:preserve-3d;
+}
+.project-details{
+  display:none; flex-direction:column; gap:12px;
+}
+.project-card.is-expanded .project-details{
+  display:flex; animation:card-expand-in .26s var(--ease-out) forwards;
+}
+.project-card.is-expanded .expand-hint{ display:none; }
+@media (hover:hover) and (pointer:fine){
+  .project-card:hover .project-details{
+    display:flex; animation:card-expand-in .26s var(--ease-out) forwards;
+  }
+  .project-card:hover .expand-hint{ display:none; }
 }
 .project-card--featured{
   background:var(--surface-card);
@@ -2602,7 +2740,7 @@ a.les.les-cert-link:hover .cert-view-pill{ color:var(--emerald-tx-hover); }
 .li-certs-link:hover{ color:var(--emerald-tx-hover); opacity:1; }
 .li-certs-grid{
   display:grid; grid-template-columns:repeat(4, minmax(0, 1fr));
-  gap:16px;
+  gap:16px; align-items:start;
 }
 .li-certs-grid[data-span-first="true"] .li-cert-card:first-child{
   grid-column:span 2;
@@ -2616,11 +2754,24 @@ a.les.les-cert-link:hover .cert-view-pill{ color:var(--emerald-tx-hover); }
   position:relative; overflow:visible;
   text-align:left; font-family:inherit; color:var(--bone);
   width:100%; display:flex; flex-direction:column; gap:10px;
-  padding:20px 24px; border-radius:16px;
+  padding:16px 20px; border-radius:16px;
   background:var(--surface-card); border:1px solid var(--line);
   box-shadow:var(--surface-card-shadow);
   cursor:pointer; transition:transform .42s cubic-bezier(.22,1,.36,1), opacity .28s var(--ease-out);
   transform-style:preserve-3d;
+}
+.li-cert-details{
+  display:none; flex-direction:column; gap:10px;
+}
+.li-cert-card.is-expanded .li-cert-details{
+  display:flex; animation:card-expand-in .26s var(--ease-out) forwards;
+}
+.li-cert-card.is-expanded .expand-hint{ display:none; }
+@media (hover:hover) and (pointer:fine){
+  .li-cert-card:hover .li-cert-details{
+    display:flex; animation:card-expand-in .26s var(--ease-out) forwards;
+  }
+  .li-cert-card:hover .expand-hint{ display:none; }
 }
 .li-cert-card::before{
   content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
@@ -3163,12 +3314,26 @@ body[data-layout-curriculum="b"] .cur-head{ grid-template-columns:minmax(0,.72fr
 body[data-layout-curriculum="b"] .cur{
   display:grid; grid-template-columns:repeat(6,1fr); gap:1px;
   background:var(--line-soft); border:1px solid var(--line-soft);
+  align-items:start;
 }
 body[data-layout-curriculum="b"] .les{
-  display:flex; flex-direction:column; align-items:flex-start; min-height:220px;
-  padding:24px; gap:14px; border:0; background:var(--surface-les); overflow:visible;
+  display:flex; flex-direction:column; align-items:flex-start; min-height:112px;
+  padding:18px 22px; gap:10px; border:0; background:var(--surface-les); overflow:visible;
   transform-style:preserve-3d;
   transition:transform .42s cubic-bezier(.22,1,.36,1), opacity .28s var(--ease-out);
+}
+.les-details{
+  display:none; flex-direction:column; gap:8px; width:100%;
+}
+.les.is-expanded .les-details{
+  display:flex; animation:card-expand-in .26s var(--ease-out) forwards;
+}
+.les.is-expanded .expand-hint{ display:none; }
+@media (hover:hover) and (pointer:fine){
+  .les:hover .les-details{
+    display:flex; animation:card-expand-in .26s var(--ease-out) forwards;
+  }
+  .les:hover .expand-hint{ display:none; }
 }
 body[data-layout-curriculum="b"] .les.is-tilting{ z-index:6; }
 body[data-layout-curriculum="b"] .les.rv-in:hover,
@@ -3182,8 +3347,8 @@ body[data-layout-curriculum="b"] .les > p{ transform:translateZ(14px); }
 body[data-layout-curriculum="b"] .les .t{ transform:translateZ(20px); }
 body[data-layout-curriculum="b"] .les:nth-child(-n+3){
   grid-column: span 2;
-  min-height: 210px;
-  padding: 22px 24px;
+  min-height: 112px;
+  padding: 18px 22px;
 }
 body[data-layout-curriculum="b"] .les h3{
   display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; line-height:1.35;
@@ -3194,8 +3359,8 @@ body[data-layout-curriculum="b"] .les:nth-child(-n+3) h3{
 body[data-layout-curriculum="b"] .les:nth-child(4),
 body[data-layout-curriculum="b"] .les:nth-child(5){
   grid-column: span 3;
-  min-height: 245px;
-  padding: 28px 32px;
+  min-height: 118px;
+  padding: 20px 26px;
   background: var(--surface-les-2);
 }
 body[data-layout-curriculum="b"] .les:nth-child(4) h3,
@@ -3204,13 +3369,13 @@ body[data-layout-curriculum="b"] .les:nth-child(5) h3{
 }
 body[data-layout-curriculum="b"] .les:nth-child(6){
   grid-column: span 6;
-  min-height: 175px;
-  padding: 26px 36px;
+  min-height: 96px;
+  padding: 20px 28px;
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: clamp(18px, 2.5vw, 42px);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
   background: var(--surface-les-expert);
   border: 1px solid var(--accent-bd);
 }
@@ -3496,6 +3661,10 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 <body data-layout-hero="b" data-layout-story="b" data-layout-gallery="b"
       data-layout-curriculum="b" data-layout-closing="b" data-layout-footer="b">
 
+<div class="light-sunwash" aria-hidden="true">
+  <div class="light-sunwash-orb light-sunwash-orb--a"></div>
+  <div class="light-sunwash-orb light-sunwash-orb--b"></div>
+</div>
 <canvas id="kageBgCanvas" class="kage-bg-canvas" aria-hidden="true"></canvas>
 <canvas id="scrollParticleCanvas" class="scroll-particle-canvas" aria-hidden="true"></canvas>
 <div id="scrollProgress" class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
@@ -3538,59 +3707,210 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
 <!-- ============================================================ hero -->
 <section class="hero" id="hero" data-cam="0">
-  <div class="hero-top">
-    <div class="gold-badge" data-rv="fade"><span>B.Tech CSE (AI/ML) Student</span></div>
-    <div class="eyebrow" data-rv="fade">Software &amp; AI/ML Engineer</div>
-    <div class="hero-title-group">
-      <h1 class="display h-hero-big">
-        <span class="sr-only">Aditya Raj</span>
-        <span class="mask-line mask-name" id="heroNameHoverTarget">
-          <span class="hero-name-bottle" id="heroNameBottle" aria-hidden="true">
-            <span class="hero-name-vessel">Aditya Raj</span>
-            <span class="hero-name-liquid-back" id="heroNameLiquidBack">Aditya Raj</span>
-            <span class="hero-name-liquid-front" id="heroNameLiquidFront">Aditya Raj</span>
-            <span class="hero-name-glass-sheen" aria-hidden="true">Aditya Raj</span>
+  <div class="hero-upper">
+    <div class="hero-top">
+      <div class="gold-badge" data-rv="fade"><span>B.Tech CSE (AI/ML) Student</span></div>
+      <div class="eyebrow" data-rv="fade">Software &amp; AI/ML Engineer</div>
+      <div class="hero-title-group">
+        <h1 class="display h-hero-big">
+          <span class="sr-only">Aditya Raj</span>
+          <span class="mask-line mask-name" id="heroNameHoverTarget">
+            <span class="hero-name-bottle" id="heroNameBottle" aria-hidden="true">
+              <span class="hero-name-vessel">Aditya Raj</span>
+              <span class="hero-name-liquid-back" id="heroNameLiquidBack">Aditya Raj</span>
+              <span class="hero-name-liquid-front" id="heroNameLiquidFront">Aditya Raj</span>
+              <span class="hero-name-glass-sheen" aria-hidden="true">Aditya Raj</span>
+            </span>
           </span>
-        </span>
-      </h1>
-      <div class="hero-tagline-quote" id="heroTaglineQuote" data-rv="up">
-        <span class="quote-open">“</span><span class="quote-phrase">Every expert was once a beginner.</span><span class="quote-close">”</span>
+        </h1>
+        <div class="hero-tagline-quote" id="heroTaglineQuote" data-rv="up">
+          <span class="quote-open">“</span><span class="quote-phrase">Every expert was once a beginner.</span><span class="quote-close">”</span>
+        </div>
+      </div>
+      <p class="hero-sub body" data-rv="up">Developing next-generation software, foundational algorithms, and AI/ML architectures.</p>
+
+      <div class="hero-social-block" id="contact" data-rv="up">
+        <div class="hero-social-label">Connect &amp; Channels</div>
+        <div class="hero-social-grid">
+          <a href="mailto:23rajaditya@gmail.com" class="hero-social-box hero-social-box--primary">
+            <span class="hero-social-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" width="14" height="14" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 7L2 7"/></svg>
+            </span>
+            <span class="hero-social-txt"><b>Email</b><span>23rajaditya@gmail.com</span></span>
+          </a>
+          <a href="https://www.linkedin.com/in/rajadityaaa23/" target="_blank" rel="noopener noreferrer" class="hero-social-box">
+            <span class="hero-social-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" width="14" height="14" stroke="currentColor" stroke-width="1.9"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </span>
+            <span class="hero-social-txt"><b>LinkedIn</b><span>/in/rajadityaaa23</span></span>
+          </a>
+          <a href="https://github.com/rajadityaaa23" target="_blank" rel="noopener noreferrer" class="hero-social-box">
+            <span class="hero-social-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" width="14" height="14" stroke="currentColor" stroke-width="1.9"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </span>
+            <span class="hero-social-txt"><b>GitHub</b><span>@rajadityaaa23</span></span>
+          </a>
+          <a href="https://x.com/rajadityaaa23" target="_blank" rel="noopener noreferrer" class="hero-social-box">
+            <span class="hero-social-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" width="14" height="14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+            </span>
+            <span class="hero-social-txt"><b>X / Twitter</b><span>@rajadityaaa23</span></span>
+          </a>
+          <a href="https://www.instagram.com/rajadityaaa23" target="_blank" rel="noopener noreferrer" class="hero-social-box">
+            <span class="hero-social-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" width="14" height="14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+            </span>
+            <span class="hero-social-txt"><b>Instagram</b><span>@rajadityaaa23</span></span>
+          </a>
+        </div>
+        <div class="hero-cp-row">
+          <span class="hero-cp-title">CP Profiles:</span>
+          <a class="hero-cp-pill" href="https://leetcode.com/u/rajadityaaa23/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a>
+          <a class="hero-cp-pill" href="https://codeforces.com/profile/23rajaditya" target="_blank" rel="noopener noreferrer">Codeforces ↗</a>
+          <a class="hero-cp-pill" href="https://www.codechef.com/users/rajadityaaa23" target="_blank" rel="noopener noreferrer">CodeChef ↗</a>
+          <a class="hero-cp-pill" href="https://www.hackerrank.com/profile/rajadityaaa23" target="_blank" rel="noopener noreferrer">HackerRank ↗</a>
+        </div>
       </div>
     </div>
-    <p class="hero-sub body" data-rv="up">Developing next-generation software, foundational algorithms, and AI/ML architectures.</p>
+
+    <div class="portrait-exit-wrap" id="portraitExitWrap">
+      <div class="portrait-box" id="portraitBox" data-rv="fade">
+        <div class="portrait-card" id="portraitCard">
+        <div class="portrait-flag-stage" id="portraitFlagStage">
+          <div class="portrait-flag-pole" aria-hidden="true"></div>
+          <canvas class="portrait-flag-canvas" id="portraitFlagCanvas" aria-hidden="true"></canvas>
+          <img src="/profile_new.webp" alt="Aditya Raj" class="portrait-img" id="portraitImg" width="500" height="500" fetchpriority="high" decoding="async" loading="eager" />
+        </div>
+        <div class="portrait-meta">
+          <div class="portrait-badge"><span>AI/ML · Microsoft Track</span></div>
+          <b>ADITYA RAJ</b>
+          <span>B.Tech CSE (AI/ML) with Microsoft · Chandigarh University</span>
+          <div class="portrait-tags">
+            <span class="portrait-tag">Python</span>
+            <span class="portrait-tag">Azure AI</span>
+            <span class="portrait-tag">C++</span>
+            <span class="portrait-tag">Full-Stack</span>
+            <span class="portrait-tag">GenAI</span>
+          </div>
+          <div class="portrait-actions" style="display:flex; gap:10px; margin-top:14px; align-items:center; flex-wrap:wrap;">
+            <a class="portrait-resume-badge" href="/Resume_ADITYA_RAJ.pdf" target="_blank" rel="noopener noreferrer" title="View Resume (Resume_ADITYA_RAJ.pdf)">
+              <span>View Resume ↗</span>
+            </a>
+            <a class="portrait-download-link" href="/Resume_ADITYA_RAJ.pdf" download="Resume_ADITYA_RAJ.pdf" title="Download Resume_ADITYA_RAJ.pdf">
+              Download ↓
+            </a>
+            <a class="portrait-contact-link" href="mailto:23rajaditya@gmail.com">
+              Contact →
+            </a>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="portrait-exit-wrap" id="portraitExitWrap">
-    <div class="portrait-box" id="portraitBox" data-rv="fade">
-      <div class="portrait-card" id="portraitCard">
-      <div class="portrait-flag-stage" id="portraitFlagStage">
-        <div class="portrait-flag-pole" aria-hidden="true"></div>
-        <canvas class="portrait-flag-canvas" id="portraitFlagCanvas" aria-hidden="true"></canvas>
-        <img src="/profile_new.webp" alt="Aditya Raj" class="portrait-img" id="portraitImg" width="500" height="500" fetchpriority="high" decoding="async" loading="eager" />
-      </div>
-      <div class="portrait-meta">
-        <div class="portrait-badge"><span>AI/ML · Microsoft Track</span></div>
-        <b>ADITYA RAJ</b>
-        <span>B.Tech CSE (AI/ML) with Microsoft · Chandigarh University</span>
-        <div class="portrait-tags">
-          <span class="portrait-tag">Python</span>
-          <span class="portrait-tag">Azure AI</span>
-          <span class="portrait-tag">C++</span>
-          <span class="portrait-tag">Full-Stack</span>
-          <span class="portrait-tag">GenAI</span>
+  <!-- Universal Activity Heat Map (Prominent Front-Page Panel) -->
+  <div class="hero-activity" id="activity" aria-labelledby="hmHeading">
+    <div class="sec-head" data-rv="fade">
+      <span class="k">Cross-Platform Coding Activity</span><span class="rule"></span><span class="k">Live Heat Map</span>
+    </div>
+    <div class="hm-head">
+      <h2 class="display" id="hmHeading" data-rv="up">Universal Activity Heat Map</h2>
+      <p class="body-lg" data-rv="up">Synchronized daily commit and competitive coding cadence across GitHub, LeetCode, Codeforces, CodeChef, and HackerRank—combined into one unified timeline or inspected per platform.</p>
+    </div>
+
+    <div class="heatmap-panel" data-rv="up">
+      <div class="hm-top">
+        <div class="hm-title-wrap">
+          <div class="hm-live-pill">
+            <span id="hmSyncStatus">Live Sync · Baseline Snapshot</span>
+          </div>
+          <h3 class="hm-card-title" id="hmPanelTitle">Overall Activity Across 5 Platforms</h3>
         </div>
-        <div class="portrait-actions" style="display:flex; gap:10px; margin-top:14px; align-items:center; flex-wrap:wrap;">
-          <a class="portrait-resume-badge" href="/Resume_ADITYA_RAJ.pdf" target="_blank" rel="noopener noreferrer" title="View Resume (Resume_ADITYA_RAJ.pdf)">
-            <span>View Resume ↗</span>
-          </a>
-          <a class="portrait-download-link" href="/Resume_ADITYA_RAJ.pdf" download="Resume_ADITYA_RAJ.pdf" title="Download Resume_ADITYA_RAJ.pdf">
-            Download ↓
-          </a>
-          <a class="portrait-contact-link" href="mailto:23rajaditya@gmail.com">
-            Contact →
-          </a>
+        <div class="hm-controls-right">
+          <button type="button" id="hmSyncBtn" class="hm-sync-btn" aria-label="Sync live coding activity">Sync ↻</button>
+          <select id="hmRangeSelect" name="hmRange" class="hm-range-select" aria-label="Select activity timeframe">
+            <option value="rolling">Last 12 Months</option>
+          </select>
         </div>
       </div>
+
+      <div class="hm-tabs" id="hmTabs" role="tablist" aria-label="Filter heat map by coding platform">
+        <span class="hm-tab-indicator" id="hmTabIndicator" aria-hidden="true"></span>
+        <button type="button" class="hm-tab is-active" role="tab" aria-selected="true" data-hm-tab="overall">
+          <span class="hm-tab-dot"></span><span>Overall</span><span class="hm-tab-count" data-hm-count="overall">0</span>
+        </button>
+        <button type="button" class="hm-tab" role="tab" aria-selected="false" data-hm-tab="github">
+          <span class="hm-tab-dot"></span><span>GitHub</span><span class="hm-tab-count" data-hm-count="github">0</span>
+        </button>
+        <button type="button" class="hm-tab" role="tab" aria-selected="false" data-hm-tab="leetcode">
+          <span class="hm-tab-dot"></span><span>LeetCode</span><span class="hm-tab-count" data-hm-count="leetcode">0</span>
+        </button>
+        <button type="button" class="hm-tab" role="tab" aria-selected="false" data-hm-tab="codeforces">
+          <span class="hm-tab-dot"></span><span>Codeforces</span><span class="hm-tab-count" data-hm-count="codeforces">0</span>
+        </button>
+        <button type="button" class="hm-tab" role="tab" aria-selected="false" data-hm-tab="codechef">
+          <span class="hm-tab-dot"></span><span>CodeChef</span><span class="hm-tab-count" data-hm-count="codechef">0</span>
+        </button>
+        <button type="button" class="hm-tab" role="tab" aria-selected="false" data-hm-tab="hackerrank">
+          <span class="hm-tab-dot"></span><span>HackerRank</span><span class="hm-tab-count" data-hm-count="hackerrank">0</span>
+        </button>
+      </div>
+
+      <div class="hm-kpis">
+        <div class="hm-kpi">
+          <span class="hm-kpi-label">Total Activity</span>
+          <b class="hm-kpi-val" id="hmKpiTotal">0</b>
+          <span class="hm-kpi-sub" id="hmKpiUnit">combined events</span>
+        </div>
+        <div class="hm-kpi">
+          <span class="hm-kpi-label">Active Days</span>
+          <b class="hm-kpi-val" id="hmKpiDays">0</b>
+          <span class="hm-kpi-sub" id="hmKpiWindow">in selected window</span>
+        </div>
+        <div class="hm-kpi">
+          <span class="hm-kpi-label">Current Streak</span>
+          <b class="hm-kpi-val" id="hmKpiStreak">0d</b>
+          <span class="hm-kpi-sub">consecutive days</span>
+        </div>
+        <div class="hm-kpi">
+          <span class="hm-kpi-label">Longest Streak</span>
+          <b class="hm-kpi-val" id="hmKpiBest">0d</b>
+          <span class="hm-kpi-sub" id="hmKpiPeak">peak day: 0</span>
+        </div>
+      </div>
+
+      <div class="hm-scroll">
+        <div class="hm-board">
+          <div class="hm-months-row" aria-hidden="true">
+            <span></span>
+            <div class="hm-months" id="hmMonths"></div>
+          </div>
+          <div class="hm-body-row">
+            <div class="hm-weekdays" aria-hidden="true">
+              <span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span>
+            </div>
+            <div class="hm-grid" id="hmGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hm-footer">
+        <div class="hm-inspector" id="hmInspector" aria-live="polite">
+          Loading cross-platform coding activity timeline...
+        </div>
+        <div class="hm-legend-wrap">
+          <a id="hmProfileLink" class="hm-ext-link" href="https://github.com/rajadityaaa23" target="_blank" rel="noopener noreferrer">View GitHub Profile ↗</a>
+          <div class="hm-legend" aria-hidden="true">
+            <span>Less</span>
+            <i class="hm-cell" data-level="0"></i>
+            <i class="hm-cell" data-level="1"></i>
+            <i class="hm-cell" data-level="2"></i>
+            <i class="hm-cell" data-level="3"></i>
+            <i class="hm-cell" data-level="4"></i>
+            <span>More</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -4351,166 +4671,71 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
     <div class="li-certs-grid" id="liCertsGrid"></div>
   </div>
   <div class="cur" id="cur">
-    <a class="les les-cert-link" href="/AZ-900_ADITYA_RAJ.pdf" target="_blank" rel="noopener noreferrer" data-les="0" data-rv="pop">
+    <div class="les les-cert-link" data-les="0" data-rv="pop" tabindex="0" role="button" aria-expanded="false">
       <span class="k">01</span>
-      <div>
-        <h3>AZ-900: Azure Fundamentals<span class="cert-level cert-beginner">Certified</span><span class="cert-stars">★☆☆☆☆</span></h3>
+      <h3>AZ-900: Azure Fundamentals<span class="cert-level cert-beginner">Certified</span><span class="cert-stars">★☆☆☆☆</span></h3>
+      <span class="expand-hint">+ Details</span>
+      <div class="les-details">
         <p style="margin-top:4px;">Microsoft Certified: Azure Fundamentals (Issued Nov 25, 2026). Core cloud concepts, security, architecture, and SLA pricing models.</p>
+        <p>Cloud Core · Verified ID: adxr-sF7K</p>
+        <a class="t cert-view-pill" href="/AZ-900_ADITYA_RAJ.pdf" target="_blank" rel="noopener noreferrer">Certified · View PDF ↗</a>
       </div>
-      <p>Cloud Core · Verified ID: adxr-sF7K</p>
-      <span class="t cert-view-pill">Certified · View PDF ↗</span><i class="bar"></i>
-    </a>
-    <div class="les" data-les="1" data-rv="pop">
+      <i class="bar"></i>
+    </div>
+    <div class="les" data-les="1" data-rv="pop" tabindex="0" role="button" aria-expanded="false">
       <span class="k">02</span>
-      <div>
-        <h3>AI-900: Azure AI Fundamentals<span class="cert-level cert-planned">Planned Sem 2</span><span class="cert-stars">★★☆☆☆</span></h3>
+      <h3>AI-900: Azure AI Fundamentals<span class="cert-level cert-planned">Planned Sem 2</span><span class="cert-stars">★★☆☆☆</span></h3>
+      <span class="expand-hint">+ Details</span>
+      <div class="les-details">
         <p style="margin-top:4px;">Planned Sem 2: Azure AI Fundamentals. Core AI concepts, computer vision &amp; NLP fundamentals. Maps to Foundation of AI course.</p>
+        <p>Foundation AI</p>
+        <span class="t">Sem 2 End</span>
       </div>
-      <p>Foundation AI</p>
-      <span class="t">Sem 2 End</span><i class="bar"></i>
+      <i class="bar"></i>
     </div>
-    <div class="les" data-les="2" data-rv="pop">
+    <div class="les" data-les="2" data-rv="pop" tabindex="0" role="button" aria-expanded="false">
       <span class="k">03</span>
-      <div>
-        <h3>DP-900: Azure Data Fundamentals<span class="cert-level cert-planned">Planned Sem 3</span><span class="cert-stars">★★☆☆☆</span></h3>
+      <h3>DP-900: Azure Data Fundamentals<span class="cert-level cert-planned">Planned Sem 3</span><span class="cert-stars">★★☆☆☆</span></h3>
+      <span class="expand-hint">+ Details</span>
+      <div class="les-details">
         <p style="margin-top:4px;">Planned Sem 3: Relational SQL &amp; NoSQL data concepts, warehouses, and analytics workloads. Maps directly to DBMS course.</p>
+        <p>Data Systems</p>
+        <span class="t">Sem 3 End</span>
       </div>
-      <p>Data Systems</p>
-      <span class="t">Sem 3 End</span><i class="bar"></i>
+      <i class="bar"></i>
     </div>
-    <div class="les" data-les="3" data-rv="pop">
+    <div class="les" data-les="3" data-rv="pop" tabindex="0" role="button" aria-expanded="false">
       <span class="k">04</span>
-      <div>
-        <h3>AI-102: Azure AI Engineer Associate<span class="cert-level cert-associate">Planned Sem 5–6</span><span class="cert-stars">★★★★☆</span></h3>
+      <h3>AI-102: Azure AI Engineer Associate<span class="cert-level cert-associate">Planned Sem 5–6</span><span class="cert-stars">★★★★☆</span></h3>
+      <span class="expand-hint">+ Details</span>
+      <div class="les-details">
         <p style="margin-top:4px;">Planned Sem 5–6: Core AI specialization with Python + Azure AI SDK. End-to-end computer vision, NLP, and cognitive services.</p>
+        <p>AI Engineering</p>
+        <span class="t">Sem 5 — 6</span>
       </div>
-      <p>AI Engineering</p>
-      <span class="t">Sem 5 — 6</span><i class="bar"></i>
+      <i class="bar"></i>
     </div>
-    <div class="les" data-les="4" data-rv="pop">
+    <div class="les" data-les="4" data-rv="pop" tabindex="0" role="button" aria-expanded="false">
       <span class="k">05</span>
-      <div>
-        <h3>DP-203: Azure Data Engineer Associate<span class="cert-level cert-associate">Planned Sem 7</span><span class="cert-stars">★★★★☆</span></h3>
+      <h3>DP-203: Azure Data Engineer Associate<span class="cert-level cert-associate">Planned Sem 7</span><span class="cert-stars">★★★★☆</span></h3>
+      <span class="expand-hint">+ Details</span>
+      <div class="les-details">
         <p style="margin-top:4px;">Planned Sem 7: Data pipelines for ML at scale, Azure Synapse, data lakes, and high-throughput streaming architectures.</p>
+        <p>Data at Scale</p>
+        <span class="t">Sem 7</span>
       </div>
-      <p>Data at Scale</p>
-      <span class="t">Sem 7</span><i class="bar"></i>
+      <i class="bar"></i>
     </div>
-    <div class="les" data-les="5" data-rv="pop">
+    <div class="les" data-les="5" data-rv="pop" tabindex="0" role="button" aria-expanded="false">
       <span class="k">06</span>
-      <div>
-        <h3>AZ-400: DevOps Engineer Expert<span class="cert-level cert-expert">Planned Sem 7–8</span><span class="cert-stars">★★★★★</span></h3>
+      <h3>AZ-400: DevOps Engineer Expert<span class="cert-level cert-expert">Planned Sem 7–8</span><span class="cert-stars">★★★★★</span></h3>
+      <span class="expand-hint">+ Details</span>
+      <div class="les-details">
         <p style="margin-top:4px;">Planned Sem 7–8: CI/CD automation, Kubernetes container orchestration, infra-as-code, and enterprise reliability.</p>
+        <p>DevOps Expert</p>
+        <span class="t">Sem 7 — 8</span>
       </div>
-      <p>DevOps Expert</p>
-      <span class="t">Sem 7 — 8</span><i class="bar"></i>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- ============================================================ chapter III (heat map) -->
-<section class="sec" id="activity" data-cam="3" aria-labelledby="hmHeading">
-<div class="sec-stage">
-  <div class="sec-head" data-rv="fade">
-    <span class="k">Cross-Platform Coding Activity</span><span class="rule"></span><span class="k">Live Heat Map</span>
-  </div>
-  <div class="hm-head">
-    <h2 class="display" id="hmHeading" data-rv="up">Universal Activity Heat Map</h2>
-    <p class="body-lg" data-rv="up">Synchronized daily commit and competitive coding cadence across GitHub, LeetCode, Codeforces, CodeChef, and HackerRank—combined into one unified timeline or inspected per platform.</p>
-  </div>
-
-  <div class="heatmap-panel" data-rv="up">
-    <div class="hm-top">
-      <div class="hm-title-wrap">
-        <div class="hm-live-pill">
-          <span id="hmSyncStatus">Auto-Sync Active · Baseline Snapshot</span>
-        </div>
-        <h3 class="hm-card-title" id="hmPanelTitle">Overall Activity Across 5 Platforms</h3>
-      </div>
-      <div class="hm-controls-right">
-        <select id="hmRangeSelect" name="hmRange" class="hm-range-select" aria-label="Select activity timeframe">
-          <option value="rolling">Last 12 Months</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="hm-tabs" id="hmTabs" role="tablist" aria-label="Filter heat map by coding platform">
-      <span class="hm-tab-indicator" id="hmTabIndicator" aria-hidden="true"></span>
-      <button type="button" class="hm-tab is-active" role="tab" aria-selected="true" data-hm-tab="overall">
-        <span class="hm-tab-dot"></span><span>Overall</span><span class="hm-tab-count" data-hm-count="overall">0</span>
-      </button>
-      <button type="button" class="hm-tab" role="tab" aria-selected="false" data-hm-tab="github">
-        <span class="hm-tab-dot"></span><span>GitHub</span><span class="hm-tab-count" data-hm-count="github">0</span>
-      </button>
-      <button type="button" class="hm-tab" role="tab" aria-selected="false" data-hm-tab="leetcode">
-        <span class="hm-tab-dot"></span><span>LeetCode</span><span class="hm-tab-count" data-hm-count="leetcode">0</span>
-      </button>
-      <button type="button" class="hm-tab" role="tab" aria-selected="false" data-hm-tab="codeforces">
-        <span class="hm-tab-dot"></span><span>Codeforces</span><span class="hm-tab-count" data-hm-count="codeforces">0</span>
-      </button>
-      <button type="button" class="hm-tab" role="tab" aria-selected="false" data-hm-tab="codechef">
-        <span class="hm-tab-dot"></span><span>CodeChef</span><span class="hm-tab-count" data-hm-count="codechef">0</span>
-      </button>
-      <button type="button" class="hm-tab" role="tab" aria-selected="false" data-hm-tab="hackerrank">
-        <span class="hm-tab-dot"></span><span>HackerRank</span><span class="hm-tab-count" data-hm-count="hackerrank">0</span>
-      </button>
-    </div>
-
-    <div class="hm-kpis">
-      <div class="hm-kpi">
-        <span class="hm-kpi-label">Total Activity</span>
-        <b class="hm-kpi-val" id="hmKpiTotal">0</b>
-        <span class="hm-kpi-sub" id="hmKpiUnit">combined events</span>
-      </div>
-      <div class="hm-kpi">
-        <span class="hm-kpi-label">Active Days</span>
-        <b class="hm-kpi-val" id="hmKpiDays">0</b>
-        <span class="hm-kpi-sub" id="hmKpiWindow">in selected window</span>
-      </div>
-      <div class="hm-kpi">
-        <span class="hm-kpi-label">Current Streak</span>
-        <b class="hm-kpi-val" id="hmKpiStreak">0d</b>
-        <span class="hm-kpi-sub">consecutive days</span>
-      </div>
-      <div class="hm-kpi">
-        <span class="hm-kpi-label">Longest Streak</span>
-        <b class="hm-kpi-val" id="hmKpiBest">0d</b>
-        <span class="hm-kpi-sub" id="hmKpiPeak">peak day: 0</span>
-      </div>
-    </div>
-
-    <div class="hm-scroll">
-      <div class="hm-board">
-        <div class="hm-months-row" aria-hidden="true">
-          <span></span>
-          <div class="hm-months" id="hmMonths"></div>
-        </div>
-        <div class="hm-body-row">
-          <div class="hm-weekdays" aria-hidden="true">
-            <span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span>
-          </div>
-          <div class="hm-grid" id="hmGrid"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hm-footer">
-      <div class="hm-inspector" id="hmInspector" aria-live="polite">
-        Loading cross-platform coding activity timeline...
-      </div>
-      <div class="hm-legend-wrap">
-        <a id="hmProfileLink" class="hm-ext-link" href="https://github.com/rajadityaaa23" target="_blank" rel="noopener noreferrer">View GitHub Profile ↗</a>
-        <div class="hm-legend" aria-hidden="true">
-          <span>Less</span>
-          <i class="hm-cell" data-level="0"></i>
-          <i class="hm-cell" data-level="1"></i>
-          <i class="hm-cell" data-level="2"></i>
-          <i class="hm-cell" data-level="3"></i>
-          <i class="hm-cell" data-level="4"></i>
-          <span>More</span>
-        </div>
-      </div>
+      <i class="bar"></i>
     </div>
   </div>
 </div>
@@ -4536,119 +4761,131 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
     <div class="projects-grid">
       <!-- 01: Freelance Client Work -->
-      <article class="project-card project-card--featured" data-rv="pop">
+      <article class="project-card project-card--featured" data-rv="pop" tabindex="0" aria-expanded="false">
         <div class="project-head">
           <span class="project-track">Freelance · Client Work</span>
           <span class="project-badge project-badge--live">Live Production</span>
         </div>
         <h3 class="project-title">Galaxy Green — Real Estate Portal</h3>
-        <p class="project-desc">Client production website and interactive plotted layout showcase for Sai Suraksha Nagar, Visakhapatnam—featuring a live SVG plot availability map, dynamic pricing &amp; EMI calculator, site tour booking, and a MySQL-backed dealer CRM with CSV export.</p>
-        <div class="project-tags">
-          <span class="project-tag">TanStack Start</span>
-          <span class="project-tag">React 19</span>
-          <span class="project-tag">TypeScript</span>
-          <span class="project-tag">Tailwind CSS</span>
-          <span class="project-tag">MySQL</span>
-        </div>
-        <div class="project-links">
-          <a class="project-link project-link--primary" href="https://galaxygreen.in" target="_blank" rel="noopener noreferrer">galaxygreen.in ↗</a>
-          <a class="project-link" href="https://github.com/aditiwary/Galaxy-Green" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+        <span class="expand-hint">+ Details</span>
+        <div class="project-details">
+          <p class="project-desc">Client production website and interactive plotted layout showcase for Sai Suraksha Nagar, Visakhapatnam—featuring a live SVG plot availability map, dynamic pricing &amp; EMI calculator, site tour booking, and a MySQL-backed dealer CRM with CSV export.</p>
+          <div class="project-tags">
+            <span class="project-tag">TanStack Start</span>
+            <span class="project-tag">React 19</span>
+            <span class="project-tag">TypeScript</span>
+            <span class="project-tag">Tailwind CSS</span>
+            <span class="project-tag">MySQL</span>
+          </div>
+          <div class="project-links">
+            <a class="project-link project-link--primary" href="https://galaxygreen.in" target="_blank" rel="noopener noreferrer">galaxygreen.in ↗</a>
+            <a class="project-link" href="https://github.com/aditiwary/Galaxy-Green" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+          </div>
         </div>
       </article>
 
       <!-- 02: Hackathon Project -->
-      <article class="project-card" data-rv="pop">
+      <article class="project-card" data-rv="pop" tabindex="0" aria-expanded="false">
         <div class="project-head">
           <span class="project-track">Hackathon Project</span>
           <span class="project-badge">AI Marketplace</span>
         </div>
         <h3 class="project-title">AICCM — AI Creator Marketplace</h3>
-        <p class="project-desc">AI-native marketplace connecting AI content creators with brands and creative agencies—enabling creator discovery, creative brief publishing, AI portfolio evaluation, and end-to-end engagement management.</p>
-        <div class="project-tags">
-          <span class="project-tag">Next.js 16</span>
-          <span class="project-tag">React 19</span>
-          <span class="project-tag">Express</span>
-          <span class="project-tag">MySQL</span>
-          <span class="project-tag">Zod</span>
-        </div>
-        <div class="project-links">
-          <a class="project-link project-link--primary" href="https://github.com/rajadityaaa23/AICCM" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+        <span class="expand-hint">+ Details</span>
+        <div class="project-details">
+          <p class="project-desc">AI-native marketplace connecting AI content creators with brands and creative agencies—enabling creator discovery, creative brief publishing, AI portfolio evaluation, and end-to-end engagement management.</p>
+          <div class="project-tags">
+            <span class="project-tag">Next.js 16</span>
+            <span class="project-tag">React 19</span>
+            <span class="project-tag">Express</span>
+            <span class="project-tag">MySQL</span>
+            <span class="project-tag">Zod</span>
+          </div>
+          <div class="project-links">
+            <a class="project-link project-link--primary" href="https://github.com/rajadityaaa23/AICCM" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+          </div>
         </div>
       </article>
 
       <!-- 03: Hobby / Extra Work -->
-      <article class="project-card" data-rv="pop">
+      <article class="project-card" data-rv="pop" tabindex="0" aria-expanded="false">
         <div class="project-head">
           <span class="project-track">Hobby · Extra Work</span>
           <span class="project-badge">Side Project</span>
         </div>
         <h3 class="project-title">India Weather App</h3>
-        <p class="project-desc">Real-time weather application for Indian cities with live forecasts, Air Quality Index (AQI) tracking, and weather alerts powered by a React UI, Express API, and Netlify serverless functions.</p>
-        <div class="assignments-stack" aria-label="India Weather App modules">
-          <div class="assignment-item">
-            <span class="assignment-row">
-              <span class="assignment-name">Live City Forecasts</span>
-              <span class="assignment-lang">React UI</span>
-            </span>
-            <span class="assignment-desc">Real-time temperature, humidity, wind speed, and daily weather summaries for Indian cities.</span>
+        <span class="expand-hint">+ Details</span>
+        <div class="project-details">
+          <p class="project-desc">Real-time weather application for Indian cities with live forecasts, Air Quality Index (AQI) tracking, and weather alerts powered by a React UI, Express API, and Netlify serverless functions.</p>
+          <div class="assignments-stack" aria-label="India Weather App modules">
+            <div class="assignment-item">
+              <span class="assignment-row">
+                <span class="assignment-name">Live City Forecasts</span>
+                <span class="assignment-lang">React UI</span>
+              </span>
+              <span class="assignment-desc">Real-time temperature, humidity, wind speed, and daily weather summaries for Indian cities.</span>
+            </div>
+            <div class="assignment-item">
+              <span class="assignment-row">
+                <span class="assignment-name">AQI &amp; Pollutant Tracking</span>
+                <span class="assignment-lang">Air Quality</span>
+              </span>
+              <span class="assignment-desc">City-level Air Quality Index (AQI) readouts and atmospheric condition indicators.</span>
+            </div>
+            <div class="assignment-item">
+              <span class="assignment-row">
+                <span class="assignment-name">Weather Alerts · Netlify Functions</span>
+                <span class="assignment-lang">Express API</span>
+              </span>
+              <span class="assignment-desc">Serverless API routing via Express, Axios, and Netlify Functions for active weather alerts.</span>
+            </div>
           </div>
-          <div class="assignment-item">
-            <span class="assignment-row">
-              <span class="assignment-name">AQI &amp; Pollutant Tracking</span>
-              <span class="assignment-lang">Air Quality</span>
-            </span>
-            <span class="assignment-desc">City-level Air Quality Index (AQI) readouts and atmospheric condition indicators.</span>
+          <div class="project-tags">
+            <span class="project-tag">React</span>
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">Express</span>
+            <span class="project-tag">Axios</span>
+            <span class="project-tag">Netlify Functions</span>
           </div>
-          <div class="assignment-item">
-            <span class="assignment-row">
-              <span class="assignment-name">Weather Alerts · Netlify Functions</span>
-              <span class="assignment-lang">Express API</span>
-            </span>
-            <span class="assignment-desc">Serverless API routing via Express, Axios, and Netlify Functions for active weather alerts.</span>
+          <div class="project-links">
+            <a class="project-link project-link--primary" href="https://github.com/rajadityaaa23/india-weather-app" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
           </div>
-        </div>
-        <div class="project-tags">
-          <span class="project-tag">React</span>
-          <span class="project-tag">JavaScript</span>
-          <span class="project-tag">Express</span>
-          <span class="project-tag">Axios</span>
-          <span class="project-tag">Netlify Functions</span>
-        </div>
-        <div class="project-links">
-          <a class="project-link project-link--primary" href="https://github.com/rajadityaaa23/india-weather-app" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
         </div>
       </article>
 
       <!-- 04: College Assignments (Stacked) -->
-      <article class="project-card" data-rv="pop">
+      <article class="project-card" data-rv="pop" tabindex="0" aria-expanded="false">
         <div class="project-head">
           <span class="project-track">College Assignments</span>
           <span class="project-badge">3 Repositories</span>
         </div>
         <h3 class="project-title">College Assignments Stack</h3>
-        <p class="project-desc">Three academic coursework implementations stacked together—covering console systems programming in C and foundational browser scripting in JavaScript.</p>
-        <div class="assignments-stack">
-          <a class="assignment-item" href="https://github.com/rajadityaaa23/hospital-pharmacy-stock-system" target="_blank" rel="noopener noreferrer">
-            <span class="assignment-row">
-              <span class="assignment-name">Hospital Pharmacy Stock System</span>
-              <span class="assignment-lang">C · GitHub ↗</span>
-            </span>
-            <span class="assignment-desc">Console inventory manager for medicine IDs, batch/expiry tracking, dispensing, search, and low-stock alerts.</span>
-          </a>
-          <a class="assignment-item" href="https://github.com/rajadityaaa23/atm-program" target="_blank" rel="noopener noreferrer">
-            <span class="assignment-row">
-              <span class="assignment-name">ATM Banking Program</span>
-              <span class="assignment-lang">C · GitHub ↗</span>
-            </span>
-            <span class="assignment-desc">Console ATM simulator with 3-attempt PIN lock, balance checks, deposit/withdrawal validation, and 5-tx session limit.</span>
-          </a>
-          <a class="assignment-item" href="https://github.com/rajadityaaa23/area-calculator" target="_blank" rel="noopener noreferrer">
-            <span class="assignment-row">
-              <span class="assignment-name">Area Calculator</span>
-              <span class="assignment-lang">JavaScript · GitHub ↗</span>
-            </span>
-            <span class="assignment-desc">Circle area computation and foundational HTML, CSS, and interactive JavaScript DOM exercises.</span>
-          </a>
+        <span class="expand-hint">+ Details</span>
+        <div class="project-details">
+          <p class="project-desc">Three academic coursework implementations stacked together—covering console systems programming in C and foundational browser scripting in JavaScript.</p>
+          <div class="assignments-stack">
+            <a class="assignment-item" href="https://github.com/rajadityaaa23/hospital-pharmacy-stock-system" target="_blank" rel="noopener noreferrer">
+              <span class="assignment-row">
+                <span class="assignment-name">Hospital Pharmacy Stock System</span>
+                <span class="assignment-lang">C · GitHub ↗</span>
+              </span>
+              <span class="assignment-desc">Console inventory manager for medicine IDs, batch/expiry tracking, dispensing, search, and low-stock alerts.</span>
+            </a>
+            <a class="assignment-item" href="https://github.com/rajadityaaa23/atm-program" target="_blank" rel="noopener noreferrer">
+              <span class="assignment-row">
+                <span class="assignment-name">ATM Banking Program</span>
+                <span class="assignment-lang">C · GitHub ↗</span>
+              </span>
+              <span class="assignment-desc">Console ATM simulator with 3-attempt PIN lock, balance checks, deposit/withdrawal validation, and 5-tx session limit.</span>
+            </a>
+            <a class="assignment-item" href="https://github.com/rajadityaaa23/area-calculator" target="_blank" rel="noopener noreferrer">
+              <span class="assignment-row">
+                <span class="assignment-name">Area Calculator</span>
+                <span class="assignment-lang">JavaScript · GitHub ↗</span>
+              </span>
+              <span class="assignment-desc">Circle area computation and foundational HTML, CSS, and interactive JavaScript DOM exercises.</span>
+            </a>
+          </div>
         </div>
       </article>
     </div>
@@ -5199,118 +5436,6 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
             </div>
           </div>
         </article>
-      </div>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- ============================================================ chapter VI (contact) -->
-<section class="sec" id="contact" data-cam="6">
-<div class="sec-stage">
-  <div class="eyebrow" data-rv="fade">Contact &amp; Connect</div>
-  <h2 class="display" data-rv="up">Let's Build The Future Together</h2>
-  <p class="body-lg" data-rv="up">Open to software engineering roles, machine learning research collaborations, and building high-impact products. Reach out directly through any channel below.</p>
-
-  <div class="contact-grid">
-    <!-- Direct Email Card -->
-    <a href="mailto:23rajaditya@gmail.com" class="contact-card contact-card-highlight" data-rv="pop">
-      <div class="contact-icon">
-        <svg viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <rect x="2" y="4" width="20" height="16" rx="3"></rect>
-          <path d="m22 7-10 7L2 7"></path>
-        </svg>
-      </div>
-      <div class="contact-info">
-        <span class="contact-label">Direct Communication</span>
-        <b class="contact-val">23rajaditya@gmail.com</b>
-        <p class="contact-sub">Available for professional opportunities and technical collaboration.</p>
-      </div>
-      <span class="contact-arrow">Send Direct Email →</span>
-    </a>
-
-    <!-- LinkedIn Card -->
-    <a href="https://www.linkedin.com/in/rajadityaaa23/" target="_blank" rel="noopener noreferrer" class="contact-card" data-rv="pop">
-      <div class="contact-icon">
-        <svg viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-          <rect x="2" y="9" width="4" height="12"></rect>
-          <circle cx="4" cy="4" r="2"></circle>
-        </svg>
-      </div>
-      <div class="contact-info">
-        <span class="contact-label">Professional Network</span>
-        <b class="contact-val">linkedin.com/in/rajadityaaa23</b>
-        <p class="contact-sub">Connect for software engineering &amp; AI discussion.</p>
-      </div>
-      <span class="contact-arrow">View LinkedIn Profile ↗</span>
-    </a>
-
-    <!-- GitHub Card -->
-    <a href="https://github.com/rajadityaaa23" target="_blank" rel="noopener noreferrer" class="contact-card" data-rv="pop">
-      <div class="contact-icon">
-        <svg viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-        </svg>
-      </div>
-      <div class="contact-info">
-        <span class="contact-label">Open Source &amp; Code</span>
-        <b class="contact-val">github.com/rajadityaaa23</b>
-        <p class="contact-sub">Explore source code, foundational algorithms, and systems.</p>
-      </div>
-      <span class="contact-arrow">View GitHub ↗</span>
-    </a>
-
-    <!-- X (Twitter) Card -->
-    <a href="https://x.com/rajadityaaa23" target="_blank" rel="noopener noreferrer" class="contact-card contact-card-social" data-rv="pop">
-      <div class="contact-icon">
-        <svg viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
-          <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
-        </svg>
-      </div>
-      <div class="contact-info">
-        <span class="contact-label">X (Twitter)</span>
-        <b class="contact-val">x.com/rajadityaaa23</b>
-        <p class="contact-sub">Follow engineering updates, AI/ML learnings, and build logs.</p>
-      </div>
-      <span class="contact-arrow">Follow on X ↗</span>
-    </a>
-
-    <!-- Instagram Card -->
-    <a href="https://www.instagram.com/rajadityaaa23" target="_blank" rel="noopener noreferrer" class="contact-card contact-card-social" data-rv="pop">
-      <div class="contact-icon">
-        <svg viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="5"></rect>
-          <circle cx="12" cy="12" r="4"></circle>
-          <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle>
-        </svg>
-      </div>
-      <div class="contact-info">
-        <span class="contact-label">Instagram</span>
-        <b class="contact-val">instagram.com/rajadityaaa23</b>
-        <p class="contact-sub">Campus life, behind-the-scenes work, and personal updates.</p>
-      </div>
-      <span class="contact-arrow">View Instagram ↗</span>
-    </a>
-
-    <!-- Competitive Programming Card -->
-    <div class="contact-card contact-card-wide" data-rv="pop">
-      <div class="contact-icon">
-        <svg viewBox="0 0 24 24" fill="none" width="22" height="22" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <polyline points="16 18 22 12 16 6"></polyline>
-          <polyline points="8 6 2 12 8 18"></polyline>
-        </svg>
-      </div>
-      <div class="contact-info" style="width:100%;">
-        <span class="contact-label">Algorithmic Problem Solving</span>
-        <b class="contact-val">Competitive Programming Profiles</b>
-        <div class="contact-pill-links">
-          <a href="https://leetcode.com/u/rajadityaaa23/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a>
-          <a href="https://codeforces.com/profile/23rajaditya" target="_blank" rel="noopener noreferrer">Codeforces ↗</a>
-          <a href="https://www.codechef.com/users/rajadityaaa23" target="_blank" rel="noopener noreferrer">CodeChef ↗</a>
-          <a href="https://www.hackerrank.com/profile/rajadityaaa23" target="_blank" rel="noopener noreferrer">HackerRank ↗</a>
-        </div>
       </div>
     </div>
   </div>
@@ -6758,6 +6883,8 @@ function wireReveals() {
 function initScrollStage() {
   const hero = document.getElementById('hero');
   const heroTop = hero ? hero.querySelector('.hero-top') : null;
+  const heroSocial = document.getElementById('contact');
+  const heroActivity = document.getElementById('activity');
   const portraitWrap = document.getElementById('portraitExitWrap');
   const progressBar = document.getElementById('scrollProgressBar');
   const stageEntries = [].slice.call(document.querySelectorAll('section.sec, footer.foot')).map(sec => {
@@ -6855,7 +6982,38 @@ function initScrollStage() {
       }
     }
 
+    if (heroSocial) {
+      if (e < 0.001) {
+        heroSocial.style.transform = '';
+        heroSocial.style.opacity = '';
+      } else {
+        heroSocial.style.transform = `translate3d(${(-14 * e).toFixed(2)}px, ${(-6 * e).toFixed(2)}px, 0)`;
+        heroSocial.style.opacity = '1';
+      }
+    }
+
     const vh = Math.max(1, vpH());
+    if (heroActivity) {
+      const ar = heroActivity.getBoundingClientRect();
+      const aEnter = clamp((vh * 1.04 - ar.top) / (vh * 0.42), 0, 1);
+      const aExit = clamp((vh * 0.34 - ar.bottom) / (vh * 0.48), 0, 1);
+      const aeIn = smooth(0, 1, aEnter);
+      const aeOut = smooth(0, 1, aExit);
+      if (aeIn >= 0.999 && aeOut <= 0.001) {
+        heroActivity.style.transform = 'none';
+        heroActivity.style.opacity = '1';
+      } else if (aeIn < 1) {
+        const ay = lerp(isNarrow ? 18 : 28, 0, aeIn);
+        const asc = lerp(0.96, 1.0, aeIn);
+        heroActivity.style.transform = `translate3d(0, ${ay.toFixed(2)}px, 0) scale3d(${asc.toFixed(4)}, ${asc.toFixed(4)}, 1)`;
+        heroActivity.style.opacity = clamp(lerp(0.75, 1.0, aeIn), 0, 1).toFixed(3);
+      } else {
+        const ay = lerp(0, isNarrow ? -16 : -28, aeOut);
+        const asc = lerp(1.0, 0.96, aeOut);
+        heroActivity.style.transform = `translate3d(0, ${ay.toFixed(2)}px, 0) scale3d(${asc.toFixed(4)}, ${asc.toFixed(4)}, 1)`;
+        heroActivity.style.opacity = '1';
+      }
+    }
     let needsMore = Math.abs(heroSmooth - heroTarget) >= 0.001 || Math.abs(portraitSmooth - portraitTarget) >= 0.001;
 
     stageEntries.forEach(entry => {
@@ -7297,7 +7455,9 @@ function wireNav() {
     if (!t) return;
     e.preventDefault();
     const offset = vpH() <= 520 ? 44 : 50;
-    const topPos = href === '#top' || href === '#hero' ? 0 : t.offsetTop - offset;
+    const topPos = href === '#top' || href === '#hero'
+      ? 0
+      : Math.max(0, t.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - offset);
     programmaticScrollUntil = REDUCE ? 0 : (performance.now() + 1150);
     scrollTo({ top: topPos, behavior: REDUCE ? 'auto' : 'smooth' });
   }));
@@ -7331,7 +7491,7 @@ function wireThemeToggle() {
     const prev = getTheme();
     if (animateIris && next !== prev) fireIris(next);
     document.documentElement.dataset.theme = next;
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#0A0B0E' : '#FAF9F6');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#0A0B0E' : '#FDF6DF');
     if (btn) {
       btn.setAttribute('aria-pressed', String(next === 'dark'));
       btn.setAttribute('aria-label', next === 'dark' ? 'Switch to White mode' : 'Switch to Black mode');
@@ -7688,13 +7848,23 @@ function wireHeatMap() {
     }
     if (syncEl && state.payload) {
       const modeMap = {
-        'mysql+cron': 'Live cPanel DB Archive',
-        'json-cache': 'Live Archive Cache',
+        'mysql+cron': 'Live Sync',
+        'json-cache': 'Live Sync',
         'baseline-snapshot': 'Cached Activity Timeline',
         'initializing': 'Loading Activity Timeline'
       };
       const label = modeMap[state.payload.syncMode] || 'Cached Activity Timeline';
-      const stamp = state.payload.generatedAt ? (' · ' + state.payload.generatedAt.slice(0, 10)) : '';
+      let stamp = '';
+      if (state.payload.generatedAt) {
+        const dt = new Date(state.payload.generatedAt);
+        if (!Number.isNaN(dt.getTime())) {
+          const hhmm = dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          const dstr = dt.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+          stamp = ' · ' + hhmm + ' · ' + dstr;
+        } else {
+          stamp = ' · ' + state.payload.generatedAt.slice(0, 10);
+        }
+      }
       syncEl.textContent = label + stamp;
     }
 
@@ -7944,14 +8114,45 @@ function wireHeatMap() {
   const apiOverride = safeSameOriginApiPath(Q.get('heatmapApi'));
   const host = (location && location.hostname) || '';
   const onOwnHost = /(^|\.)rajadityaaa23\.dev$/i.test(host);
-  const fetchJson = url => fetch(url).then(r => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))));
+  const fetchJson = url => fetch(url, { cache: 'no-store' }).then(r => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))));
+  const syncBtn = document.getElementById('hmSyncBtn');
+  let lastSyncAt = 0;
 
-  if (apiOverride) {
-    fetchJson(apiOverride).then(applyPayload).catch(() => fetchJson('/data/heatmap-fallback.json').then(applyPayload).catch(() => {}));
-  } else if (onOwnHost) {
-    enqueueOwnHostApiJson('/api/heatmap.php').then(applyPayload).catch(() => fetchJson('/data/heatmap-fallback.json').then(applyPayload).catch(() => {}));
-  } else {
-    fetchJson('/data/heatmap-fallback.json').then(applyPayload).catch(() => {});
+  const syncHeatMap = (manual = false) => {
+    if (syncBtn) syncBtn.classList.add('is-syncing');
+    const bust = manual ? ('?_=' + Date.now()) : '';
+    const req = apiOverride
+      ? fetchJson(apiOverride + (apiOverride.includes('?') ? '&' : '?') + '_=' + Date.now()).catch(() => fetchJson('/data/heatmap-fallback.json'))
+      : onOwnHost
+        ? enqueueOwnHostApiJson('/api/heatmap.php' + bust).catch(() => fetchJson('/data/heatmap-fallback.json'))
+        : fetchJson('/data/heatmap-fallback.json');
+    return req
+      .then(data => {
+        lastSyncAt = Date.now();
+        applyPayload(data);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (syncBtn) syncBtn.classList.remove('is-syncing');
+      });
+  };
+
+  syncHeatMap(false);
+  if (syncBtn) {
+    syncBtn.addEventListener('click', () => {
+      syncHeatMap(true);
+      BACKDROP_CTRL?.pulse?.({ spin: 0.28, zoom: 0.20, glow: 0.65 });
+    });
+  }
+  if (onOwnHost || apiOverride) {
+    setInterval(() => {
+      if (document.visibilityState === 'visible') syncHeatMap(false);
+    }, 120000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && (Date.now() - lastSyncAt) >= 120000) {
+        syncHeatMap(false);
+      }
+    });
   }
 
   return {
@@ -7987,6 +8188,27 @@ function wireGitHubProjects() {
     } catch (e) { return ''; }
   };
 
+  const toggleCardExpanded = card => {
+    if (!card) return;
+    const next = !card.classList.contains('is-expanded');
+    card.classList.toggle('is-expanded', next);
+    card.setAttribute('aria-expanded', String(next));
+  };
+  grid.addEventListener('click', e => {
+    if (e.target && e.target.closest && e.target.closest('a, button')) return;
+    const card = e.target && e.target.closest ? e.target.closest('.project-card') : null;
+    if (card) toggleCardExpanded(card);
+  });
+  grid.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target && e.target.closest && e.target.closest('a, button')) return;
+    const card = e.target && e.target.closest ? e.target.closest('.project-card') : null;
+    if (card) {
+      e.preventDefault();
+      toggleCardExpanded(card);
+    }
+  });
+
   let lastProjects = [];
   const renderProjects = list => {
     const items = Array.isArray(list) ? list : [];
@@ -8005,6 +8227,8 @@ function wireGitHubProjects() {
       art.className = 'project-card';
       art.setAttribute('data-gh-sync', '1');
       art.setAttribute('data-rv', 'pop');
+      art.setAttribute('tabindex', '0');
+      art.setAttribute('aria-expanded', 'false');
 
       const head = document.createElement('div');
       head.className = 'project-head';
@@ -8023,10 +8247,18 @@ function wireGitHubProjects() {
       h3.textContent = String(p.title || p.repoName || p.name || 'GitHub Repository');
       art.appendChild(h3);
 
+      const hint = document.createElement('span');
+      hint.className = 'expand-hint';
+      hint.textContent = '+ Details';
+      art.appendChild(hint);
+
+      const details = document.createElement('div');
+      details.className = 'project-details';
+
       const desc = document.createElement('p');
       desc.className = 'project-desc';
       desc.textContent = String(p.description || 'Public GitHub project synced automatically via portfolio topic tag.');
-      art.appendChild(desc);
+      details.appendChild(desc);
 
       const tagsWrap = document.createElement('div');
       tagsWrap.className = 'project-tags';
@@ -8045,7 +8277,7 @@ function wireGitHubProjects() {
         sp.textContent = t;
         tagsWrap.appendChild(sp);
       });
-      art.appendChild(tagsWrap);
+      details.appendChild(tagsWrap);
 
       const links = document.createElement('div');
       links.className = 'project-links';
@@ -8069,7 +8301,8 @@ function wireGitHubProjects() {
         aRepo.textContent = 'GitHub Repo ↗';
         links.appendChild(aRepo);
       }
-      art.appendChild(links);
+      details.appendChild(links);
+      art.appendChild(details);
       frag.appendChild(art);
     });
 
@@ -8450,6 +8683,29 @@ function wireLinkedInCerts() {
   };
 
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  const curList = document.getElementById('cur');
+  if (curList) {
+    const toggleLes = les => {
+      if (!les) return;
+      const next = !les.classList.contains('is-expanded');
+      les.classList.toggle('is-expanded', next);
+      les.setAttribute('aria-expanded', String(next));
+    };
+    curList.addEventListener('click', e => {
+      if (e.target && e.target.closest && e.target.closest('a, button')) return;
+      const les = e.target && e.target.closest ? e.target.closest('.les') : null;
+      if (les) toggleLes(les);
+    });
+    curList.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (e.target && e.target.closest && e.target.closest('a, button')) return;
+      const les = e.target && e.target.closest ? e.target.closest('.les') : null;
+      if (les) {
+        e.preventDefault();
+        toggleLes(les);
+      }
+    });
+  }
   modal.addEventListener('click', e => {
     if (e.target === modal) closeModal();
   });
@@ -8522,6 +8778,8 @@ function wireLinkedInCerts() {
       card.className = 'li-cert-card' + (idx === 0 && certs.length % 4 === 3 ? ' li-cert-card--featured' : '');
       card.dataset.certSlug = cert.slug;
       card.setAttribute('data-rv', 'pop');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-expanded', 'false');
 
       const top = document.createElement('div');
       top.className = 'li-cert-top';
@@ -8546,6 +8804,13 @@ function wireLinkedInCerts() {
       title.className = 'li-cert-name';
       title.textContent = cert.title;
 
+      const hint = document.createElement('span');
+      hint.className = 'expand-hint';
+      hint.textContent = '+ Details';
+
+      const details = document.createElement('div');
+      details.className = 'li-cert-details';
+
       const meta = document.createElement('span');
       meta.className = 'li-cert-meta';
       meta.textContent = cert.credentialId ? ('Credential ID: ' + cert.credentialId) : (cert.issuedLabel ? ('Issued ' + cert.issuedLabel) : 'Verified Credential');
@@ -8556,10 +8821,10 @@ function wireLinkedInCerts() {
       const previewBtn = document.createElement('button');
       previewBtn.type = 'button';
       previewBtn.className = 'li-cert-cta';
-      let ctaLabel = 'Details →';
-      if (cert.linkedinEmbedUrn && cert.pdfUrl) ctaLabel = 'Post & PDF →';
-      else if (cert.linkedinEmbedUrn) ctaLabel = 'LinkedIn Post →';
-      else if (cert.pdfUrl) ctaLabel = 'Preview PDF →';
+      let ctaLabel = 'View Certificate →';
+      if (cert.linkedinEmbedUrn && cert.pdfUrl) ctaLabel = 'View Certificate / Post →';
+      else if (cert.linkedinEmbedUrn) ctaLabel = 'View LinkedIn Post →';
+      else if (cert.pdfUrl) ctaLabel = 'View Certificate / PDF →';
       previewBtn.textContent = ctaLabel;
       previewBtn.setAttribute('aria-label', ctaLabel + ' — ' + cert.title);
       previewBtn.addEventListener('click', e => {
@@ -8593,11 +8858,22 @@ function wireLinkedInCerts() {
       }
 
       foot.append(previewBtn, linksWrap);
+      details.append(meta, foot);
 
-      card.append(top, title, meta, foot);
+      card.append(top, title, hint, details);
       card.addEventListener('click', e => {
         if (e.target && e.target.closest && e.target.closest('a, button')) return;
-        openModal(cert, previewBtn);
+        const next = !card.classList.contains('is-expanded');
+        card.classList.toggle('is-expanded', next);
+        card.setAttribute('aria-expanded', String(next));
+      });
+      card.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        if (e.target && e.target.closest && e.target.closest('a, button')) return;
+        e.preventDefault();
+        const next = !card.classList.contains('is-expanded');
+        card.classList.toggle('is-expanded', next);
+        card.setAttribute('aria-expanded', String(next));
       });
       grid.appendChild(card);
     });
@@ -9411,15 +9687,18 @@ function initFuturisticBackdrop() {
     // Drafting Porcelain & Charcoal Ink + Crimson (Light) / Obsidian Studio & Ember Crimson (Dark)
     const modalAlphaMul = lerp(1.0, 0.42, modalMix);
     const themeAlphaGain = (isNarrow ? 0.92 : 1.0) * modalAlphaMul;
-    const inkR = lerp(0.796, 0.094, lightMix);
-    const inkG = lerp(0.835, 0.094, lightMix);
-    const inkB = lerp(0.882, 0.106, lightMix);
+    const inkR = lerp(0.796, 0.240, lightMix);
+    const inkG = lerp(0.835, 0.170, lightMix);
+    const inkB = lerp(0.882, 0.085, lightMix);
+    const moteR = lerp(0.796, 0.820, lightMix);
+    const moteG = lerp(0.835, 0.480, lightMix);
+    const moteB = lerp(0.882, 0.075, lightMix);
     const accentR = lerp(1.000, 0.725, lightMix);
-    const accentG = lerp(0.353, 0.110, lightMix);
-    const accentB = lerp(0.235, 0.110, lightMix);
-    const deepAccentR = lerp(0.878, 0.600, lightMix);
-    const deepAccentG = lerp(0.137, 0.106, lightMix);
-    const deepAccentB = lerp(0.110, 0.106, lightMix);
+    const accentG = lerp(0.353, 0.145, lightMix);
+    const accentB = lerp(0.235, 0.095, lightMix);
+    const deepAccentR = lerp(0.878, 0.640, lightMix);
+    const deepAccentG = lerp(0.137, 0.125, lightMix);
+    const deepAccentB = lerp(0.110, 0.085, lightMix);
 
     const { rLoc, lLoc, tLoc, pLoc, bLoc, moLoc } = gpu;
 
@@ -9433,7 +9712,7 @@ function initFuturisticBackdrop() {
     gl.uniform1f(rLoc.uTime, simTime);
     gl.uniform1f(rLoc.uScroll, scrollProgSmooth);
     gl.uniform2f(rLoc.uPointer, ptrX, ptrY);
-    const ribbonAlpha = lerp(0.18, 0.12, lightMix) * themeAlphaGain;
+    const ribbonAlpha = lerp(0.18, 0.18, lightMix) * themeAlphaGain;
     gl.uniform4f(rLoc.uColor, accentR, accentG, accentB, ribbonAlpha);
     gl.bindBuffer(gl.ARRAY_BUFFER, gpu.ribbonBuf);
     gl.enableVertexAttribArray(rLoc.aRibbon);
@@ -9464,7 +9743,7 @@ function initFuturisticBackdrop() {
     gl.uniform1f(moLoc.uPointSize, 3.0);
     gl.uniform1f(moLoc.uDpr, dpr);
     gl.uniform1f(moLoc.uHalo, 0.28);
-    gl.uniform4f(moLoc.uColor, inkR, inkG, inkB, lerp(0.28, 0.18, lightMix) * themeAlphaGain);
+    gl.uniform4f(moLoc.uColor, moteR, moteG, moteB, lerp(0.28, 0.34, lightMix) * themeAlphaGain);
     gl.bindBuffer(gl.ARRAY_BUFFER, gpu.moteBuf);
     gl.enableVertexAttribArray(moLoc.aSeed);
     gl.vertexAttribPointer(moLoc.aSeed, 4, gl.FLOAT, false, 24, 0);

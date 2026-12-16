@@ -6,7 +6,7 @@
 function hm_config($override = array()) {
   $defaults = array(
     'timezone' => 'Asia/Kolkata',
-    'refresh_ttl_seconds' => 900,
+    'refresh_ttl_seconds' => 120,
     'lazy_cooldown_seconds' => 120,
     'enable_lazy_refresh' => true,
     'max_lazy_platforms_per_request' => 2,
@@ -42,7 +42,7 @@ function hm_config($override = array()) {
     $defaults['lazy_cooldown_seconds'] = 120;
   }
   if ((int) $defaults['refresh_ttl_seconds'] < 60) {
-    $defaults['refresh_ttl_seconds'] = 900;
+    $defaults['refresh_ttl_seconds'] = 120;
   }
   if (empty($defaults['lock_file'])) {
     $defaults['lock_file'] = dirname(__DIR__) . '/data/.sync.lock';
