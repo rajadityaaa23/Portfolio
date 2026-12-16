@@ -106,7 +106,7 @@ if (!$forceSync && $payload === null) {
 }
 
 $now = time();
-$ttl = isset($cfg['refresh_ttl_seconds']) ? (int) $cfg['refresh_ttl_seconds'] : 900;
+$ttl = isset($cfg['refresh_ttl_seconds']) ? (int) $cfg['refresh_ttl_seconds'] : 120;
 $cooldown = isset($cfg['lazy_cooldown_seconds']) ? (int) $cfg['lazy_cooldown_seconds'] : 120;
 $maxLazy = isset($cfg['max_lazy_platforms_per_request']) ? (int) $cfg['max_lazy_platforms_per_request'] : 2;
 $generatedTs = ($payload && !empty($payload['generatedAt'])) ? strtotime($payload['generatedAt']) : 0;
@@ -127,14 +127,14 @@ if ($forceSync || $payload === null) {
   }
   $payload['ageSeconds'] = $age;
   $payload['stale'] = ($age > $ttl * 2);
-  header('Cache-Control: public, max-age=120, stale-while-revalidate=600');
+  header('Cache-Control: no-cache, must-revalidate');
   echo json_encode($payload, JSON_UNESCAPED_SLASHES);
   exit;
 }
 
 $payload['ageSeconds'] = $age;
 $payload['stale'] = ($age > $ttl * 2);
-header('Cache-Control: public, max-age=120, stale-while-revalidate=600');
+header('Cache-Control: no-cache, must-revalidate');
 $jsonBody = json_encode($payload, JSON_UNESCAPED_SLASHES);
 if ($jsonBody === false) {
   $jsonBody = '{}';
