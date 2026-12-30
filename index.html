@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" id="themeColorMeta" content="#FDF6DF">
+<meta name="theme-color" id="themeColorMeta" content="#0A0B0E">
 <script>
 (function(){
   try {
     var Q = new URLSearchParams(location.search);
     var p = Q.get('theme');
     var s = localStorage.getItem('kage_theme');
-    var t = (p === 'dark' || p === 'light') ? p : (s === 'dark' ? 'dark' : 'light');
+    var t = (p === 'dark' || p === 'light') ? p : (s === 'light' ? 'light' : 'dark');
     document.documentElement.dataset.theme = t;
     var m = document.getElementById('themeColorMeta');
     if (m) m.setAttribute('content', t === 'dark' ? '#0A0B0E' : '#FDF6DF');
   } catch (e) {
-    document.documentElement.dataset.theme = 'light';
+    document.documentElement.dataset.theme = 'dark';
   }
 })();
 </script>
@@ -7469,7 +7469,7 @@ function wireThemeToggle() {
   const meta = document.getElementById('themeColorMeta');
   const iris = document.getElementById('themeIris');
   let irisTimer = 0;
-  const getTheme = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  const getTheme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
   const fireIris = (next) => {
     if (!iris || REDUCE) return;
     clearTimeout(irisTimer);
