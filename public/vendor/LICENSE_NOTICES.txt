@@ -1,0 +1,120 @@
+Third-Party Browser Runtime Libraries — public/vendor/
+=====================================================
+All libraries below are self-hosted static browser runtimes with zero runtime CDN
+dependencies and no source maps.
+
+1. Three.js (three) — v0.188.0
+   Files:
+     - three/three.core.min.js
+     - three/three.module.min.js (imports ./three.core.min.js)
+     - three/addons/environments/RoomEnvironment.min.js (imports ../../three.module.min.js)
+   Source: https://www.npmjs.com/package/three/v/0.188.0
+   Homepage: https://threejs.org/
+   Build note: Upstream three@0.188.0 ships unminified ESM files only; the three files
+     above were minified with esbuild (--minify --legal-comments=inline --target=es2020)
+     and relative import specifiers were rewritten to point to the sibling .min.js files.
+   License: MIT
+
+   The MIT License
+
+   Copyright © 2010-2026 three.js authors
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+   THE SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+2. Lenis (lenis) — v1.3.32
+   Files:
+     - lenis/lenis.min.js (global: globalThis.Lenis / window.Lenis)
+     - lenis/lenis.css
+   Source: https://www.npmjs.com/package/lenis/v/1.3.32
+   Homepage: https://github.com/darkroomengineering/lenis
+   Build note: Copied from upstream dist/lenis.min.js (trailing sourceMappingURL
+     comment stripped) and dist/lenis.css.
+   License: MIT
+
+   The MIT License
+
+   Copyright (c) 2024 darkroom.engineering
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+   THE SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+3. GSAP (gsap) — v3.15.1
+   Files:
+     - gsap/gsap.min.js (UMD global: window.gsap)
+     - gsap/ScrollTrigger.min.js (UMD global: window.ScrollTrigger)
+   Source: https://www.npmjs.com/package/gsap/v/3.15.1
+   Homepage: https://gsap.com
+   Build note: Copied directly from upstream dist/gsap.min.js and
+     dist/ScrollTrigger.min.js.
+   License: GSAP Standard "No Charge" License (https://gsap.com/standard-license)
+     Copyright (c) 2026, GreenSock. All rights reserved.
+     Subject to the terms at https://gsap.com/standard-license.
+     Free for commercial and non-commercial use under Webflow's GSAP license terms.
+
+-------------------------------------------------------------------------------
+
+4. Cobe (cobe) — v2.2.1
+   Files:
+     - cobe/cobe.esm.js (ESM default export: createGlobe)
+   Source: https://www.npmjs.com/package/cobe/v/2.2.1
+   Homepage: https://github.com/shuding/cobe
+   Build note: Copied directly from upstream dist/index.esm.js with MIT license
+     banner prepended. Zero external dependencies or CDN fetches.
+   License: MIT
+
+   MIT License
+
+   Copyright (c) 2021 Shu Ding
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+   THE SOFTWARE.
