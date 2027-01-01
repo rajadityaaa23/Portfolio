@@ -71,7 +71,6 @@
 <link rel="preload" href="secret-pathways-assets/fonts/zcool-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="modulepreload" href="/vendor/three/three.module.min.js">
 <link rel="modulepreload" href="/vendor/three/three.core.min.js">
-<link rel="modulepreload" href="/vendor/three/addons/environments/RoomEnvironment.min.js">
 <link rel="preload" href="secret-pathways-assets/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="secret-pathways-assets/fonts.css"></noscript>
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -492,12 +491,12 @@ h1,h2,h3{ font-weight:500; margin:0; letter-spacing:-.005em; color:var(--bone-st
 
 /* ============================================================= reveal */
 [data-rv]:not(.rv-in){ opacity:0; }
-[data-rv="up"]:not(.rv-in){ transform:translate3d(0,42px,0); }
-[data-rv="pop"]:not(.rv-in){ transform:scale3d(.84,.84,1) translate3d(0,36px,0); }
+[data-rv="up"]:not(.rv-in){ transform:perspective(1100px) translate3d(0,44px,-48px) rotateX(6deg); }
+[data-rv="pop"]:not(.rv-in){ transform:perspective(960px) translate3d(0,38px,-64px) scale3d(.85,.85,1) rotateX(8deg); }
 [data-rv="fade"]:not(.rv-in){ transform:none; }
 [data-rv].rv-in{ opacity:1; }
 [data-rv].rv-in:not(.rv-done){
-  transition:opacity .74s var(--ease-out), transform .86s cubic-bezier(.22,1,.36,1);
+  transition:opacity .72s var(--ease-out), transform .88s cubic-bezier(.22,1.28,.36,1);
   transition-delay:var(--rv-delay,0ms);
 }
 [data-rv].rv-in:hover{ transition-delay:0ms; }
@@ -594,13 +593,15 @@ h1,h2,h3{ font-weight:500; margin:0; letter-spacing:-.005em; color:var(--bone-st
   position:relative; font-size:10px; font-weight:500; letter-spacing:.14em; text-transform:uppercase;
   color:var(--nav-cta-ink); display:inline-flex; align-items:center; height:28px; padding:0 14px; white-space:nowrap; flex-shrink:0;
   background:var(--nav-cta-bg); border:1px solid var(--nav-cta-bd); border-radius:999px;
-  transition:transform .35s var(--ease), opacity .35s var(--ease); text-decoration:none;
+  transform:perspective(600px) translate3d(0,0,0);
+  transition:transform .36s cubic-bezier(.22,1.4,.36,1), opacity .3s var(--ease); text-decoration:none;
 }
 .nav-cta span{ position:relative; z-index:1; }
 .nav-cta:hover{
   background:var(--nav-cta-hover-bg); border-color:var(--nav-cta-hover-bg); color:var(--nav-cta-hover-ink);
-  transform:translate3d(0,-1px,0);
+  transform:perspective(600px) translate3d(0,-3px,12px) scale3d(1.05,1.05,1);
 }
+.nav-cta:active{ transform:perspective(600px) scale3d(0.95,0.95,1); }
 
 .theme-toggle{
   display:inline-flex; align-items:center; gap:6px; height:30px; padding:0 11px; flex-shrink:0;
@@ -684,14 +685,19 @@ h1,h2,h3{ font-weight:500; margin:0; letter-spacing:-.005em; color:var(--bone-st
   color:var(--muted); margin-right:4px;
 }
 .hero-cp-pill{
+  display:inline-flex; align-items:center; justify-content:center;
   font-size:10.5px; font-weight:500; letter-spacing:.05em;
-  padding:4px 10px; border-radius:999px;
+  padding:5px 11px; border-radius:999px;
   background:var(--surface-pill); border:1px solid var(--surface-pill-bd);
   color:var(--bone-strong); text-decoration:none;
-  transition:transform .24s var(--ease-out), opacity .24s var(--ease-out);
+  transform:perspective(600px) translate3d(0,0,0);
+  transition:transform .34s cubic-bezier(.22,1.4,.36,1), opacity .24s var(--ease-out);
 }
 .hero-cp-pill:hover{
-  transform:translate3d(0, -1px, 0); border-color:var(--accent-bd); color:var(--accent-strong);
+  transform:perspective(600px) translate3d(0, -4px, 14px) scale3d(1.06, 1.06, 1); border-color:var(--brass-bd); color:var(--accent-strong);
+}
+.hero-cp-pill:active{
+  transform:perspective(600px) translate3d(0, 0, 0) scale3d(0.95, 0.95, 1);
 }
 .hero-activity{
   width:100%; max-width:1280px; margin:0 auto; position:relative; z-index:2;
@@ -706,9 +712,11 @@ h1,h2,h3{ font-weight:500; margin:0; letter-spacing:-.005em; color:var(--bone-st
   background:var(--surface-pill); border:1px solid var(--line);
   color:var(--bone-strong); border-radius:8px; padding:7px 12px;
   font-family:inherit; font-size:11px; font-weight:500; letter-spacing:.08em; text-transform:uppercase;
-  transition:transform .24s var(--ease-out), opacity .24s var(--ease-out);
+  transform:perspective(600px) translate3d(0,0,0);
+  transition:transform .34s cubic-bezier(.22,1.4,.36,1), opacity .24s var(--ease-out);
 }
-.hm-sync-btn:hover{ transform:translate3d(0, -1px, 0); border-color:var(--accent-bd); color:var(--accent-strong); }
+.hm-sync-btn:hover{ transform:perspective(600px) translate3d(0, -3px, 10px) scale3d(1.05, 1.05, 1); border-color:var(--accent-bd); color:var(--accent-strong); }
+.hm-sync-btn:active{ transform:perspective(600px) scale3d(0.95, 0.95, 1); }
 .hm-sync-btn.is-syncing{ opacity:.65; }
 @media (max-width:960px){
   .hero-upper{ flex-direction:column; align-items:stretch; min-height:auto; }
@@ -725,12 +733,14 @@ h1,h2,h3{ font-weight:500; margin:0; letter-spacing:-.005em; color:var(--bone-st
   color:var(--cta-accent-ink); background:var(--cta-accent-bg); border:1px solid var(--cta-accent-bd);
   border-radius:999px; padding:6px 16px; display:inline-flex; align-items:center; gap:6px;
   cursor:pointer; text-decoration:none; user-select:none;
-  transition:transform .3s var(--ease), opacity .3s var(--ease);
+  transform:perspective(600px) translate3d(0,0,0);
+  transition:transform .36s cubic-bezier(.22,1.4,.36,1), opacity .3s var(--ease);
 }
 .portrait-resume-badge:hover {
   background:var(--cta-accent-hover-bg); border-color:var(--cta-accent-hover-bg); color:var(--cta-accent-hover-ink);
-  transform:translate3d(0,-1px,0);
+  transform:perspective(600px) translate3d(0,-3px,14px) scale3d(1.05,1.05,1);
 }
+.portrait-resume-badge:active { transform:perspective(600px) scale3d(0.95,0.95,1); }
 .portrait-resume-badge span {
   color:inherit; font:inherit; letter-spacing:inherit; line-height:inherit;
 }
@@ -3748,9 +3758,34 @@ html.lenis, html.lenis body{ height:auto; }
   background:linear-gradient(164deg, rgba(255,248,232,.76) 0%, rgba(212,168,83,.22) 26%, transparent 46%, rgba(255,255,255,.22) 76%, transparent 94%);
   -webkit-background-clip:text; background-clip:text;
 }
+/* Crisp tactile 3D jump/pop micro-interactions (GPU-composited transform + opacity only) */
+.hero-social-box:active{
+  transform:perspective(800px) translate3d(0,0,0) scale3d(0.96, 0.96, 1);
+}
+.project-link, .hm-tab, .theme-toggle{
+  transition:transform .34s cubic-bezier(.22,1.4,.36,1), opacity .24s var(--ease-out);
+}
+.project-link:hover{ transform:perspective(600px) translate3d(0,-3px,12px) scale3d(1.05,1.05,1); }
+.project-link:active, .hm-tab:active, .theme-toggle:active{ transform:scale3d(0.95,0.95,1); }
+.hm-tab:hover{ transform:perspective(600px) translate3d(0,-3px,10px) scale3d(1.04,1.04,1); }
+.hm-kpi{
+  transition:transform .36s cubic-bezier(.22,1.38,.36,1), opacity .24s ease;
+}
+.hm-kpi:hover{ transform:perspective(800px) translate3d(0,-5px,16px) scale3d(1.035,1.035,1); }
+.incubator-actions .cta{
+  transition:transform .36s cubic-bezier(.22,1.38,.36,1), opacity .28s var(--ease-out);
+}
+.incubator-actions .cta:hover{ transform:perspective(700px) translate3d(0,-3px,14px) scale3d(1.035,1.035,1); }
+.incubator-actions .cta:active{ transform:scale3d(0.96,0.96,1); }
+.portrait-tag{
+  display:inline-block;
+  transition:transform .32s cubic-bezier(.22,1.4,.36,1);
+}
+.portrait-tag:hover{ transform:translate3d(0,-3px,10px) scale3d(1.06,1.06,1); }
 @media (prefers-reduced-motion:reduce){
   .dark-atmo::before, .dark-atmo::after{ animation:none; }
   .tilt-sheen{ display:none; }
+  .hero-cp-pill, .nav-cta, .portrait-resume-badge, .hm-sync-btn, .project-link, .hm-tab, .theme-toggle, .hm-kpi, .incubator-actions .cta, .portrait-tag{ transition:none !important; }
 }
 </style>
 </head>
@@ -5631,11 +5666,8 @@ html.lenis, html.lenis body{ height:auto; }
 <script src="/vendor/gsap/ScrollTrigger.min.js"></script>
 <script type="module">
 try {
-  const [THREE, envMod] = await Promise.all([
-    import('/vendor/three/three.module.min.js'),
-    import('/vendor/three/addons/environments/RoomEnvironment.min.js'),
-  ]);
-  window.__KAGE_THREE = { THREE, RoomEnvironment: envMod.RoomEnvironment };
+  const THREE = await import('/vendor/three/three.module.min.js');
+  window.__KAGE_THREE = { THREE };
   if (typeof window.__kageOnThreeReady === 'function') window.__kageOnThreeReady();
 } catch (err) {
   console.warn('[kage] Three.js module unavailable:', err);
@@ -5643,8 +5675,8 @@ try {
 </script>
 <script>
 /* =====================================================================
-   Portfolio UI — Dual-theme obsidian/gallery layout + 3D Three.js
-   Sculptural Astrolabe Ribbon & Fresnel Core WebGL2 backdrop.
+   Portfolio UI — Dual-theme obsidian/cream layout + subtle Three.js
+   ambient 3D depth field, warp streaks & perspective horizon wave.
    ===================================================================== */
 (function () {
 'use strict';
@@ -5924,8 +5956,8 @@ function wireMagneticBento(container, cardSelector, maxDeg = 7.8, withGlare = tr
     const lift = maxDeg < 2 ? -3 : (maxDeg < 5 ? -4 : -8);
     const tx = (x * Math.min(7, maxDeg * 0.9)).toFixed(2);
     const ty = (y * Math.min(5, maxDeg * 0.65) + lift).toFixed(2);
-    const sc = maxDeg < 2 ? 1.006 : (maxDeg < 5 ? 1.018 : 1.028);
-    card.style.transform = `perspective(980px) translate3d(${tx}px, ${ty}px, ${maxDeg < 2 ? 6 : 16}px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(${sc}, ${sc}, 1)`;
+    const sc = maxDeg < 2 ? 1.012 : (maxDeg < 5 ? 1.042 : 1.045);
+    card.style.transform = `perspective(980px) translate3d(${tx}px, ${ty}px, ${maxDeg < 2 ? 10 : 24}px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(${sc}, ${sc}, 1)`;
   }, { passive: true });
   container.addEventListener('pointerleave', () => {
     resetCard(activeCard);
@@ -7115,8 +7147,11 @@ function initScrollStage() {
       if (heroTop) { heroTop.style.transform = ''; heroTop.style.opacity = ''; }
     } else if (heroTop) {
       const topX = -112 * e;
-      const topY = -16 * e;
-      heroTop.style.transform = `translate3d(${topX.toFixed(2)}%, ${topY.toFixed(2)}px, 0)`;
+      const topY = -18 * e;
+      const topZ = (isNarrow ? -36 : -88) * e;
+      const topSc = lerp(1.0, isNarrow ? 0.94 : 0.90, e);
+      const topRy = (isNarrow ? 4 : 9) * e;
+      heroTop.style.transform = `perspective(1200px) translate3d(${topX.toFixed(2)}%, ${topY.toFixed(2)}px, ${topZ.toFixed(2)}px) scale3d(${topSc.toFixed(4)}, ${topSc.toFixed(4)}, 1) rotateY(${topRy.toFixed(2)}deg)`;
       heroTop.style.opacity = clamp(1 - 1.05 * e, 0, 1).toFixed(3);
     }
 
@@ -7126,8 +7161,11 @@ function initScrollStage() {
         portraitWrap.style.opacity = '';
       } else {
         const portX = 112 * pe;
-        const portY = -16 * pe;
-        portraitWrap.style.transform = `translate3d(${portX.toFixed(2)}%, ${portY.toFixed(2)}px, 0)`;
+        const portY = -18 * pe;
+        const portZ = (isNarrow ? -36 : -88) * pe;
+        const portSc = lerp(1.0, isNarrow ? 0.94 : 0.90, pe);
+        const portRy = -(isNarrow ? 4 : 9) * pe;
+        portraitWrap.style.transform = `perspective(1200px) translate3d(${portX.toFixed(2)}%, ${portY.toFixed(2)}px, ${portZ.toFixed(2)}px) scale3d(${portSc.toFixed(4)}, ${portSc.toFixed(4)}, 1) rotateY(${portRy.toFixed(2)}deg)`;
         portraitWrap.style.opacity = clamp(1 - 1.05 * pe, 0, 1).toFixed(3);
       }
     }
@@ -7153,14 +7191,18 @@ function initScrollStage() {
         heroActivity.style.transform = 'none';
         heroActivity.style.opacity = '1';
       } else if (aeIn < 1) {
-        const ay = lerp(isNarrow ? 18 : 28, 0, aeIn);
-        const asc = lerp(0.96, 1.0, aeIn);
-        heroActivity.style.transform = `translate3d(0, ${ay.toFixed(2)}px, 0) scale3d(${asc.toFixed(4)}, ${asc.toFixed(4)}, 1)`;
-        heroActivity.style.opacity = clamp(lerp(0.75, 1.0, aeIn), 0, 1).toFixed(3);
+        const ay = lerp(isNarrow ? 24 : 44, 0, aeIn);
+        const az = lerp(isNarrow ? -36 : -96, 0, aeIn);
+        const asc = lerp(0.91, 1.0, aeIn);
+        const arx = lerp(isNarrow ? 2.5 : 5.4, 0, aeIn);
+        heroActivity.style.transform = `perspective(1400px) translate3d(0, ${ay.toFixed(2)}px, ${az.toFixed(2)}px) rotateX(${arx.toFixed(2)}deg) scale3d(${asc.toFixed(4)}, ${asc.toFixed(4)}, 1)`;
+        heroActivity.style.opacity = clamp(lerp(0.72, 1.0, aeIn), 0, 1).toFixed(3);
       } else {
-        const ay = lerp(0, isNarrow ? -16 : -28, aeOut);
-        const asc = lerp(1.0, 0.96, aeOut);
-        heroActivity.style.transform = `translate3d(0, ${ay.toFixed(2)}px, 0) scale3d(${asc.toFixed(4)}, ${asc.toFixed(4)}, 1)`;
+        const ay = lerp(0, isNarrow ? -20 : -36, aeOut);
+        const az = lerp(0, isNarrow ? -32 : -82, aeOut);
+        const asc = lerp(1.0, 0.92, aeOut);
+        const arx = lerp(0, isNarrow ? -2.2 : -4.4, aeOut);
+        heroActivity.style.transform = `perspective(1400px) translate3d(0, ${ay.toFixed(2)}px, ${az.toFixed(2)}px) rotateX(${arx.toFixed(2)}deg) scale3d(${asc.toFixed(4)}, ${asc.toFixed(4)}, 1)`;
         heroActivity.style.opacity = '1';
       }
     }
@@ -7181,15 +7223,15 @@ function initScrollStage() {
       let targetZ = 0;
       let targetRx = 0;
       if (eIn < 1) {
-        targetScale = lerp(0.92, 1.0, eIn);
-        targetY = lerp(isNarrow ? 26 : 48, 0, eIn);
-        targetZ = lerp(isNarrow ? -34 : -72, 0, eIn);
-        targetRx = lerp(isNarrow ? 2.6 : 4.8, 0, eIn);
+        targetScale = lerp(isNarrow ? 0.92 : 0.89, 1.0, eIn);
+        targetY = lerp(isNarrow ? 30 : 58, 0, eIn);
+        targetZ = lerp(isNarrow ? -44 : -118, 0, eIn);
+        targetRx = lerp(isNarrow ? 3.2 : 6.2, 0, eIn);
       } else if (eOut > 0) {
-        targetScale = lerp(1.0, 0.93, eOut);
-        targetY = lerp(0, isNarrow ? -22 : -42, eOut);
-        targetZ = lerp(0, isNarrow ? -30 : -64, eOut);
-        targetRx = lerp(0, isNarrow ? -2.2 : -4.2, eOut);
+        targetScale = lerp(1.0, isNarrow ? 0.93 : 0.90, eOut);
+        targetY = lerp(0, isNarrow ? -26 : -52, eOut);
+        targetZ = lerp(0, isNarrow ? -40 : -98, eOut);
+        targetRx = lerp(0, isNarrow ? -2.6 : -5.0, eOut);
       }
 
       if (immediate) {
@@ -9294,21 +9336,20 @@ function boot() {
 }
 
 /* ============================================================
-   3D Sculptural Three.js WebGL2 Backdrop:
-   "Obsidian & Brushed-Gold Toroidal Astrolabe"
-   - Self-hosted Three.js r188 + RoomEnvironment (PMREM studio reflections)
-   - Sculpted metallic/clearcoat torus-knot core + custom GLSL Fresnel glaze
-   - Counter-rotating brushed-gold bezel, tourbillon core rings, partial crimson arcs
-   - Instanced horological ticks & orbital beads + GLSL bokeh ember field
-   - Deep horizon contour ribbons + smooth GSAP/ScrollTrigger dolly choreography
-   - Dual-theme seamless interpolation (Obsidian Dark / Warm Cream #FDF6DF Light)
+   Ambient 3D Depth Field (Three.js r188 WebGL2)
+   - NO central hero object or ring — keeps hero negative space
+     completely clean, open, and uncluttered.
+   - Hollow peripheral 3D starlight/dust tunnel wrapping infinitely
+     along Z-depth as you scroll (camera Z-dolly + subtle FOV breathe).
+   - Scroll-velocity micro warp filaments that collapse calmly at rest.
+   - Distant undulating perspective horizon grid fading cleanly at edges.
+   - Dual-theme aware (Obsidian #07080B / Warm Parchment #FDF6DF).
    ============================================================ */
 function initFuturisticBackdrop() {
   const api = window.__KAGE_THREE;
   const canvas = document.getElementById('kageBgCanvas');
   if (!api || !api.THREE || !canvas) return null;
   const THREE = api.THREE;
-  const RoomEnvironment = api.RoomEnvironment;
 
   let renderer = null;
   try {
@@ -9331,304 +9372,106 @@ function initFuturisticBackdrop() {
 
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.18;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
-  camera.position.set(0, 0, 6.2);
-
-  // Studio environment baked once from RoomEnvironment (zero network fetch)
-  let envRT = null;
-  try {
-    if (RoomEnvironment) {
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      const roomEnv = new RoomEnvironment();
-      envRT = pmrem.fromScene(roomEnv, 0.04);
-      scene.environment = envRT.texture;
-      roomEnv.dispose();
-      pmrem.dispose();
-    }
-  } catch (err) {
-    console.warn('[kage] PMREM env skipped:', err);
-  }
-
-  // Three-point studio lighting (smoothly interpolated between Dark & Light themes)
-  const hemiLight = new THREE.HemisphereLight(0xfff1d6, 0x1b151a, 0.72);
-  scene.add(hemiLight);
-
-  const keyLight = new THREE.DirectionalLight(0xfff2d9, 2.15);
-  keyLight.position.set(4.6, 5.2, 5.0);
-  scene.add(keyLight);
-
-  const rimLight = new THREE.DirectionalLight(0xff4a32, 2.45);
-  rimLight.position.set(-4.8, -1.6, 2.8);
-  scene.add(rimLight);
-
-  const goldAccentLight = new THREE.PointLight(0xd4a853, 6.2, 18, 1.5);
-  goldAccentLight.position.set(2.4, 1.8, 3.6);
-  scene.add(goldAccentLight);
-
-  const backRimLight = new THREE.DirectionalLight(0xd4a853, 1.35);
-  backRimLight.position.set(-2.0, 3.8, -4.5);
-  scene.add(backRimLight);
-
-  // Root sculpture group
-  const sculpture = new THREE.Group();
-  scene.add(sculpture);
+  const baseFov = 48;
+  const camera = new THREE.PerspectiveCamera(baseFov, 1, 0.1, 80);
+  camera.position.set(0, 0.15, 2.0);
 
   const isMobileInit = vpW() <= 960;
+  const initLightMix = document.documentElement.dataset.theme === 'dark' ? 0 : 1;
 
-  // 1. Slender Sculptural Obsidian / Antique-Bronze Torus-Knot Core (opaque depth-sorted, faded via canvas opacity)
-  const coreGeo = new THREE.TorusKnotGeometry(0.76, 0.125, isMobileInit ? 112 : 160, isMobileInit ? 18 : 26, 2, 3);
-  const coreMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(0x1a1c24),
-    emissive: new THREE.Color(0x260806),
-    emissiveIntensity: 0.34,
-    metalness: 0.88,
-    roughness: 0.24,
-    clearcoat: 0.72,
-    clearcoatRoughness: 0.20,
-    envMapIntensity: 1.30,
-    transparent: false,
-    depthWrite: true,
-  });
-  const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-  sculpture.add(coreMesh);
-
-  // 2. Custom GLSL Fresnel Iridescent Rim-Glow Shell
-  const fresnelUniforms = {
-    uTime: { value: 0 },
-    uScroll: { value: 0 },
-    uLightMix: { value: document.documentElement.dataset.theme === 'dark' ? 0 : 1 },
-    uGlowBoost: { value: 1.0 },
-    uModalMul: { value: 1.0 },
+  // Deterministic LCG for clean balanced peripheral starlight layout
+  let seed = 23082026;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
   };
-  const fresnelGeo = new THREE.TorusKnotGeometry(0.76, 0.140, isMobileInit ? 88 : 120, isMobileInit ? 14 : 18, 2, 3);
-  const fresnelMat = new THREE.ShaderMaterial({
-    uniforms: fresnelUniforms,
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.NormalBlending,
-    side: THREE.FrontSide,
-    vertexShader: [
-      'varying vec3 vNormalW;',
-      'varying vec3 vViewDirW;',
-      'varying vec3 vLocalPos;',
-      'void main() {',
-      '  vLocalPos = position;',
-      '  vec4 worldPos = modelMatrix * vec4(position, 1.0);',
-      '  vNormalW = normalize(mat3(modelMatrix) * normal);',
-      '  vViewDirW = normalize(cameraPosition - worldPos.xyz);',
-      '  gl_Position = projectionMatrix * viewMatrix * worldPos;',
-      '}',
-    ].join('\n'),
-    fragmentShader: [
-      'uniform float uTime;',
-      'uniform float uScroll;',
-      'uniform float uLightMix;',
-      'uniform float uGlowBoost;',
-      'uniform float uModalMul;',
-      'varying vec3 vNormalW;',
-      'varying vec3 vViewDirW;',
-      'varying vec3 vLocalPos;',
-      'void main() {',
-      '  vec3 n = normalize(vNormalW);',
-      '  vec3 v = normalize(vViewDirW);',
-      '  float fres = pow(clamp(1.0 - abs(dot(n, v)), 0.0, 1.0), 2.85);',
-      '  float wave = 0.5 + 0.5 * sin(vLocalPos.x * 3.1 - vLocalPos.y * 2.5 + vLocalPos.z * 2.0 + uTime * 0.8 + uScroll * 5.0);',
-      '  vec3 darkRed = vec3(0.92, 0.15, 0.11);',
-      '  vec3 darkEmber = vec3(1.0, 0.38, 0.22);',
-      '  vec3 darkGold = vec3(0.84, 0.66, 0.33);',
-      '  vec3 darkCol = mix(darkRed, mix(darkEmber, darkGold, smoothstep(0.32, 0.90, wave)), smoothstep(0.20, 0.88, fres));',
-      '  vec3 lightRed = vec3(0.60, 0.10, 0.10);',
-      '  vec3 lightCopper = vec3(0.72, 0.34, 0.10);',
-      '  vec3 lightGold = vec3(0.78, 0.56, 0.16);',
-      '  vec3 lightCol = mix(lightRed, mix(lightCopper, lightGold, smoothstep(0.28, 0.90, wave)), smoothstep(0.18, 0.84, wave));',
-      '  vec3 col = mix(darkCol, lightCol, uLightMix);',
-      '  float baseAlpha = mix(0.74, 0.40, uLightMix);',
-      '  float pulse = 0.72 + 0.28 * wave;',
-      '  float alpha = clamp(fres * pulse * baseAlpha * uGlowBoost * uModalMul, 0.0, 0.84);',
-      '  if (alpha < 0.008) discard;',
-      '  gl_FragColor = vec4(col, alpha);',
-      '}',
-    ].join('\n'),
-  });
-  const fresnelMesh = new THREE.Mesh(fresnelGeo, fresnelMat);
-  sculpture.add(fresnelMesh);
 
-  // 3. Delicate Nested Tourbillon Rings (brushed gold)
-  const tourbillon = new THREE.Group();
-  sculpture.add(tourbillon);
-  const goldMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(0xd4a853),
-    metalness: 0.94,
-    roughness: 0.24,
-    envMapIntensity: 1.35,
-    transparent: false,
-  });
-  const titaniumMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(0x3a3f4b),
-    metalness: 0.86,
-    roughness: 0.30,
-    envMapIntensity: 1.15,
-    transparent: false,
-  });
-  const crimsonLacquerMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(0xb91c1c),
-    emissive: new THREE.Color(0x450a0a),
-    emissiveIntensity: 0.32,
-    metalness: 0.65,
-    roughness: 0.24,
-    clearcoat: 0.75,
-    clearcoatRoughness: 0.16,
-    transparent: false,
-  });
-
-  for (let i = 0; i < 3; i++) {
-    const gRing = new THREE.Mesh(new THREE.TorusGeometry(0.36 + i * 0.095, 0.006, 8, 84), goldMat);
-    gRing.rotation.set(i * 0.85, i * 0.62, i * 0.41);
-    tourbillon.add(gRing);
-  }
-
-  // 4. Precision Machined Outer Gimbal Rings, Vernier Arcs & Instanced Ticks (compact framing inside viewport)
-  const bezelGroup = new THREE.Group();
-  sculpture.add(bezelGroup);
-  const mainBezel = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.014, 12, 128), goldMat);
-  bezelGroup.add(mainBezel);
-
-  const outerRingGroup = new THREE.Group();
-  sculpture.add(outerRingGroup);
-  const outerRing = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.010, 10, 128), titaniumMat);
-  outerRing.rotation.set(0.36, -0.22, 0.0);
-  outerRingGroup.add(outerRing);
-
-  const arcA = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.016, 10, 72, Math.PI * 0.72), crimsonLacquerMat);
-  arcA.rotation.set(0.18, 0.42, -0.65);
-  bezelGroup.add(arcA);
-
-  const arcB = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.009, 8, 84, Math.PI * 0.56), crimsonLacquerMat);
-  arcB.rotation.set(-0.28, 0.18, 1.9);
-  outerRingGroup.add(arcB);
-
-  // 24 Instanced Horological Bezel Ticks (1 draw call)
-  const TICK_COUNT = 24;
-  const tickGeo = new THREE.BoxGeometry(0.010, 0.072, 0.014);
-  const tickInst = new THREE.InstancedMesh(tickGeo, goldMat, TICK_COUNT);
-  const dummy = new THREE.Object3D();
-  for (let i = 0; i < TICK_COUNT; i++) {
-    const ang = (i / TICK_COUNT) * TAU;
-    const isMajor = i % 6 === 0;
-    const rad = 1.36;
-    dummy.position.set(Math.cos(ang) * rad, Math.sin(ang) * rad, 0);
-    dummy.rotation.set(0, 0, ang + Math.PI * 0.5);
-    dummy.scale.set(isMajor ? 1.55 : 0.95, isMajor ? 1.35 : 0.80, 1.0);
-    dummy.updateMatrix();
-    tickInst.setMatrixAt(i, dummy.matrix);
-  }
-  tickInst.instanceMatrix.needsUpdate = true;
-  bezelGroup.add(tickInst);
-
-  // 12 Instanced Orbital Micro-Beads (1 draw call)
-  const BEAD_COUNT = 12;
-  const beadGeo = new THREE.IcosahedronGeometry(0.028, 2);
-  const beadMat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(0xff5a3c),
-    emissive: new THREE.Color(0xe0231c),
-    emissiveIntensity: 0.65,
-    metalness: 0.78,
-    roughness: 0.24,
-    transparent: false,
-  });
-  const beadInst = new THREE.InstancedMesh(beadGeo, beadMat, BEAD_COUNT);
-  const beadSeeds = [];
-  for (let i = 0; i < BEAD_COUNT; i++) {
-    beadSeeds.push({
-      radius: i % 2 === 0 ? 1.36 : 1.62,
-      angle: (i / BEAD_COUNT) * TAU,
-      tilt: i % 2 === 0 ? 0 : 0.36,
-      speed: (i % 2 === 0 ? 0.14 : -0.11),
-      scale: i % 3 === 0 ? 1.18 : 0.76,
-    });
-  }
-  sculpture.add(beadInst);
-
-  // 5. Layered Parallax Bokeh Dust & Ember Field (custom GLSL Points)
-  const MOTE_COUNT = isMobileInit ? 110 : 240;
+  // 1. Hollow Peripheral 3D Starlight / Depth Dust Field (infinite Z-wrap on scroll)
+  const MOTE_COUNT = isMobileInit ? 150 : 340;
+  const Z_SPAN = 28.0;
   const motePos = new Float32Array(MOTE_COUNT * 3);
-  const moteMeta = new Float32Array(MOTE_COUNT * 3); // size, phase, tint (0=gold, 0.5=crimson, 1=neutral)
+  const moteMeta = new Float32Array(MOTE_COUNT * 4); // size, phase, tint (0=gold, 0.5=crimson, 1=neutral), speedMul
   for (let i = 0; i < MOTE_COUNT; i++) {
-    const r = 1.6 + Math.pow(Math.random(), 0.72) * 6.2;
-    const th = Math.random() * TAU;
-    const py = (Math.random() - 0.5) * 6.8;
-    const pz = (Math.random() - 0.5) * 6.5 - 0.8;
-    motePos[i * 3] = Math.cos(th) * r * 0.92;
-    motePos[i * 3 + 1] = py;
-    motePos[i * 3 + 2] = pz + Math.sin(th) * 1.4;
-    moteMeta[i * 3] = 2.0 + Math.random() * 4.2;
-    moteMeta[i * 3 + 1] = Math.random() * TAU;
-    const tPick = Math.random();
-    moteMeta[i * 3 + 2] = tPick < 0.44 ? 0.0 : (tPick < 0.78 ? 0.5 : 1.0);
+    const th = rand() * TAU;
+    // Biased outward radially so the center sightline stays serene behind hero text
+    const r = 2.1 + Math.pow(rand(), 0.72) * 10.2;
+    motePos[i * 3] = Math.cos(th) * r * 1.18;
+    motePos[i * 3 + 1] = Math.sin(th) * r * 0.76;
+    motePos[i * 3 + 2] = -rand() * Z_SPAN;
+    moteMeta[i * 4] = 2.2 + rand() * 4.4;
+    moteMeta[i * 4 + 1] = rand() * TAU;
+    const tp = rand();
+    moteMeta[i * 4 + 2] = tp < 0.36 ? 0.0 : (tp < 0.68 ? 0.5 : 1.0);
+    moteMeta[i * 4 + 3] = 0.65 + rand() * 0.85;
   }
   const moteGeo = new THREE.BufferGeometry();
   moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
-  moteGeo.setAttribute('aMeta', new THREE.BufferAttribute(moteMeta, 3));
+  moteGeo.setAttribute('aMeta', new THREE.BufferAttribute(moteMeta, 4));
 
   const moteUniforms = {
     uTime: { value: 0 },
-    uScroll: { value: 0 },
+    uScrollZ: { value: 0 },
     uVel: { value: 0 },
     uDpr: { value: 1 },
-    uLightMix: { value: document.documentElement.dataset.theme === 'dark' ? 0 : 1 },
+    uLightMix: { value: initLightMix },
     uModalMul: { value: 1.0 },
+    uGlowBoost: { value: 1.0 },
   };
   const moteMat = new THREE.ShaderMaterial({
     uniforms: moteUniforms,
     transparent: true,
     depthWrite: false,
     vertexShader: [
-      'attribute vec3 aMeta;',
+      'attribute vec4 aMeta;',
       'uniform float uTime;',
-      'uniform float uScroll;',
+      'uniform float uScrollZ;',
       'uniform float uVel;',
       'uniform float uDpr;',
       'varying float vTint;',
       'varying float vAlpha;',
       'void main() {',
-      '  vec3 p = position;',
       '  float ph = aMeta.y;',
-      '  p.x += sin(uTime * 0.28 + ph + uScroll * 2.4) * 0.28;',
-      '  p.y += cos(uTime * 0.22 + ph * 1.3 + uScroll * 3.1) * 0.26 - uVel * 0.22;',
-      '  p.z += sin(uTime * 0.19 + ph * 0.7) * 0.24;',
+      '  float spd = aMeta.w;',
+      '  vec3 p = position;',
+      '  float zRaw = mod(p.z + uScrollZ * spd + 24.0, 28.0) - 24.0;',
+      '  p.x += sin(uTime * 0.24 + ph) * 0.26;',
+      '  p.y += cos(uTime * 0.20 + ph * 1.27) * 0.22 - uVel * 0.08;',
+      '  p.z = zRaw;',
       '  vec4 mv = modelViewMatrix * vec4(p, 1.0);',
       '  gl_Position = projectionMatrix * mv;',
-      '  float dist = max(1.6, -mv.z);',
-      '  gl_PointSize = clamp(aMeta.x * uDpr * (6.2 / dist), 1.5, 14.0);',
+      '  float dist = max(1.2, -mv.z);',
+      '  float nearFade = smoothstep(0.6, 3.2, dist);',
+      '  float farFade = smoothstep(26.0, 8.0, dist);',
+      '  float twinkle = 0.52 + 0.48 * sin(uTime * 0.85 + ph * 2.1);',
+      '  gl_PointSize = clamp(aMeta.x * uDpr * (6.8 / dist) * (1.0 + min(0.35, abs(uVel) * 0.14)), 1.4, 13.0);',
       '  vTint = aMeta.z;',
-      '  vAlpha = smoothstep(14.0, 4.0, dist) * (0.45 + 0.55 * sin(uTime * 0.9 + ph * 2.0));',
+      '  vAlpha = nearFade * farFade * twinkle;',
       '}',
     ].join('\n'),
     fragmentShader: [
       'uniform float uLightMix;',
       'uniform float uModalMul;',
+      'uniform float uGlowBoost;',
       'varying float vTint;',
       'varying float vAlpha;',
       'void main() {',
       '  vec2 c = gl_PointCoord - 0.5;',
       '  float d = length(c);',
       '  if (d > 0.5) discard;',
-      '  float soft = pow(1.0 - d * 2.0, 1.9);',
+      '  float soft = pow(1.0 - d * 2.0, 2.0);',
       '  vec3 darkGold = vec3(0.86, 0.68, 0.34);',
-      '  vec3 darkRed = vec3(0.95, 0.34, 0.22);',
-      '  vec3 darkNeut = vec3(0.88, 0.88, 0.92);',
+      '  vec3 darkRed = vec3(0.95, 0.32, 0.20);',
+      '  vec3 darkNeut = vec3(0.88, 0.89, 0.93);',
       '  vec3 darkCol = vTint < 0.25 ? darkGold : (vTint < 0.75 ? darkRed : darkNeut);',
-      '  vec3 lightGold = vec3(0.68, 0.45, 0.10);',
-      '  vec3 lightRed = vec3(0.65, 0.12, 0.12);',
-      '  vec3 lightInk = vec3(0.22, 0.18, 0.12);',
+      '  vec3 lightGold = vec3(0.56, 0.38, 0.10);',
+      '  vec3 lightRed = vec3(0.60, 0.11, 0.11);',
+      '  vec3 lightInk = vec3(0.24, 0.19, 0.13);',
       '  vec3 lightCol = vTint < 0.25 ? lightGold : (vTint < 0.75 ? lightRed : lightInk);',
       '  vec3 col = mix(darkCol, lightCol, uLightMix);',
-      '  float a = soft * vAlpha * mix(0.62, 0.42, uLightMix) * uModalMul;',
-      '  if (a < 0.01) discard;',
+      '  float a = soft * vAlpha * mix(0.68, 0.36, uLightMix) * uGlowBoost * uModalMul;',
+      '  if (a < 0.008) discard;',
       '  gl_FragColor = vec4(col, a);',
       '}',
     ].join('\n'),
@@ -9636,35 +9479,119 @@ function initFuturisticBackdrop() {
   const motePoints = new THREE.Points(moteGeo, moteMat);
   scene.add(motePoints);
 
-  // 6. Subtle Horizon Contour Ribbons (far background architectural wave)
-  const ribbonGroup = new THREE.Group();
-  ribbonGroup.position.set(0, -2.35, -3.2);
-  scene.add(ribbonGroup);
-  const RIBBON_LANES = isMobileInit ? 5 : 7;
-  const RIBBON_SEGS = isMobileInit ? 48 : 64;
-  const ribbonUniforms = {
-    uTime: { value: 0 },
-    uScroll: { value: 0 },
-    uLightMix: { value: document.documentElement.dataset.theme === 'dark' ? 0 : 1 },
+  // 2. Scroll-Velocity Warp Filament Streaks (whisper-quiet at rest, cinematic Z-zoom on scroll)
+  const STREAK_COUNT = isMobileInit ? 44 : 88;
+  const streakPos = new Float32Array(STREAK_COUNT * 2 * 3);
+  const streakMeta = new Float32Array(STREAK_COUNT * 2 * 3); // endFlag (0=head,1=tail), phase, tint
+  for (let i = 0; i < STREAK_COUNT; i++) {
+    const th = rand() * TAU;
+    const r = 3.2 + rand() * 8.6;
+    const sx = Math.cos(th) * r * 1.15;
+    const sy = Math.sin(th) * r * 0.72;
+    const sz = -rand() * Z_SPAN;
+    const ph = rand() * TAU;
+    const tint = rand() < 0.5 ? 0.0 : 1.0;
+    for (let e = 0; e < 2; e++) {
+      const idx = (i * 2 + e) * 3;
+      streakPos[idx] = sx;
+      streakPos[idx + 1] = sy;
+      streakPos[idx + 2] = sz;
+      streakMeta[idx] = e;
+      streakMeta[idx + 1] = ph;
+      streakMeta[idx + 2] = tint;
+    }
+  }
+  const streakGeo = new THREE.BufferGeometry();
+  streakGeo.setAttribute('position', new THREE.BufferAttribute(streakPos, 3));
+  streakGeo.setAttribute('aStreak', new THREE.BufferAttribute(streakMeta, 3));
+
+  const streakUniforms = {
+    uScrollZ: { value: 0 },
+    uVel: { value: 0 },
+    uLightMix: { value: initLightMix },
     uModalMul: { value: 1.0 },
   };
-  const ribbonMat = new THREE.ShaderMaterial({
-    uniforms: ribbonUniforms,
+  const streakMat = new THREE.ShaderMaterial({
+    uniforms: streakUniforms,
     transparent: true,
     depthWrite: false,
     vertexShader: [
-      'attribute vec2 aLane;',
+      'attribute vec3 aStreak;',
+      'uniform float uScrollZ;',
+      'uniform float uVel;',
+      'varying float vAlpha;',
+      'varying float vTint;',
+      'void main() {',
+      '  vec3 p = position;',
+      '  float zWrap = mod(p.z + uScrollZ * 1.25 + 24.0, 28.0) - 24.0;',
+      '  float stretch = clamp(abs(uVel) * 1.45, 0.0, 3.2);',
+      '  float dir = uVel >= 0.0 ? -1.0 : 1.0;',
+      '  p.z = zWrap + aStreak.x * stretch * dir;',
+      '  vec4 mv = modelViewMatrix * vec4(p, 1.0);',
+      '  gl_Position = projectionMatrix * mv;',
+      '  float dist = max(1.0, -mv.z);',
+      '  float depthFade = smoothstep(0.8, 3.5, dist) * smoothstep(25.0, 9.0, dist);',
+      '  vAlpha = depthFade * (1.0 - aStreak.x * 0.85) * smoothstep(0.06, 0.85, abs(uVel));',
+      '  vTint = aStreak.z;',
+      '}',
+    ].join('\n'),
+    fragmentShader: [
+      'uniform float uLightMix;',
+      'uniform float uModalMul;',
+      'varying float vAlpha;',
+      'varying float vTint;',
+      'void main() {',
+      '  vec3 darkCol = vTint < 0.5 ? vec3(0.85, 0.66, 0.34) : vec3(0.95, 0.28, 0.18);',
+      '  vec3 lightCol = vTint < 0.5 ? vec3(0.58, 0.39, 0.10) : vec3(0.60, 0.11, 0.11);',
+      '  vec3 col = mix(darkCol, lightCol, uLightMix);',
+      '  float a = vAlpha * mix(0.42, 0.22, uLightMix) * uModalMul;',
+      '  if (a < 0.004) discard;',
+      '  gl_FragColor = vec4(col, a);',
+      '}',
+    ].join('\n'),
+  });
+  const streakLines = new THREE.LineSegments(streakGeo, streakMat);
+  scene.add(streakLines);
+
+  // 3. Subtle Perspective Horizon Wave Grid (low floor — never intrudes on hero center)
+  const horizonGroup = new THREE.Group();
+  horizonGroup.position.set(0, -3.25, -2.0);
+  scene.add(horizonGroup);
+
+  const GRID_ROWS = isMobileInit ? 7 : 10;
+  const GRID_COLS = isMobileInit ? 36 : 52;
+  const GRID_W = 28.0;
+  const GRID_DEPTH = 24.0;
+
+  const waveUniforms = {
+    uTime: { value: 0 },
+    uScroll: { value: 0 },
+    uScrollZ: { value: 0 },
+    uLightMix: { value: initLightMix },
+    uModalMul: { value: 1.0 },
+  };
+  const waveMat = new THREE.ShaderMaterial({
+    uniforms: waveUniforms,
+    transparent: true,
+    depthWrite: false,
+    vertexShader: [
+      'attribute vec2 aGrid;',
       'uniform float uTime;',
       'uniform float uScroll;',
+      'uniform float uScrollZ;',
       'varying float vFade;',
       'void main() {',
-      '  float u = aLane.x;',
-      '  float lane = aLane.y;',
       '  vec3 p = position;',
-      '  p.y += sin(p.x * 0.42 + uTime * 0.42 + lane * 0.75 + uScroll * 2.2) * 0.22',
-      '       + cos(p.x * 0.22 - uTime * 0.25) * 0.11;',
-      '  vFade = smoothstep(0.0, 0.18, u) * smoothstep(1.0, 0.82, u) * (0.45 + 0.55 * sin(lane * 0.65 + 0.5));',
-      '  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);',
+      '  float u = aGrid.x;',
+      '  float v = aGrid.y;',
+      '  float wave = sin(p.x * 0.32 + uTime * 0.38 + p.z * 0.28 + uScroll * 3.8) * 0.36',
+      '             + cos(p.x * 0.18 - uTime * 0.24 - uScrollZ * 0.22) * 0.18;',
+      '  p.y += wave;',
+      '  vec4 mv = modelViewMatrix * vec4(p, 1.0);',
+      '  gl_Position = projectionMatrix * mv;',
+      '  float edgeX = smoothstep(0.0, 0.20, u) * smoothstep(1.0, 0.80, u);',
+      '  float edgeZ = smoothstep(0.0, 0.22, v) * smoothstep(1.0, 0.72, v);',
+      '  vFade = edgeX * edgeZ;',
       '}',
     ].join('\n'),
     fragmentShader: [
@@ -9672,97 +9599,73 @@ function initFuturisticBackdrop() {
       'uniform float uModalMul;',
       'varying float vFade;',
       'void main() {',
-      '  vec3 darkCol = mix(vec3(0.84, 0.66, 0.33), vec3(0.88, 0.18, 0.14), 0.42);',
-      '  vec3 lightCol = mix(vec3(0.62, 0.42, 0.14), vec3(0.60, 0.11, 0.11), 0.48);',
+      '  vec3 darkCol = mix(vec3(0.84, 0.66, 0.33), vec3(0.88, 0.18, 0.14), 0.45);',
+      '  vec3 lightCol = mix(vec3(0.55, 0.37, 0.12), vec3(0.60, 0.11, 0.11), 0.45);',
       '  vec3 col = mix(darkCol, lightCol, uLightMix);',
-      '  float a = vFade * mix(0.24, 0.20, uLightMix) * uModalMul;',
-      '  if (a < 0.005) discard;',
+      '  float a = vFade * mix(0.24, 0.16, uLightMix) * uModalMul;',
+      '  if (a < 0.004) discard;',
       '  gl_FragColor = vec4(col, a);',
       '}',
     ].join('\n'),
   });
-  for (let lane = 0; lane < RIBBON_LANES; lane++) {
-    const pts = new Float32Array(RIBBON_SEGS * 3);
-    const lanes = new Float32Array(RIBBON_SEGS * 2);
-    for (let s = 0; s < RIBBON_SEGS; s++) {
-      const u = s / (RIBBON_SEGS - 1);
-      pts[s * 3] = (u - 0.5) * 18.0;
-      pts[s * 3 + 1] = (lane - (RIBBON_LANES - 1) * 0.5) * 0.055;
-      pts[s * 3 + 2] = -lane * 0.68;
-      lanes[s * 2] = u;
-      lanes[s * 2 + 1] = lane;
+
+  // Cross-horizon wave contours
+  for (let r = 0; r < GRID_ROWS; r++) {
+    const v = r / Math.max(1, GRID_ROWS - 1);
+    const z = -v * GRID_DEPTH;
+    const pts = new Float32Array(GRID_COLS * 3);
+    const uv = new Float32Array(GRID_COLS * 2);
+    for (let c = 0; c < GRID_COLS; c++) {
+      const u = c / Math.max(1, GRID_COLS - 1);
+      pts[c * 3] = (u - 0.5) * GRID_W;
+      pts[c * 3 + 1] = 0;
+      pts[c * 3 + 2] = z;
+      uv[c * 2] = u;
+      uv[c * 2 + 1] = v;
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(pts, 3));
-    geo.setAttribute('aLane', new THREE.BufferAttribute(lanes, 2));
-    ribbonGroup.add(new THREE.Line(geo, ribbonMat));
+    geo.setAttribute('aGrid', new THREE.BufferAttribute(uv, 2));
+    horizonGroup.add(new THREE.Line(geo, waveMat));
   }
 
-  // Reusable color targets for zero-allocation theme interpolation
-  const colDarkCore = new THREE.Color(0x1a1c24);
-  const colLightCore = new THREE.Color(0x2a2018);
-  const colDarkCoreEm = new THREE.Color(0x260806);
-  const colLightCoreEm = new THREE.Color(0x1e0906);
-  const colDarkGold = new THREE.Color(0xd4a853);
-  const colLightGold = new THREE.Color(0x7d5314);
-  const colDarkTi = new THREE.Color(0x3a3f4b);
-  const colLightTi = new THREE.Color(0x3b3124);
-  const colDarkLacq = new THREE.Color(0xb91c1c);
-  const colLightLacq = new THREE.Color(0x7a1212);
-  const colDarkKey = new THREE.Color(0xfff2d9);
-  const colLightKey = new THREE.Color(0xf7ebd2);
-  const colDarkRim = new THREE.Color(0xff4a32);
-  const colLightRim = new THREE.Color(0x881313);
-  const colDarkHemiSky = new THREE.Color(0xfff1d6);
-  const colLightHemiSky = new THREE.Color(0xfdf6df);
-  const colDarkHemiGnd = new THREE.Color(0x1b151a);
-  const colLightHemiGnd = new THREE.Color(0x9e8a62);
-  const colDarkBead = new THREE.Color(0xff5a3c);
-  const colLightBead = new THREE.Color(0x881313);
-
-  // Camera/sculpture choreography keyframes (scroll 0 -> 1): centered in hero gap, flank margins mid-page
-  const KEYFRAMES = [
-    { t: 0.00, x:  0.09, y:  0.14, z:  0.00, s: 0.76, rx:  0.22, ry:  0.20, sp: 1.00 },
-    { t: 0.18, x: -2.25, y:  0.24, z: -1.85, s: 0.80, rx:  0.45, ry:  1.15, sp: 1.12 },
-    { t: 0.40, x:  2.35, y: -0.10, z: -1.75, s: 0.82, rx:  0.18, ry:  2.35, sp: 1.18 },
-    { t: 0.62, x: -2.25, y:  0.12, z: -2.05, s: 0.78, rx: -0.20, ry:  3.55, sp: 1.14 },
-    { t: 0.84, x:  2.15, y:  0.18, z: -1.95, s: 0.80, rx:  0.26, ry:  4.70, sp: 1.10 },
-    { t: 1.00, x:  0.00, y:  0.35, z: -2.35, s: 0.78, rx:  0.18, ry:  5.45, sp: 1.05 },
-  ];
-  const camOut = { x: 0, y: 0, z: 0, s: 1, rx: 0, ry: 0, sp: 1 };
-  function samplePose(p) {
-    const u = clamp(p, 0, 1);
-    let a = KEYFRAMES[0], b = KEYFRAMES[KEYFRAMES.length - 1];
-    for (let i = 0; i < KEYFRAMES.length - 1; i++) {
-      if (u >= KEYFRAMES[i].t && u <= KEYFRAMES[i + 1].t) {
-        a = KEYFRAMES[i]; b = KEYFRAMES[i + 1]; break;
-      }
+  // Subtle receding depth meridians (reinforce 3D zoom perspective!)
+  const MERIDIANS = isMobileInit ? 7 : 11;
+  const MERIDIAN_SEGS = isMobileInit ? 20 : 28;
+  for (let m = 0; m < MERIDIANS; m++) {
+    const u = m / Math.max(1, MERIDIANS - 1);
+    const x = (u - 0.5) * GRID_W;
+    const pts = new Float32Array(MERIDIAN_SEGS * 3);
+    const uv = new Float32Array(MERIDIAN_SEGS * 2);
+    for (let s = 0; s < MERIDIAN_SEGS; s++) {
+      const v = s / Math.max(1, MERIDIAN_SEGS - 1);
+      pts[s * 3] = x;
+      pts[s * 3 + 1] = 0;
+      pts[s * 3 + 2] = -v * GRID_DEPTH;
+      uv[s * 2] = u;
+      uv[s * 2 + 1] = v;
     }
-    const span = Math.max(0.0001, b.t - a.t);
-    const k = smooth(0, 1, (u - a.t) / span);
-    camOut.x = lerp(a.x, b.x, k);
-    camOut.y = lerp(a.y, b.y, k);
-    camOut.z = lerp(a.z, b.z, k);
-    camOut.s = lerp(a.s, b.s, k);
-    camOut.rx = lerp(a.rx, b.rx, k);
-    camOut.ry = lerp(a.ry, b.ry, k);
-    camOut.sp = lerp(a.sp, b.sp, k);
-    return camOut;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pts, 3));
+    geo.setAttribute('aGrid', new THREE.BufferAttribute(uv, 2));
+    horizonGroup.add(new THREE.Line(geo, waveMat));
   }
 
   let rafId = 0;
   let lastTs = 0;
   let simTime = 0;
   let scrollProgSmooth = 0;
+  let scrollZ = 0;
   let scrollVel = 0;
   let lastScrollY = window.scrollY || window.pageYOffset || 0;
   let ptrX = 0, ptrY = 0, ptrTargetX = 0, ptrTargetY = 0;
-  let lightTarget = document.documentElement.dataset.theme === 'dark' ? 0 : 1;
-  let lightMix = lightTarget;
+  let lightTarget = initLightMix;
+  let lightMix = initLightMix;
   let modalTarget = 0, modalMix = 0;
   let pulseZoom = 0, pulseSpin = 0, pulseGlow = 0;
   let isPaused = false, contextLost = false;
   let dpr = 1;
+  let canvasOpacitySmooth = -1;
 
   function resize() {
     const w = Math.max(1, vpW());
@@ -9775,39 +9678,6 @@ function initFuturisticBackdrop() {
     camera.updateProjectionMatrix();
     moteUniforms.uDpr.value = dpr;
   }
-
-  function applyThemeMaterials(lm) {
-    coreMat.color.lerpColors(colDarkCore, colLightCore, lm);
-    coreMat.emissive.lerpColors(colDarkCoreEm, colLightCoreEm, lm);
-    coreMat.emissiveIntensity = lerp(0.34, 0.06, lm);
-    coreMat.metalness = lerp(0.88, 0.68, lm);
-    coreMat.roughness = lerp(0.24, 0.40, lm);
-    coreMat.clearcoat = lerp(0.72, 0.28, lm);
-    coreMat.clearcoatRoughness = lerp(0.20, 0.34, lm);
-    coreMat.envMapIntensity = lerp(1.30, 0.58, lm);
-
-    goldMat.color.lerpColors(colDarkGold, colLightGold, lm);
-    goldMat.envMapIntensity = lerp(1.35, 0.72, lm);
-    titaniumMat.color.lerpColors(colDarkTi, colLightTi, lm);
-    titaniumMat.envMapIntensity = lerp(1.15, 0.65, lm);
-    crimsonLacquerMat.color.lerpColors(colDarkLacq, colLightLacq, lm);
-    crimsonLacquerMat.emissiveIntensity = lerp(0.32, 0.08, lm);
-    beadMat.color.lerpColors(colDarkBead, colLightBead, lm);
-    beadMat.emissive.lerpColors(colDarkBead, colLightBead, lm);
-    beadMat.emissiveIntensity = lerp(0.65, 0.14, lm);
-
-    keyLight.color.lerpColors(colDarkKey, colLightKey, lm);
-    keyLight.intensity = lerp(2.15, 1.55, lm);
-    rimLight.color.lerpColors(colDarkRim, colLightRim, lm);
-    rimLight.intensity = lerp(2.45, 1.35, lm);
-    hemiLight.color.lerpColors(colDarkHemiSky, colLightHemiSky, lm);
-    hemiLight.groundColor.lerpColors(colDarkHemiGnd, colLightHemiGnd, lm);
-    hemiLight.intensity = lerp(0.72, 0.85, lm);
-    goldAccentLight.intensity = lerp(6.2, 2.2, lm);
-    renderer.toneMappingExposure = lerp(1.12, 0.96, lm);
-  }
-
-  let canvasOpacitySmooth = -1;
 
   function renderFrame(now) {
     rafId = 0;
@@ -9823,13 +9693,15 @@ function initFuturisticBackdrop() {
     if (REDUCE) {
       scrollProgSmooth = targetProg;
       scrollVel = 0;
+      scrollZ = targetProg * 12.0;
       ptrX = 0; ptrY = 0;
       lightMix = lightTarget;
       modalMix = modalTarget;
       pulseZoom = 0; pulseSpin = 0; pulseGlow = 0;
     } else {
-      scrollVel = damp(scrollVel, clamp(dScroll * 0.014, -2.2, 2.2), 7.0, dt);
-      scrollProgSmooth = damp(scrollProgSmooth, targetProg, 5.8, dt);
+      scrollVel = damp(scrollVel, clamp(dScroll * 0.022, -3.2, 3.2), 7.5, dt);
+      scrollProgSmooth = damp(scrollProgSmooth, targetProg, 6.2, dt);
+      scrollZ = lerp(scrollZ, scrollProgSmooth * 22.0 + simTime * 0.22, 1.0 - Math.exp(-5.0 * dt));
       ptrX = damp(ptrX, ptrTargetX, 5.0, dt);
       ptrY = damp(ptrY, ptrTargetY, 5.0, dt);
       lightMix = damp(lightMix, lightTarget, 7.2, dt);
@@ -9837,88 +9709,51 @@ function initFuturisticBackdrop() {
       pulseZoom = damp(pulseZoom, 0, 3.6, dt);
       pulseSpin = damp(pulseSpin, 0, 3.4, dt);
       pulseGlow = damp(pulseGlow, 0, 3.2, dt);
-      simTime = (simTime + dt * lerp(1.0, 0.25, modalMix)) % (TAU * 120);
+      simTime = (simTime + dt * lerp(1.0, 0.28, modalMix)) % (TAU * 180);
     }
 
-    const pose = samplePose(scrollProgSmooth);
     const isNarrow = vpW() <= 960;
-    const modalAlpha = lerp(1.0, 0.25, modalMix);
-    const baseZ = isNarrow ? 10.2 : 7.45;
-
-    // Smoothly calm backdrop opacity on scroll & mobile so typography stays razor-sharp
-    const heroWeight = 1.0 - smooth(0.02, 0.14, scrollProgSmooth);
-    const desktopTargetOp = lerp(lerp(0.20, 0.94, heroWeight), lerp(0.13, 0.62, heroWeight), lightMix);
-    const mobileTargetOp = lerp(lerp(0.11, 0.15, heroWeight), lerp(0.09, 0.11, heroWeight), lightMix);
-    const targetCanvasOp = (isNarrow ? mobileTargetOp : desktopTargetOp) * modalAlpha;
-    canvasOpacitySmooth = (canvasOpacitySmooth < 0 || REDUCE) ? targetCanvasOp : damp(canvasOpacitySmooth, targetCanvasOp, 6.5, dt);
+    const modalAlpha = lerp(1.0, 0.24, modalMix);
+    const targetOp = (isNarrow ? lerp(0.72, 0.56, lightMix) : lerp(0.92, 0.72, lightMix)) * modalAlpha;
+    canvasOpacitySmooth = (canvasOpacitySmooth < 0 || REDUCE) ? targetOp : damp(canvasOpacitySmooth, targetOp, 6.5, dt);
     canvas.style.opacity = canvasOpacitySmooth.toFixed(3);
 
-    camera.position.set(ptrX * (isNarrow ? 0.12 : 0.32), -ptrY * (isNarrow ? 0.10 : 0.22), baseZ - pulseZoom * 0.30 + modalMix * 0.45);
-    camera.lookAt(0, 0, 0);
-
-    const sc = isNarrow ? pose.s * 0.72 : pose.s;
-    sculpture.position.set(
-      isNarrow ? 0.0 : pose.x,
-      isNarrow ? 0.55 : pose.y,
-      pose.z + Math.sin(simTime * 0.42) * 0.05
-    );
-    sculpture.scale.setScalar(sc);
-    sculpture.rotation.set(
-      pose.rx + ptrY * 0.20 + scrollVel * 0.06,
-      pose.ry + ptrX * 0.28 + simTime * 0.11 + pulseSpin,
-      -ptrX * 0.04 + scrollVel * 0.04
-    );
-
-    coreMesh.rotation.set(simTime * 0.16, simTime * 0.21, Math.sin(simTime * 0.32) * 0.14);
-    fresnelMesh.rotation.copy(coreMesh.rotation);
-    tourbillon.rotation.set(-simTime * 0.28, simTime * 0.36, simTime * 0.18);
-    bezelGroup.scale.setScalar(pose.sp * 0.94 + 0.06);
-    bezelGroup.rotation.set(0.24 * Math.sin(simTime * 0.31), -0.18 * Math.cos(simTime * 0.27), -simTime * 0.09);
-    outerRingGroup.scale.setScalar(pose.sp);
-    outerRingGroup.rotation.set(0.18 * Math.cos(simTime * 0.23), 0.22 * Math.sin(simTime * 0.29), simTime * 0.065);
-
-    for (let i = 0; i < BEAD_COUNT; i++) {
-      const bs = beadSeeds[i];
-      const ang = bs.angle + simTime * bs.speed + scrollProgSmooth * 1.8 * (i % 2 === 0 ? 1 : -1);
-      const r = bs.radius * pose.sp * (i % 2 === 0 ? 0.94 + 0.06 / Math.max(0.1, pose.sp) : 1.0);
-      dummy.position.set(
-        Math.cos(ang) * r,
-        Math.sin(ang) * r * Math.cos(bs.tilt),
-        Math.sin(ang) * r * Math.sin(bs.tilt)
-      );
-      dummy.rotation.set(simTime * 0.5, ang, 0);
-      dummy.scale.setScalar(bs.scale);
-      dummy.updateMatrix();
-      beadInst.setMatrixAt(i, dummy.matrix);
+    // Subtle 3D zoom camera dolly & FOV breathe linked to scroll velocity
+    const fovTarget = baseFov + Math.min(4.8, Math.abs(scrollVel) * 1.45) + pulseZoom * 2.2;
+    if (Math.abs(camera.fov - fovTarget) > 0.02) {
+      camera.fov = fovTarget;
+      camera.updateProjectionMatrix();
     }
-    beadInst.instanceMatrix.needsUpdate = true;
-
-    goldAccentLight.position.set(
-      Math.cos(simTime * 0.45 + ptrX) * 3.4,
-      1.6 + Math.sin(simTime * 0.38) * 1.2 - ptrY * 1.1,
-      2.8 + Math.sin(simTime * 0.45) * 1.1
+    camera.position.set(
+      ptrX * (isNarrow ? 0.25 : 0.72),
+      0.15 - ptrY * (isNarrow ? 0.16 : 0.42),
+      2.0 - pulseZoom * 0.65 - Math.abs(scrollVel) * 0.22
     );
+    camera.lookAt(ptrX * 0.18, -0.35 - ptrY * 0.12, -14.0);
+    camera.rotation.z += -ptrX * 0.018 + pulseSpin * 0.03;
 
-    fresnelUniforms.uTime.value = simTime;
-    fresnelUniforms.uScroll.value = scrollProgSmooth;
-    fresnelUniforms.uLightMix.value = lightMix;
-    fresnelUniforms.uGlowBoost.value = 1.0 + pulseGlow * 0.32;
-    fresnelUniforms.uModalMul.value = 1.0;
+    // Horizon subtle lateral parallax & elevation lift on scroll
+    horizonGroup.position.y = -3.25 + scrollProgSmooth * 0.42;
+    horizonGroup.rotation.z = -ptrX * 0.025 + scrollVel * 0.008;
 
     moteUniforms.uTime.value = simTime;
-    moteUniforms.uScroll.value = scrollProgSmooth;
+    moteUniforms.uScrollZ.value = scrollZ;
     moteUniforms.uVel.value = scrollVel;
     moteUniforms.uLightMix.value = lightMix;
+    moteUniforms.uGlowBoost.value = 1.0 + pulseGlow * 0.35;
     moteUniforms.uModalMul.value = 1.0;
 
-    ribbonUniforms.uTime.value = simTime;
-    ribbonUniforms.uScroll.value = scrollProgSmooth;
-    ribbonUniforms.uLightMix.value = lightMix;
-    ribbonUniforms.uModalMul.value = 1.0;
-    ribbonGroup.rotation.x = 0.28 + ptrY * 0.04;
-    ribbonGroup.position.y = -2.35 + scrollProgSmooth * 0.35;
+    streakUniforms.uScrollZ.value = scrollZ;
+    streakUniforms.uVel.value = scrollVel;
+    streakUniforms.uLightMix.value = lightMix;
+    streakUniforms.uModalMul.value = 1.0;
 
-    applyThemeMaterials(lightMix);
+    waveUniforms.uTime.value = simTime;
+    waveUniforms.uScroll.value = scrollProgSmooth;
+    waveUniforms.uScrollZ.value = scrollZ;
+    waveUniforms.uLightMix.value = lightMix;
+    waveUniforms.uModalMul.value = 1.0;
+
     renderer.render(scene, camera);
 
     if (!REDUCE && !isPaused) {
@@ -9979,19 +9814,21 @@ function initFuturisticBackdrop() {
     renderer: isWebGL2 ? 'webgl2' : 'webgl1',
     getState: () => ({
       engine: 'three-r' + (THREE.REVISION || '188'),
+      mode: 'ambient-depth-field',
       chapterProgress: Number(scrollProgSmooth.toFixed(3)),
       themeMix: Number(lightMix.toFixed(3)),
       reducedMotion: REDUCE,
       paused: isPaused,
       modalDimmed: Boolean(modalTarget),
       moteCount: MOTE_COUNT,
-      mesh: isMobileInit ? 'torus-knot-112x18' : 'torus-knot-160x26',
+      streakCount: STREAK_COUNT,
+      mesh: 'ambient-depth-field',
     }),
     pulse: (opts = {}) => {
       if (REDUCE) return;
-      pulseZoom = clamp(pulseZoom + (opts.zoom ?? 0.22), -0.6, 0.9);
-      pulseSpin = clamp(pulseSpin + (opts.spin ?? 0.20), -1.2, 1.2);
-      pulseGlow = clamp(pulseGlow + (opts.glow ?? 0.65), 0, 1.0);
+      pulseZoom = clamp(pulseZoom + (opts.zoom ?? 0.22), -0.5, 0.85);
+      pulseSpin = clamp(pulseSpin + (opts.spin ?? 0.14), -1.0, 1.0);
+      pulseGlow = clamp(pulseGlow + (opts.glow ?? 0.55), 0, 1.0);
       scheduleRender();
     },
     setModalDim: (dimmed) => {
