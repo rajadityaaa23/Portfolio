@@ -6,7 +6,7 @@ const UA = 'Mozilla/5.0 (compatible; AdityaPortfolioSync/1.0)';
 const HANDLES = {
   github: 'rajadityaaa23',
   leetcode: 'rajadityaaa23',
-  codeforces: '23rajaditya',
+  codeforces: 'rajadityaaa23',
   codechef: 'rajadityaaa23',
   hackerrank: 'rajadityaaa23',
 };

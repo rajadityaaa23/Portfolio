@@ -19,7 +19,7 @@ if (!targetBase || !secret) {
 const handles = {
   github: 'rajadityaaa23',
   leetcode: 'rajadityaaa23',
-  codeforces: '23rajaditya',
+  codeforces: 'rajadityaaa23',
   codechef: 'rajadityaaa23',
   hackerrank: 'rajadityaaa23',
 };

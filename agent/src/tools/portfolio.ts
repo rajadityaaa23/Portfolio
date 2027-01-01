@@ -60,7 +60,7 @@ export const getPortfolioProfile = createTool({
       x: "https://x.com/rajadityaaa23",
       instagram: "https://www.instagram.com/rajadityaaa23",
       leetcode: "https://leetcode.com/u/rajadityaaa23/",
-      codeforces: "https://codeforces.com/profile/23rajaditya",
+      codeforces: "https://codeforces.com/profile/rajadityaaa23",
       codechef: "https://www.codechef.com/users/rajadityaaa23",
       hackerrank: "https://www.hackerrank.com/profile/rajadityaaa23",
     },
