@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" id="themeColorMeta" content="#0A0B0E">
+<meta name="theme-color" id="themeColorMeta" content="#07080B">
 <script>
 (function(){
   try {
@@ -14,7 +14,7 @@
     var t = (p === 'dark' || p === 'light') ? p : (s === 'light' ? 'light' : 'dark');
     document.documentElement.dataset.theme = t;
     var m = document.getElementById('themeColorMeta');
-    if (m) m.setAttribute('content', t === 'dark' ? '#0A0B0E' : '#FDF6DF');
+    if (m) m.setAttribute('content', t === 'dark' ? '#07080B' : '#FDF6DF');
   } catch (e) {
     document.documentElement.dataset.theme = 'dark';
   }
@@ -69,6 +69,9 @@
 <link rel="preload" href="secret-pathways-assets/fonts/onest-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="preload" href="secret-pathways-assets/fonts/onest-500.woff2" as="font" type="font/woff2" crossorigin="anonymous">
 <link rel="preload" href="secret-pathways-assets/fonts/zcool-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="modulepreload" href="/vendor/three/three.module.min.js">
+<link rel="modulepreload" href="/vendor/three/three.core.min.js">
+<link rel="modulepreload" href="/vendor/three/addons/environments/RoomEnvironment.min.js">
 <link rel="preload" href="secret-pathways-assets/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="secret-pathways-assets/fonts.css"></noscript>
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -96,7 +99,10 @@
   --vermilion:#E0231C;
   --ember:#991B1B;
   --gold:#B91C1C;
-  --nav-bg:rgba(253,246,223,.92);
+  --brass:#9A6B1F;
+  --brass-soft:rgba(154,107,31,.10);
+  --brass-bd:rgba(154,107,31,.30);
+  --nav-bg:rgba(253,246,223,.86);
   --nav-drawer-bg:#FAF0D1;
   --nav-cta-bg:#09090B;
   --nav-cta-bd:#09090B;
@@ -108,17 +114,17 @@
   --cta-accent-ink:#FFFFFF;
   --cta-accent-hover-bg:#09090B;
   --cta-accent-hover-ink:#FFFFFF;
-  --surface-card:#FAF0D1;
-  --surface-edu:#FAF0D1;
-  --surface-contact:#FAF0D1;
-  --surface-contact-hi:#FDF6DF;
-  --surface-card-grad:#FAF0D1;
-  --surface-card-active:#FDF6DF;
-  --surface-card-slim:#F7EBC5;
-  --surface-portrait:#FAF0D1;
-  --surface-portrait-shadow:0 16px 38px -12px rgba(9,9,11,.12);
-  --surface-card-shadow:0 2px 10px rgba(9,9,11,.045);
-  --surface-card-shadow-active:0 14px 32px rgba(9,9,11,.09), 0 0 0 1px rgba(185,28,28,.28);
+  --surface-card:rgba(251,242,214,.92);
+  --surface-edu:rgba(251,242,214,.92);
+  --surface-contact:rgba(251,242,214,.92);
+  --surface-contact-hi:rgba(253,246,223,.96);
+  --surface-card-grad:rgba(251,242,214,.93);
+  --surface-card-active:rgba(253,246,223,.98);
+  --surface-card-slim:rgba(247,235,197,.92);
+  --surface-portrait:rgba(251,242,214,.94);
+  --surface-portrait-shadow:0 24px 52px -18px rgba(9,9,11,.16), 0 0 0 1px rgba(154,107,31,.16);
+  --surface-card-shadow:0 4px 18px rgba(9,9,11,.055);
+  --surface-card-shadow-active:0 18px 40px rgba(9,9,11,.11), 0 0 0 1px rgba(185,28,28,.30);
   --surface-subtle:#F9EFC9;
   --surface-subtle-2:#F3E4B5;
   --surface-pill:rgba(9,9,11,.05);
@@ -183,8 +189,8 @@
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --ink:#0A0B0E;
-  --ink-2:#111318;
+  --ink:#07080B;
+  --ink-2:#0D0F14;
   --bone:#F4F4F5;
   --bone-strong:#FAFAFA;
   --bone-soft:#E4E4E7;
@@ -202,8 +208,11 @@
   --vermilion:#E0231C;
   --ember:#FF5A3C;
   --gold:#FCA5A5;
-  --nav-bg:rgba(10,11,14,.88);
-  --nav-drawer-bg:#0A0B0E;
+  --brass:#D4A853;
+  --brass-soft:rgba(212,168,83,.14);
+  --brass-bd:rgba(212,168,83,.34);
+  --nav-bg:rgba(7,8,11,.80);
+  --nav-drawer-bg:#07080B;
   --nav-cta-bg:#F4F4F5;
   --nav-cta-bd:#F4F4F5;
   --nav-cta-ink:#09090B;
@@ -214,17 +223,17 @@
   --cta-accent-ink:#FFFFFF;
   --cta-accent-hover-bg:#FF6E5A;
   --cta-accent-hover-ink:#09090B;
-  --surface-card:#12141A;
-  --surface-edu:#12141A;
-  --surface-contact:#12141A;
-  --surface-contact-hi:#161922;
-  --surface-card-grad:#12141A;
-  --surface-card-active:#171A22;
-  --surface-card-slim:#0E1015;
-  --surface-portrait:#12141A;
-  --surface-portrait-shadow:0 24px 60px -18px rgba(0,0,0,.72);
-  --surface-card-shadow:0 10px 28px rgba(0,0,0,.34);
-  --surface-card-shadow-active:0 20px 48px rgba(0,0,0,.52), 0 0 0 1px rgba(255,90,60,.36);
+  --surface-card:rgba(12,14,20,.88);
+  --surface-edu:rgba(12,14,20,.88);
+  --surface-contact:rgba(12,14,20,.88);
+  --surface-contact-hi:rgba(20,16,20,.92);
+  --surface-card-grad:rgba(12,14,20,.90);
+  --surface-card-active:rgba(18,21,30,.96);
+  --surface-card-slim:rgba(10,12,17,.90);
+  --surface-portrait:rgba(12,14,20,.92);
+  --surface-portrait-shadow:0 30px 72px -20px rgba(0,0,0,.82), 0 0 0 1px rgba(212,168,83,.16);
+  --surface-card-shadow:0 12px 32px rgba(0,0,0,.40);
+  --surface-card-shadow-active:0 24px 56px rgba(0,0,0,.62), 0 0 0 1px rgba(212,168,83,.34);
   --surface-subtle:rgba(255,255,255,.035);
   --surface-subtle-2:rgba(255,255,255,.06);
   --surface-pill:rgba(244,244,245,.07);
@@ -303,7 +312,6 @@ a,button,.card-graph-card,.sem-card,.li-cert-card,.hm-cell{ -webkit-tap-highligh
 .kage-bg-canvas{
   position:fixed; inset:0; width:100%; height:100%; display:block;
   z-index:1; pointer-events:none; opacity:0;
-  transition:opacity .85s var(--ease-out);
 }
 .kage-bg-canvas.is-ready{ opacity:1; }
 /* Warm golden-amber atmospheric sun-wash for light mode (GPU-composited transform + opacity only) */
@@ -516,7 +524,7 @@ h1,h2,h3{ font-weight:500; margin:0; letter-spacing:-.005em; color:var(--bone-st
   width:100%; height:100%;
   transform-origin:left center;
   transform:scaleX(0);
-  background:linear-gradient(90deg, #991B1B 0%, #E0231C 65%, #FF5A3C 100%);
+  background:linear-gradient(90deg, #991B1B 0%, #E0231C 58%, #D4A853 100%);
   will-change:transform;
 }
 @keyframes theme-iris-sweep{
@@ -617,14 +625,14 @@ h1,h2,h3{ font-weight:500; margin:0; letter-spacing:-.005em; color:var(--bone-st
 /* ============================================================= hero */
 .hero{ position:relative; min-height:100svh; padding:calc(var(--nav-h) + clamp(14px,2.4vh,30px)) max(var(--pad), var(--safe-r)) clamp(40px,6vh,72px) max(var(--pad), var(--safe-l)); display:flex; flex-direction:column; justify-content:flex-start; gap:clamp(28px, 4.5vh, 48px); overflow-x:clip; }
 .hero-upper{ position:relative; width:100%; min-height:clamp(540px, 74vh, 670px); display:flex; align-items:center; }
-.hero-top{ padding-top:0; max-width:min(580px,47vw); position:relative; z-index:2; will-change:transform, opacity; }
+.hero-top{ padding-top:0; max-width:min(590px,48vw); position:relative; z-index:2; will-change:transform, opacity; }
 .hero-top .eyebrow{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
 .hero h1{ margin-bottom:14px; }
-.hero-sub{ max-width:340px; text-shadow:var(--text-shadow-body); margin-bottom:16px; color:var(--bone-soft); }
+.hero-sub{ max-width:390px; text-shadow:var(--text-shadow-body); margin-bottom:16px; color:var(--bone-soft); }
 
 /* ============================================================= hero social links & activity */
 .hero-social-block{
-  margin-top:14px; width:100%; max-width:540px;
+  margin-top:16px; width:100%; max-width:560px;
   display:flex; flex-direction:column; gap:10px;
   will-change:transform, opacity;
 }
@@ -633,18 +641,21 @@ h1,h2,h3{ font-weight:500; margin:0; letter-spacing:-.005em; color:var(--bone-st
   color:var(--muted); display:flex; align-items:center; gap:8px;
 }
 .hero-social-grid{
-  display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px;
+  display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:9px;
 }
 .hero-social-box{
-  display:flex; align-items:center; gap:9px; padding:9px 11px; border-radius:10px;
+  position:relative; overflow:hidden; transform-style:preserve-3d;
+  display:flex; align-items:center; gap:9px; padding:10px 12px; border-radius:11px;
   background:var(--surface-contact); border:1px solid var(--line);
   box-shadow:var(--surface-card-shadow); text-decoration:none; color:var(--bone-strong);
-  min-width:0; transition:transform .26s var(--ease-out), opacity .24s var(--ease-out);
+  min-width:0; transition:transform .28s var(--ease-out), opacity .24s var(--ease-out);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
 }
 .hero-social-box:hover{
-  transform:translate3d(0, -2px, 0); border-color:var(--accent-bd);
+  transform:translate3d(0, -2px, 0); border-color:var(--brass-bd);
 }
 .hero-social-box--primary{
+  grid-column:span 2;
   border-color:var(--accent-bd); background:var(--surface-contact-hi);
 }
 .hero-social-ico{
@@ -705,6 +716,7 @@ h1,h2,h3{ font-weight:500; margin:0; letter-spacing:-.005em; color:var(--bone-st
 }
 @media (max-width:560px){
   .hero-social-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .hero-social-box--primary{ grid-column:1 / -1; }
 }
 
 /* ============================================================= resume badges */
@@ -749,10 +761,11 @@ h1,h2,h3{ font-weight:500; margin:0; letter-spacing:-.005em; color:var(--bone-st
 .portrait-card{
   position:relative; z-index:2; border-radius:20px; overflow:visible; isolation:isolate;
   background:var(--surface-portrait);
+  backdrop-filter:blur(14px) saturate(1.1); -webkit-backdrop-filter:blur(14px) saturate(1.1);
   border:1px solid var(--line);
   box-shadow:var(--surface-portrait-shadow);
   padding:16px;
-  transform-origin:50% 36%;
+  transform-origin:50% 4%;
   transform-style:preserve-3d;
   transform:perspective(1100px);
   will-change:transform;
@@ -1931,9 +1944,12 @@ h1,h2,h3{ font-weight:500; margin:0; letter-spacing:-.005em; color:var(--bone-st
 }
 .heatmap-panel{
   margin-top:34px; background:var(--surface-card); border:1px solid var(--line);
-  border-radius:16px; padding:clamp(22px, 3vw, 34px);
+  backdrop-filter:blur(12px) saturate(1.08); -webkit-backdrop-filter:blur(12px) saturate(1.08);
+  border-radius:18px; padding:clamp(22px, 3vw, 34px);
   max-width:1080px; width:100%; margin-left:auto; margin-right:auto;
   position:relative; overflow:hidden; text-align:left; box-shadow:var(--surface-card-shadow);
+  transform-style:preserve-3d;
+  transition:transform .42s cubic-bezier(.22,1,.36,1), opacity .28s var(--ease-out);
 }
 .hm-top{
   display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
@@ -3549,14 +3565,22 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 }
 
 @media (max-width:560px){
-  .hero-top{ padding-top:10px; }
+  .hero{ padding-top:calc(var(--nav-h) + 8px); gap:20px; }
+  .hero-top{ padding-top:2px; }
+  .hero-social-block{ margin-top:10px; gap:8px; }
+  .hero-social-box{ padding:8px 10px; }
+  .hero-cp-row{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:6px; padding:8px 10px; }
+  .hero-cp-title{ grid-column:1 / -1; margin:0 0 2px; }
+  .hero-cp-pill{ text-align:center; justify-content:center; }
   .sec-head{ gap:10px; margin-bottom:24px; }
   .sec-head .k:last-child{ display:none; }
-  .h-hero, .h-hero-big{ font-size:clamp(42px, 12vw, 58px); }
-  .hero-tagline-quote{ font-size:clamp(14px, 3.8vw, 18px); margin:6px 0 12px; }
-  .portrait-card{ padding:16px; border-radius:20px; }
+  .h-hero, .h-hero-big{ font-size:clamp(40px, 11.4vw, 56px); }
+  .hero-tagline-quote{ font-size:clamp(13.5px, 3.6vw, 17px); margin:4px 0 8px; }
+  .hero-sub{ margin-bottom:10px; font-size:13.5px; line-height:1.52; }
+  .portrait-exit-wrap{ margin:14px auto 20px; }
+  .portrait-card{ padding:14px; border-radius:20px; }
   .portrait-badge{ padding:4px 10px; font-size:9px; }
-  .portrait-flag-stage{ max-height:310px; }
+  .portrait-flag-stage{ max-height:290px; }
   .incubator-card .cta{ font-size:10px; letter-spacing:.10em; padding:10px 14px; }
   .hm-tabs{ gap:6px; }
   .hm-tab{ padding:7px 10px; font-size:11px; gap:6px; }
@@ -3656,6 +3680,78 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
     min-height:38px;
   }
 }
+
+/* ============================================================= Lenis + 3D tilt sheen + obsidian atmosphere */
+html.lenis, html.lenis body{ height:auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped{ overflow:clip; }
+.lenis [data-lenis-prevent], .lenis [data-lenis-prevent-wheel], .lenis [data-lenis-prevent-touch]{ overscroll-behavior:contain; }
+.lenis.lenis-smooth iframe{ pointer-events:none; }
+
+.dark-atmo{
+  position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+  opacity:0; transition:opacity .5s var(--ease-out);
+}
+:root[data-theme="dark"] .dark-atmo{ opacity:1; }
+.dark-atmo::before{
+  content:''; position:absolute; top:-20%; left:28%; width:64vw; height:64vw; max-width:920px; max-height:920px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(212,168,83,.09) 0%, rgba(224,35,28,.08) 38%, rgba(7,8,11,0) 72%);
+  transform:translate3d(-10%, -8%, 0);
+  animation:sunwash-drift-a 19s ease-in-out infinite;
+}
+.dark-atmo::after{
+  content:''; position:absolute; bottom:-24%; right:-12%; width:58vw; height:58vw; max-width:860px; max-height:860px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(224,35,28,.08) 0%, rgba(212,168,83,.05) 42%, rgba(7,8,11,0) 74%);
+  transform:translate3d(6%, 4%, 0);
+  animation:sunwash-drift-b 23s ease-in-out infinite;
+}
+
+.tilt-sheen{
+  position:absolute; inset:0; border-radius:inherit; overflow:hidden;
+  pointer-events:none; z-index:3; opacity:0;
+  transition:opacity .32s var(--ease-out);
+}
+.tilt-sheen::before{
+  content:''; position:absolute; left:0; top:0; width:300px; height:300px; border-radius:50%;
+  background:radial-gradient(circle, rgba(212,168,83,.20) 0%, rgba(255,90,60,.11) 30%, rgba(255,90,60,0) 66%);
+  transform:translate3d(var(--sheen-x, 120px), var(--sheen-y, 80px), 0) translate3d(-50%, -50%, 0);
+  will-change:transform;
+}
+:root[data-theme="light"] .tilt-sheen::before{
+  background:radial-gradient(circle, rgba(255,255,255,.52) 0%, rgba(212,168,83,.20) 34%, rgba(185,28,28,.06) 56%, rgba(255,255,255,0) 74%);
+}
+.is-tilting > .tilt-sheen,
+.hero-social-box:hover > .tilt-sheen,
+.card.card-graph-card:hover > .tilt-sheen,
+.sem-card:hover > .tilt-sheen{
+  opacity:1;
+}
+
+.incubator-card{
+  backdrop-filter:blur(12px) saturate(1.06); -webkit-backdrop-filter:blur(12px) saturate(1.06);
+}
+.gold-badge::before{
+  content:''; width:5px; height:5px; border-radius:50%;
+  background:var(--brass); flex-shrink:0;
+}
+.hero-social-ico{
+  background:var(--brass-soft); border-color:var(--brass-bd);
+}
+:root[data-theme="dark"] .hero-social-ico{ color:var(--brass); }
+:root[data-theme="light"] .hero-social-ico{ color:var(--accent-strong); }
+:root[data-theme="dark"] .hero-name-vessel{
+  background:linear-gradient(172deg, rgba(255,248,232,.30) 0%, rgba(244,244,245,.08) 52%, rgba(212,168,83,.07) 100%);
+  -webkit-background-clip:text; background-clip:text;
+}
+.hero-name-glass-sheen{
+  background:linear-gradient(164deg, rgba(255,248,232,.76) 0%, rgba(212,168,83,.22) 26%, transparent 46%, rgba(255,255,255,.22) 76%, transparent 94%);
+  -webkit-background-clip:text; background-clip:text;
+}
+@media (prefers-reduced-motion:reduce){
+  .dark-atmo::before, .dark-atmo::after{ animation:none; }
+  .tilt-sheen{ display:none; }
+}
 </style>
 </head>
 <body data-layout-hero="b" data-layout-story="b" data-layout-gallery="b"
@@ -3665,6 +3761,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   <div class="light-sunwash-orb light-sunwash-orb--a"></div>
   <div class="light-sunwash-orb light-sunwash-orb--b"></div>
 </div>
+<div class="dark-atmo" aria-hidden="true"></div>
 <canvas id="kageBgCanvas" class="kage-bg-canvas" aria-hidden="true"></canvas>
 <canvas id="scrollParticleCanvas" class="scroll-particle-canvas" aria-hidden="true"></canvas>
 <div id="scrollProgress" class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
@@ -3681,7 +3778,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
     </svg>
     <span class="brand-tx"><b>ADITYA RAJ</b><i>SOFTWARE & AI/ML ENGINEER</i></span>
   </a>
-  <nav class="nav-links" id="navlinks">
+  <nav class="nav-links" id="navlinks" data-lenis-prevent>
     <a class="nav-link" href="#pathways"><span>Skills</span><span class="alt">Skills</span></a>
     <a class="nav-link" href="#lessons"><span>Certs</span><span class="alt">Certs</span></a>
     <a class="nav-link" href="#activity"><span>Heat Map</span><span class="alt">Heat Map</span></a>
@@ -3880,7 +3977,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
         </div>
       </div>
 
-      <div class="hm-scroll">
+      <div class="hm-scroll" data-lenis-prevent>
         <div class="hm-board">
           <div class="hm-months-row" aria-hidden="true">
             <span></span>
@@ -5501,7 +5598,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 </div>
 </footer>
 
-<div id="certModal" class="cert-modal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" hidden>
+<div id="certModal" class="cert-modal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" hidden data-lenis-prevent>
   <div class="cert-modal-dialog" id="certModalDialog">
     <div class="cert-modal-head">
       <div>
@@ -5515,7 +5612,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
       <button type="button" class="cert-modal-tab" id="certTabPdf" data-active="true">Certificate PDF</button>
       <button type="button" class="cert-modal-tab" id="certTabPost" hidden>LinkedIn Post</button>
     </div>
-    <div class="cert-modal-frame-wrap" id="certModalFrameWrap">
+    <div class="cert-modal-frame-wrap" id="certModalFrameWrap" data-lenis-prevent>
       <p class="cert-modal-empty" id="certModalEmpty" hidden>No embedded preview available for this credential.</p>
     </div>
     <div class="cert-modal-actions" id="certModalActions">
@@ -5529,10 +5626,25 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 
 
 
+<script src="/vendor/lenis/lenis.min.js"></script>
+<script src="/vendor/gsap/gsap.min.js"></script>
+<script src="/vendor/gsap/ScrollTrigger.min.js"></script>
+<script type="module">
+try {
+  const [THREE, envMod] = await Promise.all([
+    import('/vendor/three/three.module.min.js'),
+    import('/vendor/three/addons/environments/RoomEnvironment.min.js'),
+  ]);
+  window.__KAGE_THREE = { THREE, RoomEnvironment: envMod.RoomEnvironment };
+  if (typeof window.__kageOnThreeReady === 'function') window.__kageOnThreeReady();
+} catch (err) {
+  console.warn('[kage] Three.js module unavailable:', err);
+}
+</script>
 <script>
 /* =====================================================================
-   Portfolio UI — Dual-theme obsidian/gallery layout + 3D Chronometric
-   Astrolabe & Topographic Tensor Manifold WebGL backdrop.
+   Portfolio UI — Dual-theme obsidian/gallery layout + 3D Three.js
+   Sculptural Astrolabe Ribbon & Fresnel Core WebGL2 backdrop.
    ===================================================================== */
 (function () {
 'use strict';
@@ -5571,7 +5683,7 @@ function syncViewport() {
 const vpW = () => _vpW;
 const vpH = () => _vpH;
 
-let HEAT_MAP = null, GH_PROJECTS = null, LI_CERTS = null, SCROLL_STAGE = null, BACKDROP_CTRL = null, REVEAL_IO = null;
+let HEAT_MAP = null, GH_PROJECTS = null, LI_CERTS = null, SCROLL_STAGE = null, BACKDROP_CTRL = null, LENIS_CTRL = null, REVEAL_IO = null;
 
 const waitMs = ms => new Promise(resolve => setTimeout(resolve, ms));
 function safeSameOriginApiPath(raw) {
@@ -5745,9 +5857,22 @@ function wireStripLensParallax(container, cardSelector) {
   }, { passive: true });
 }
 
+function ensureTiltSheen(card) {
+  if (!card || card.__sheenEl) return card?.__sheenEl || null;
+  const el = document.createElement('span');
+  el.className = 'tilt-sheen';
+  el.setAttribute('aria-hidden', 'true');
+  card.appendChild(el);
+  card.__sheenEl = el;
+  return el;
+}
+
 function wireMagneticBento(container, cardSelector, maxDeg = 7.8, withGlare = true) {
   if (!container || container.__magneticWired) return;
   container.__magneticWired = true;
+  if (withGlare && !REDUCE && !isPhoneOrTablet()) {
+    [].slice.call(container.querySelectorAll(cardSelector)).forEach(ensureTiltSheen);
+  }
   let activeCard = null;
   const resetCard = (card) => {
     if (!card) return;
@@ -5759,6 +5884,8 @@ function wireMagneticBento(container, cardSelector, maxDeg = 7.8, withGlare = tr
     if (withGlare) {
       card.style.removeProperty('--gx');
       card.style.removeProperty('--gy');
+      card.style.removeProperty('--sheen-x');
+      card.style.removeProperty('--sheen-y');
     }
   };
   container.addEventListener('pointermove', e => {
@@ -5773,29 +5900,52 @@ function wireMagneticBento(container, cardSelector, maxDeg = 7.8, withGlare = tr
     activeCard = card;
     const r = card.getBoundingClientRect();
     if (!r.width || !r.height) return;
-    const x = clamp((e.clientX - r.left) / r.width - 0.5, -0.5, 0.5);
-    const y = clamp((e.clientY - r.top) / r.height - 0.5, -0.5, 0.5);
+    const lx = clamp(e.clientX - r.left, 0, r.width);
+    const ly = clamp(e.clientY - r.top, 0, r.height);
+    const x = lx / r.width - 0.5;
+    const y = ly / r.height - 0.5;
     if (isNewEntry) {
       card.classList.add('rv-in', 'rv-done', 'is-tilting');
       card.style.removeProperty('--rv-delay');
+      if (withGlare) ensureTiltSheen(card);
       BACKDROP_CTRL?.pulse?.({ spin: x * 0.22, zoom: 0.11, glow: 0.36 });
     }
     card.style.transition = 'none';
     if (withGlare) {
       card.style.setProperty('--gx', (((x + 0.5) * 100).toFixed(1)) + '%');
       card.style.setProperty('--gy', (((y + 0.5) * 100).toFixed(1)) + '%');
+      card.style.setProperty('--sheen-x', lx.toFixed(1) + 'px');
+      card.style.setProperty('--sheen-y', ly.toFixed(1) + 'px');
     }
-    const wideScale = (card.classList.contains('contact-card-wide') || card.matches('.les:nth-child(6)')) ? 0.52 : 1.0;
+    const wideScale = (card.classList.contains('contact-card-wide') || card.classList.contains('hero-social-box--primary') || card.matches('.les:nth-child(6)')) ? 0.56 : 1.0;
     const deg = maxDeg * wideScale;
     const rx = (-y * deg * 2).toFixed(2);
     const ry = (x * deg * 2).toFixed(2);
-    const tx = (x * 7).toFixed(2);
-    const ty = (y * 5 - 8).toFixed(2);
-    card.style.transform = `perspective(950px) translate3d(${tx}px, ${ty}px, 16px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.028, 1.028, 1)`;
+    const lift = maxDeg < 2 ? -3 : (maxDeg < 5 ? -4 : -8);
+    const tx = (x * Math.min(7, maxDeg * 0.9)).toFixed(2);
+    const ty = (y * Math.min(5, maxDeg * 0.65) + lift).toFixed(2);
+    const sc = maxDeg < 2 ? 1.006 : (maxDeg < 5 ? 1.018 : 1.028);
+    card.style.transform = `perspective(980px) translate3d(${tx}px, ${ty}px, ${maxDeg < 2 ? 6 : 16}px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(${sc}, ${sc}, 1)`;
   }, { passive: true });
   container.addEventListener('pointerleave', () => {
     resetCard(activeCard);
     activeCard = null;
+  }, { passive: true });
+}
+
+function wireSheenOnly(container, cardSelector) {
+  if (!container || REDUCE || isPhoneOrTablet() || container.__sheenOnlyWired) return;
+  container.__sheenOnlyWired = true;
+  [].slice.call(container.querySelectorAll(cardSelector)).forEach(ensureTiltSheen);
+  container.addEventListener('pointermove', e => {
+    if (REDUCE || e.pointerType === 'touch' || isPhoneOrTablet()) return;
+    const card = e.target && e.target.closest ? e.target.closest(cardSelector) : null;
+    if (!card || !container.contains(card)) return;
+    const r = card.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    ensureTiltSheen(card);
+    card.style.setProperty('--sheen-x', clamp(e.clientX - r.left, 0, r.width).toFixed(1) + 'px');
+    card.style.setProperty('--sheen-y', clamp(e.clientY - r.top, 0, r.height).toFixed(1) + 'px');
   }, { passive: true });
 }
 
@@ -7382,6 +7532,7 @@ function wireNav() {
     burger.classList.remove('active');
     burger.setAttribute('aria-expanded', 'false');
     document.documentElement.classList.remove('nav-open');
+    LENIS_CTRL?.start?.();
   };
   const setMenu = open => {
     /* clear the scroll-hide before the sheet opens: leaving it set would ease
@@ -7391,6 +7542,8 @@ function wireNav() {
     burger.classList.toggle('active', open);
     burger.setAttribute('aria-expanded', String(open));
     document.documentElement.classList.toggle('nav-open', open);
+    if (open) LENIS_CTRL?.stop?.();
+    else LENIS_CTRL?.start?.();
   };
   burger.setAttribute('aria-controls', 'navlinks');
   burger.setAttribute('aria-expanded', 'false');
@@ -7459,7 +7612,11 @@ function wireNav() {
       ? 0
       : Math.max(0, t.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - offset);
     programmaticScrollUntil = REDUCE ? 0 : (performance.now() + 1150);
-    scrollTo({ top: topPos, behavior: REDUCE ? 'auto' : 'smooth' });
+    if (LENIS_CTRL?.lenis && !REDUCE) {
+      LENIS_CTRL.lenis.scrollTo(topPos, { duration: 1.05 });
+    } else {
+      scrollTo({ top: topPos, behavior: REDUCE ? 'auto' : 'smooth' });
+    }
   }));
 }
 
@@ -7491,7 +7648,7 @@ function wireThemeToggle() {
     const prev = getTheme();
     if (animateIris && next !== prev) fireIris(next);
     document.documentElement.dataset.theme = next;
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#0A0B0E' : '#FDF6DF');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#07080B' : '#FDF6DF');
     if (btn) {
       btn.setAttribute('aria-pressed', String(next === 'dark'));
       btn.setAttribute('aria-label', next === 'dark' ? 'Switch to White mode' : 'Switch to Black mode');
@@ -8602,6 +8759,7 @@ function wireLinkedInCerts() {
     BACKDROP_CTRL?.setModalDim?.(true);
 
     document.documentElement.classList.add('modal-open');
+    LENIS_CTRL?.stop?.();
     modal.hidden = false;
     modal.classList.remove('is-content-in');
 
@@ -8642,6 +8800,7 @@ function wireLinkedInCerts() {
   const closeModal = () => {
     if (modal.hidden) return;
     document.documentElement.classList.remove('modal-open');
+    LENIS_CTRL?.start?.();
     if (lessonsStage) lessonsStage.classList.remove('is-modal-receded');
     modal.classList.remove('is-content-in');
     modal.style.opacity = '0';
@@ -8951,30 +9110,128 @@ function wireLaunchBadge() {
   else launchImg.addEventListener('error', showFallback, { once: true });
 }
 
+function initSmoothScroll() {
+  const gsapApi = window.gsap;
+  const stApi = window.ScrollTrigger;
+  if (gsapApi && stApi) {
+    try { gsapApi.registerPlugin(stApi); } catch (e) {}
+  }
+  if (REDUCE || typeof window.Lenis !== 'function') {
+    return {
+      lenis: null,
+      stop: () => {},
+      start: () => {},
+      getProgress: () => clamp((window.scrollY || window.pageYOffset || 0) / Math.max(1, maxScroll), 0, 1),
+    };
+  }
+  let lenis = null;
+  let scrollProgress = 0;
+  try {
+    lenis = new window.Lenis({
+      duration: 1.12,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      syncTouch: false,
+      touchMultiplier: 1.35,
+      autoRaf: false,
+    });
+    if (stApi) {
+      lenis.on('scroll', () => {
+        stApi.update();
+      });
+      stApi.create({
+        start: 0,
+        end: 'max',
+        scrub: 0.35,
+        onUpdate: (self) => { scrollProgress = self.progress; },
+      });
+    } else {
+      lenis.on('scroll', (ev) => { scrollProgress = clamp(ev.progress || 0, 0, 1); });
+    }
+    if (gsapApi?.ticker) {
+      const tickLenis = (timeSec) => {
+        if (!document.hidden && lenis) lenis.raf(timeSec * 1000);
+      };
+      gsapApi.ticker.add(tickLenis);
+      gsapApi.ticker.lagSmoothing(0);
+    } else {
+      const fallbackRaf = (now) => {
+        if (!document.hidden && lenis) lenis.raf(now);
+        requestAnimationFrame(fallbackRaf);
+      };
+      requestAnimationFrame(fallbackRaf);
+    }
+  } catch (err) {
+    console.warn('[kage] Lenis smooth scroll unavailable:', err);
+    return {
+      lenis: null,
+      stop: () => {},
+      start: () => {},
+      getProgress: () => clamp((window.scrollY || window.pageYOffset || 0) / Math.max(1, maxScroll), 0, 1),
+    };
+  }
+  return {
+    lenis,
+    stop: () => { try { lenis.stop(); } catch (e) {} },
+    start: () => { try { lenis.start(); } catch (e) {} },
+    getProgress: () => (stApi ? scrollProgress : clamp((window.scrollY || window.pageYOffset || 0) / Math.max(1, maxScroll), 0, 1)),
+  };
+}
+
 function boot() {
   const THEME_CTRL = wireThemeToggle();
   wireLaunchBadge();
   onViewportResize();
   addEventListener('resize', onViewportResize, { passive: true });
   addEventListener('orientationchange', () => setTimeout(onViewportResize, 250));
+  LENIS_CTRL = initSmoothScroll();
   wireReveals();
   wireNav();
   wireAnimationCulling();
   HEAT_MAP = wireHeatMap();
   GH_PROJECTS = wireGitHubProjects();
   LI_CERTS = wireLinkedInCerts();
-  wireMagneticBento(document.querySelector('#eternity .projects-grid'), '.project-card', 7.8, true);
-  wireMagneticBento(document.querySelector('#contact .contact-grid'), '.contact-card', 7.8, true);
-  wireMagneticBento(document.querySelector('#gate .edu-grid'), '.edu-card', 7.8, true);
+  wireMagneticBento(document.querySelector('#eternity .projects-grid'), '.project-card', 7.2, true);
+  wireMagneticBento(document.querySelector('#contact .hero-social-grid'), '.hero-social-box', 4.2, true);
+  wireMagneticBento(document.querySelector('#contact .contact-grid'), '.contact-card', 7.2, true);
+  wireMagneticBento(document.querySelector('#gate .edu-grid'), '.edu-card', 7.2, true);
   wireMagneticBento(document.querySelector('#lessons #cur'), '.les', 4.2, true);
+  wireMagneticBento(document.querySelector('#activity'), '.heatmap-panel', 1.15, true);
+  wireSheenOnly(document.querySelector('#pathways .cards'), '.card.card-graph-card');
+  wireSheenOnly(document.querySelector('#gate .roadmap-strips'), '.sem-card');
   /* Wire 6-panel expanding skillset strip (desktop hover) & auto-expand accordion (mobile/tablet) */
   wireSkillsetStrip();
   /* Wire single-row 8-panel expanding semester syllabus strip (desktop hover) & auto-expand accordion (mobile/tablet) */
   wireRoadmapStrips();
-  try {
-    BACKDROP_CTRL = initFuturisticBackdrop();
-  } catch (e) {
-    console.warn('[kage] WebGL backdrop unavailable:', e);
+  const bindBackdrop = () => {
+    try {
+      const ctrl = initFuturisticBackdrop();
+      if (ctrl) {
+        BACKDROP_CTRL = ctrl;
+        if (window.__kage) window.__kage.backdrop = ctrl;
+      }
+      return ctrl;
+    } catch (e) {
+      console.warn('[kage] WebGL backdrop unavailable:', e);
+      return null;
+    }
+  };
+  if (window.__KAGE_THREE) {
+    BACKDROP_CTRL = bindBackdrop();
+  } else {
+    BACKDROP_CTRL = {
+      ready: false,
+      renderer: 'loading',
+      getState: () => ({ ready: false, reducedMotion: REDUCE }),
+      pulse: () => {},
+      setModalDim: () => {},
+      setPaused: () => {},
+      refresh: () => {},
+    };
+    window.__kageOnThreeReady = () => {
+      bindBackdrop();
+      SCROLL_STAGE?.sync(true);
+    };
   }
   SCROLL_STAGE = initScrollStage();
   try {
@@ -9037,820 +9294,632 @@ function boot() {
 }
 
 /* ============================================================
-   3D Architectural WebGL Backdrop:
-   "Chronometric Astrolabe & Precision Contour Ribbons"
-   - Zero external dependencies (pure WebGL2 / WebGL1 + custom GLSL)
-   - Clean 1px vector geometry only (zero muddy fullscreen washes or triangle sheets)
-   - Scroll-choreographed across Chapters 00..07, pointer-reactive,
-     and dual-theme aware (Drafting Porcelain Light / Obsidian Studio Dark).
+   3D Sculptural Three.js WebGL2 Backdrop:
+   "Obsidian & Brushed-Gold Toroidal Astrolabe"
+   - Self-hosted Three.js r188 + RoomEnvironment (PMREM studio reflections)
+   - Sculpted metallic/clearcoat torus-knot core + custom GLSL Fresnel glaze
+   - Counter-rotating brushed-gold bezel, tourbillon core rings, partial crimson arcs
+   - Instanced horological ticks & orbital beads + GLSL bokeh ember field
+   - Deep horizon contour ribbons + smooth GSAP/ScrollTrigger dolly choreography
+   - Dual-theme seamless interpolation (Obsidian Dark / Warm Cream #FDF6DF Light)
    ============================================================ */
 function initFuturisticBackdrop() {
+  const api = window.__KAGE_THREE;
   const canvas = document.getElementById('kageBgCanvas');
-  if (!canvas) return null;
+  if (!api || !api.THREE || !canvas) return null;
+  const THREE = api.THREE;
+  const RoomEnvironment = api.RoomEnvironment;
 
-  const ctxOpts = { alpha: true, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false };
-  const gl = canvas.getContext('webgl2', ctxOpts) || canvas.getContext('webgl', ctxOpts) || canvas.getContext('experimental-webgl', ctxOpts);
+  let renderer = null;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: 'high-performance',
+      premultipliedAlpha: true,
+      preserveDrawingBuffer: false,
+    });
+  } catch (err) {
+    console.warn('[kage] WebGLRenderer init failed:', err);
+    return null;
+  }
+
+  const gl = renderer.getContext();
   if (!gl) return null;
+  const isWebGL2 = (typeof WebGL2RenderingContext !== 'undefined') && (gl instanceof WebGL2RenderingContext);
 
-  function compileShader(type, src) {
-    const sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      const log = gl.getShaderInfoLog(sh);
-      gl.deleteShader(sh);
-      throw new Error('Shader compile error: ' + log);
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.18;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
+  camera.position.set(0, 0, 6.2);
+
+  // Studio environment baked once from RoomEnvironment (zero network fetch)
+  let envRT = null;
+  try {
+    if (RoomEnvironment) {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const roomEnv = new RoomEnvironment();
+      envRT = pmrem.fromScene(roomEnv, 0.04);
+      scene.environment = envRT.texture;
+      roomEnv.dispose();
+      pmrem.dispose();
     }
-    return sh;
+  } catch (err) {
+    console.warn('[kage] PMREM env skipped:', err);
   }
 
-  function createProgram(vsSrc, fsSrc) {
-    const vs = compileShader(gl.VERTEX_SHADER, vsSrc);
-    const fs = compileShader(gl.FRAGMENT_SHADER, fsSrc);
-    const prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    gl.deleteShader(vs);
-    gl.deleteShader(fs);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      const log = gl.getProgramInfoLog(prog);
-      gl.deleteProgram(prog);
-      throw new Error('Program link error: ' + log);
-    }
-    return prog;
+  // Three-point studio lighting (smoothly interpolated between Dark & Light themes)
+  const hemiLight = new THREE.HemisphereLight(0xfff1d6, 0x1b151a, 0.72);
+  scene.add(hemiLight);
+
+  const keyLight = new THREE.DirectionalLight(0xfff2d9, 2.15);
+  keyLight.position.set(4.6, 5.2, 5.0);
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0xff4a32, 2.45);
+  rimLight.position.set(-4.8, -1.6, 2.8);
+  scene.add(rimLight);
+
+  const goldAccentLight = new THREE.PointLight(0xd4a853, 6.2, 18, 1.5);
+  goldAccentLight.position.set(2.4, 1.8, 3.6);
+  scene.add(goldAccentLight);
+
+  const backRimLight = new THREE.DirectionalLight(0xd4a853, 1.35);
+  backRimLight.position.set(-2.0, 3.8, -4.5);
+  scene.add(backRimLight);
+
+  // Root sculpture group
+  const sculpture = new THREE.Group();
+  scene.add(sculpture);
+
+  const isMobileInit = vpW() <= 960;
+
+  // 1. Slender Sculptural Obsidian / Antique-Bronze Torus-Knot Core (opaque depth-sorted, faded via canvas opacity)
+  const coreGeo = new THREE.TorusKnotGeometry(0.76, 0.125, isMobileInit ? 112 : 160, isMobileInit ? 18 : 26, 2, 3);
+  const coreMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(0x1a1c24),
+    emissive: new THREE.Color(0x260806),
+    emissiveIntensity: 0.34,
+    metalness: 0.88,
+    roughness: 0.24,
+    clearcoat: 0.72,
+    clearcoatRoughness: 0.20,
+    envMapIntensity: 1.30,
+    transparent: false,
+    depthWrite: true,
+  });
+  const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+  sculpture.add(coreMesh);
+
+  // 2. Custom GLSL Fresnel Iridescent Rim-Glow Shell
+  const fresnelUniforms = {
+    uTime: { value: 0 },
+    uScroll: { value: 0 },
+    uLightMix: { value: document.documentElement.dataset.theme === 'dark' ? 0 : 1 },
+    uGlowBoost: { value: 1.0 },
+    uModalMul: { value: 1.0 },
+  };
+  const fresnelGeo = new THREE.TorusKnotGeometry(0.76, 0.140, isMobileInit ? 88 : 120, isMobileInit ? 14 : 18, 2, 3);
+  const fresnelMat = new THREE.ShaderMaterial({
+    uniforms: fresnelUniforms,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.NormalBlending,
+    side: THREE.FrontSide,
+    vertexShader: [
+      'varying vec3 vNormalW;',
+      'varying vec3 vViewDirW;',
+      'varying vec3 vLocalPos;',
+      'void main() {',
+      '  vLocalPos = position;',
+      '  vec4 worldPos = modelMatrix * vec4(position, 1.0);',
+      '  vNormalW = normalize(mat3(modelMatrix) * normal);',
+      '  vViewDirW = normalize(cameraPosition - worldPos.xyz);',
+      '  gl_Position = projectionMatrix * viewMatrix * worldPos;',
+      '}',
+    ].join('\n'),
+    fragmentShader: [
+      'uniform float uTime;',
+      'uniform float uScroll;',
+      'uniform float uLightMix;',
+      'uniform float uGlowBoost;',
+      'uniform float uModalMul;',
+      'varying vec3 vNormalW;',
+      'varying vec3 vViewDirW;',
+      'varying vec3 vLocalPos;',
+      'void main() {',
+      '  vec3 n = normalize(vNormalW);',
+      '  vec3 v = normalize(vViewDirW);',
+      '  float fres = pow(clamp(1.0 - abs(dot(n, v)), 0.0, 1.0), 2.85);',
+      '  float wave = 0.5 + 0.5 * sin(vLocalPos.x * 3.1 - vLocalPos.y * 2.5 + vLocalPos.z * 2.0 + uTime * 0.8 + uScroll * 5.0);',
+      '  vec3 darkRed = vec3(0.92, 0.15, 0.11);',
+      '  vec3 darkEmber = vec3(1.0, 0.38, 0.22);',
+      '  vec3 darkGold = vec3(0.84, 0.66, 0.33);',
+      '  vec3 darkCol = mix(darkRed, mix(darkEmber, darkGold, smoothstep(0.32, 0.90, wave)), smoothstep(0.20, 0.88, fres));',
+      '  vec3 lightRed = vec3(0.60, 0.10, 0.10);',
+      '  vec3 lightCopper = vec3(0.72, 0.34, 0.10);',
+      '  vec3 lightGold = vec3(0.78, 0.56, 0.16);',
+      '  vec3 lightCol = mix(lightRed, mix(lightCopper, lightGold, smoothstep(0.28, 0.90, wave)), smoothstep(0.18, 0.84, wave));',
+      '  vec3 col = mix(darkCol, lightCol, uLightMix);',
+      '  float baseAlpha = mix(0.74, 0.40, uLightMix);',
+      '  float pulse = 0.72 + 0.28 * wave;',
+      '  float alpha = clamp(fres * pulse * baseAlpha * uGlowBoost * uModalMul, 0.0, 0.84);',
+      '  if (alpha < 0.008) discard;',
+      '  gl_FragColor = vec4(col, alpha);',
+      '}',
+    ].join('\n'),
+  });
+  const fresnelMesh = new THREE.Mesh(fresnelGeo, fresnelMat);
+  sculpture.add(fresnelMesh);
+
+  // 3. Delicate Nested Tourbillon Rings (brushed gold)
+  const tourbillon = new THREE.Group();
+  sculpture.add(tourbillon);
+  const goldMat = new THREE.MeshStandardMaterial({
+    color: new THREE.Color(0xd4a853),
+    metalness: 0.94,
+    roughness: 0.24,
+    envMapIntensity: 1.35,
+    transparent: false,
+  });
+  const titaniumMat = new THREE.MeshStandardMaterial({
+    color: new THREE.Color(0x3a3f4b),
+    metalness: 0.86,
+    roughness: 0.30,
+    envMapIntensity: 1.15,
+    transparent: false,
+  });
+  const crimsonLacquerMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(0xb91c1c),
+    emissive: new THREE.Color(0x450a0a),
+    emissiveIntensity: 0.32,
+    metalness: 0.65,
+    roughness: 0.24,
+    clearcoat: 0.75,
+    clearcoatRoughness: 0.16,
+    transparent: false,
+  });
+
+  for (let i = 0; i < 3; i++) {
+    const gRing = new THREE.Mesh(new THREE.TorusGeometry(0.36 + i * 0.095, 0.006, 8, 84), goldMat);
+    gRing.rotation.set(i * 0.85, i * 0.62, i * 0.41);
+    tourbillon.add(gRing);
   }
 
-  // --- Shaders 1: Clean Horizontal Vector Contour Ribbons (GL_LINE_STRIP) ---
-  const ribbonVS = `
-    precision mediump float;
-    attribute vec2 aRibbon;
-    uniform mat4 uProj;
-    uniform mat4 uView;
-    uniform float uTime;
-    uniform float uScroll;
-    uniform vec2 uPointer;
-    varying float vAlpha;
-    void main() {
-      float u = aRibbon.x;
-      float lane = aRibbon.y;
-      float x = (u - 0.5) * 20.0;
-      float z = (lane - 4.5) * 0.92;
-      float wave = sin(x * 0.42 + uTime * 0.36 + lane * 0.65 + uScroll * 1.15) * 0.22
-                 + cos(x * 0.25 - uTime * 0.28 + uPointer.x * 1.4) * 0.12;
-      float y = -0.18 + wave + (lane - 4.5) * 0.045;
-      float edgeFade = smoothstep(0.0, 0.16, u) * smoothstep(1.0, 0.84, u);
-      float laneFade = 0.55 + 0.45 * sin(lane * 0.62 + 0.4);
-      vAlpha = edgeFade * laneFade;
-      gl_Position = uProj * uView * vec4(x, y, z, 1.0);
-    }
-  `;
+  // 4. Precision Machined Outer Gimbal Rings, Vernier Arcs & Instanced Ticks (compact framing inside viewport)
+  const bezelGroup = new THREE.Group();
+  sculpture.add(bezelGroup);
+  const mainBezel = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.014, 12, 128), goldMat);
+  bezelGroup.add(mainBezel);
 
-  // --- Shaders 2: 3D Architectural Vector Lines ---
-  const lineVS = `
-    precision mediump float;
-    attribute vec4 aPosAlpha;
-    uniform mat4 uMvp;
-    varying float vAlpha;
-    void main() {
-      vAlpha = aPosAlpha.w;
-      gl_Position = uMvp * vec4(aPosAlpha.xyz, 1.0);
-    }
-  `;
+  const outerRingGroup = new THREE.Group();
+  sculpture.add(outerRingGroup);
+  const outerRing = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.010, 10, 128), titaniumMat);
+  outerRing.rotation.set(0.36, -0.22, 0.0);
+  outerRingGroup.add(outerRing);
 
-  const trailVS = `
-    precision mediump float;
-    attribute vec2 aTrail;
-    uniform mat4 uMvp;
-    uniform float uEmberAngle;
-    uniform float uRadius;
-    varying float vAlpha;
-    void main() {
-      float ang = uEmberAngle - aTrail.x * 1.15;
-      vec3 pos = vec3(cos(ang) * uRadius, sin(ang) * uRadius, 0.0);
-      vAlpha = aTrail.y;
-      gl_Position = uMvp * vec4(pos, 1.0);
-    }
-  `;
+  const arcA = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.016, 10, 72, Math.PI * 0.72), crimsonLacquerMat);
+  arcA.rotation.set(0.18, 0.42, -0.65);
+  bezelGroup.add(arcA);
 
-  const lineFS = `
-    precision mediump float;
-    uniform vec4 uColor;
-    varying float vAlpha;
-    void main() {
-      float a = uColor.a * vAlpha;
-      if (a < 0.004) discard;
-      gl_FragColor = vec4(uColor.rgb, a);
-    }
-  `;
+  const arcB = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.009, 8, 84, Math.PI * 0.56), crimsonLacquerMat);
+  arcB.rotation.set(-0.28, 0.18, 1.9);
+  outerRingGroup.add(arcB);
 
-  // --- Shaders 3: Optical Beacons & Telemetry Motes (100% GPU vertex-animated) ---
-  const pointVS = `
-    precision mediump float;
-    attribute vec4 aPosAlpha;
-    uniform mat4 uMvp;
-    uniform float uPointSize;
-    uniform float uDpr;
-    varying float vAlpha;
-    void main() {
-      vAlpha = aPosAlpha.w;
-      vec4 clip = uMvp * vec4(aPosAlpha.xyz, 1.0);
-      gl_Position = clip;
-      float persp = clamp(5.5 / max(1.2, clip.w), 0.45, 1.85);
-      gl_PointSize = uPointSize * uDpr * persp;
-    }
-  `;
-
-  const beaconVS = `
-    precision mediump float;
-    attribute vec2 aBeacon;
-    uniform mat4 uMvp;
-    uniform float uEmberAngle;
-    uniform float uRadius;
-    uniform float uPointSize;
-    uniform float uDpr;
-    varying float vAlpha;
-    void main() {
-      vec3 pos = vec3(cos(uEmberAngle) * uRadius, sin(uEmberAngle) * uRadius, 0.0);
-      vAlpha = aBeacon.y;
-      vec4 clip = uMvp * vec4(pos, 1.0);
-      gl_Position = clip;
-      float persp = clamp(5.5 / max(1.2, clip.w), 0.45, 1.85);
-      gl_PointSize = uPointSize * uDpr * persp;
-    }
-  `;
-
-  const moteVS = `
-    precision mediump float;
-    attribute vec4 aSeed;
-    attribute vec2 aMeta;
-    uniform mat4 uMvp;
-    uniform float uTime;
-    uniform float uScroll;
-    uniform float uVel;
-    uniform float uPointSize;
-    uniform float uDpr;
-    varying float vAlpha;
-    void main() {
-      float a = aSeed.y + uTime * aSeed.w + uScroll * 0.72 + uVel * 0.18;
-      float py = aSeed.z + sin(uTime * 0.45 + aMeta.x + uScroll * 1.1) * 0.14 - uVel * 0.08;
-      vec3 pos = vec3(cos(a) * aSeed.x, py, sin(a) * aSeed.x);
-      vAlpha = aMeta.y;
-      vec4 clip = uMvp * vec4(pos, 1.0);
-      gl_Position = clip;
-      float persp = clamp(5.5 / max(1.2, clip.w), 0.48, 2.0);
-      gl_PointSize = uPointSize * uDpr * persp;
-    }
-  `;
-
-  const pointFS = `
-    precision mediump float;
-    uniform vec4 uColor;
-    uniform float uHalo;
-    varying float vAlpha;
-    void main() {
-      vec2 d = gl_PointCoord - vec2(0.5);
-      float r = length(d) * 2.0;
-      float core = 1.0 - smoothstep(0.22, 0.56, r);
-      float ring = (1.0 - smoothstep(0.65, 1.0, r)) * uHalo * 0.36;
-      float a = uColor.a * vAlpha * clamp(core + ring, 0.0, 1.0);
-      if (a < 0.004) discard;
-      gl_FragColor = vec4(uColor.rgb, a);
-    }
-  `;
-
-  // --- Matrix Math Helpers (column-major) ---
-  const mat4 = () => new Float32Array(16);
-  function mat4Id(o) {
-    o.fill(0); o[0] = o[5] = o[10] = o[15] = 1; return o;
-  }
-  function mat4Persp(o, fovy, aspect, near, far) {
-    const f = 1.0 / Math.tan(fovy * 0.5);
-    const nf = 1.0 / (near - far);
-    o.fill(0);
-    o[0] = f / Math.max(0.1, aspect);
-    o[5] = f;
-    o[10] = (far + near) * nf;
-    o[11] = -1;
-    o[14] = 2 * far * near * nf;
-    return o;
-  }
-  function mat4Mul(o, a, b) {
-    const a00=a[0],a01=a[1],a02=a[2],a03=a[3],
-          a10=a[4],a11=a[5],a12=a[6],a13=a[7],
-          a20=a[8],a21=a[9],a22=a[10],a23=a[11],
-          a30=a[12],a31=a[13],a32=a[14],a33=a[15];
-    for (let c = 0; c < 4; c++) {
-      const i = c * 4;
-      const b0=b[i], b1=b[i+1], b2=b[i+2], b3=b[i+3];
-      o[i]   = a00*b0 + a10*b1 + a20*b2 + a30*b3;
-      o[i+1] = a01*b0 + a11*b1 + a21*b2 + a31*b3;
-      o[i+2] = a02*b0 + a12*b1 + a22*b2 + a32*b3;
-      o[i+3] = a03*b0 + a13*b1 + a23*b2 + a33*b3;
-    }
-    return o;
-  }
-  function mat4Trans(o, x, y, z) {
-    mat4Id(o); o[12] = x; o[13] = y; o[14] = z; return o;
-  }
-  function mat4RotX(o, r) {
-    mat4Id(o); const c = Math.cos(r), s = Math.sin(r);
-    o[5] = c; o[6] = s; o[9] = -s; o[10] = c; return o;
-  }
-  function mat4RotY(o, r) {
-    mat4Id(o); const c = Math.cos(r), s = Math.sin(r);
-    o[0] = c; o[2] = -s; o[8] = s; o[10] = c; return o;
-  }
-  function mat4RotZ(o, r) {
-    mat4Id(o); const c = Math.cos(r), s = Math.sin(r);
-    o[0] = c; o[1] = s; o[4] = -s; o[5] = c; return o;
-  }
-  function mat4Scale(o, s) {
-    mat4Id(o); o[0] = o[5] = o[10] = s; return o;
-  }
-
-  // --- Geometry Data ---
-  function makeLineData(arr) {
-    const data = new Float32Array(arr);
-    return { data, count: data.length / 4 };
-  }
-
-  function pushSeg(out, x1, y1, z1, a1, x2, y2, z2, a2) {
-    out.push(x1, y1, z1, a1, x2, y2, z2, a2);
-  }
-
-  function pushPolygon(out, sides, r, z, rotOffset, alpha) {
-    for (let i = 0; i < sides; i++) {
-      const th1 = rotOffset + (i / sides) * TAU;
-      const th2 = rotOffset + ((i + 1) / sides) * TAU;
-      pushSeg(
-        out,
-        Math.cos(th1) * r, Math.sin(th1) * r, z, alpha,
-        Math.cos(th2) * r, Math.sin(th2) * r, z, alpha
-      );
-    }
-  }
-
-  // 1. Outer Chamfered Octagon Cage + Rangefinder Corner Brackets
-  const cageVerts = [];
-  const octPhase = Math.PI / 8;
-  pushPolygon(cageVerts, 8, 1.72, 0.14, octPhase, 0.92);
-  pushPolygon(cageVerts, 8, 1.72, -0.14, octPhase, 0.56);
-  for (let i = 0; i < 8; i++) {
-    const th = octPhase + (i / 8) * TAU;
-    const x = Math.cos(th) * 1.72, y = Math.sin(th) * 1.72;
-    pushSeg(cageVerts, x, y, 0.14, 0.85, x, y, -0.14, 0.45);
-    pushSeg(cageVerts, x, y, 0.14, 0.65, x * 0.92, y * 0.92, 0.14, 0.25);
-  }
-  for (let i = 0; i < 4; i++) {
-    const baseA = (i * Math.PI) / 2 + Math.PI / 4;
-    const rOut = 2.04, span = 0.14;
-    const cx = Math.cos(baseA) * rOut, cy = Math.sin(baseA) * rOut;
-    const tx = -Math.sin(baseA) * span, ty = Math.cos(baseA) * span;
-    const rx = Math.cos(baseA) * 0.12, ry = Math.sin(baseA) * 0.12;
-    pushSeg(cageVerts, cx - tx, cy - ty, 0, 0.72, cx, cy, 0, 0.85);
-    pushSeg(cageVerts, cx, cy, 0, 0.85, cx + tx, cy + ty, 0, 0.72);
-    pushSeg(cageVerts, cx, cy, 0, 0.85, cx - rx, cy - ry, 0, 0.35);
-  }
-  const outerCageData = makeLineData(cageVerts);
-
-  // 2. Vernier Horological Degree Ring + 6-Domain Sector Dividers
-  const vernierVerts = [];
-  const tickCount = 72;
-  for (let i = 0; i < tickCount; i++) {
-    const th = (i / tickCount) * TAU;
+  // 24 Instanced Horological Bezel Ticks (1 draw call)
+  const TICK_COUNT = 24;
+  const tickGeo = new THREE.BoxGeometry(0.010, 0.072, 0.014);
+  const tickInst = new THREE.InstancedMesh(tickGeo, goldMat, TICK_COUNT);
+  const dummy = new THREE.Object3D();
+  for (let i = 0; i < TICK_COUNT; i++) {
+    const ang = (i / TICK_COUNT) * TAU;
     const isMajor = i % 6 === 0;
-    const isMid = i % 3 === 0;
-    const rIn = isMajor ? 1.36 : (isMid ? 1.42 : 1.455);
-    const rOut = 1.50;
-    const alpha = isMajor ? 0.95 : (isMid ? 0.58 : 0.32);
-    pushSeg(
-      vernierVerts,
-      Math.cos(th) * rIn, Math.sin(th) * rIn, 0, alpha,
-      Math.cos(th) * rOut, Math.sin(th) * rOut, 0, alpha
-    );
+    const rad = 1.36;
+    dummy.position.set(Math.cos(ang) * rad, Math.sin(ang) * rad, 0);
+    dummy.rotation.set(0, 0, ang + Math.PI * 0.5);
+    dummy.scale.set(isMajor ? 1.55 : 0.95, isMajor ? 1.35 : 0.80, 1.0);
+    dummy.updateMatrix();
+    tickInst.setMatrixAt(i, dummy.matrix);
   }
-  for (let s = 0; s < 6; s++) {
-    const a0 = (s / 6) * TAU + 0.08;
-    const a1 = ((s + 1) / 6) * TAU - 0.08;
-    const segs = 10;
-    for (let j = 0; j < segs; j++) {
-      const t0 = lerp(a0, a1, j / segs);
-      const t1 = lerp(a0, a1, (j + 1) / segs);
-      pushSeg(
-        vernierVerts,
-        Math.cos(t0) * 1.54, Math.sin(t0) * 1.54, 0, 0.65,
-        Math.cos(t1) * 1.54, Math.sin(t1) * 1.54, 0, 0.65
-      );
-    }
-    const spokeA = (s / 6) * TAU;
-    pushSeg(
-      vernierVerts,
-      Math.cos(spokeA) * 1.18, Math.sin(spokeA) * 1.18, 0, 0.55,
-      Math.cos(spokeA) * 1.35, Math.sin(spokeA) * 1.35, 0, 0.28
-    );
+  tickInst.instanceMatrix.needsUpdate = true;
+  bezelGroup.add(tickInst);
+
+  // 12 Instanced Orbital Micro-Beads (1 draw call)
+  const BEAD_COUNT = 12;
+  const beadGeo = new THREE.IcosahedronGeometry(0.028, 2);
+  const beadMat = new THREE.MeshStandardMaterial({
+    color: new THREE.Color(0xff5a3c),
+    emissive: new THREE.Color(0xe0231c),
+    emissiveIntensity: 0.65,
+    metalness: 0.78,
+    roughness: 0.24,
+    transparent: false,
+  });
+  const beadInst = new THREE.InstancedMesh(beadGeo, beadMat, BEAD_COUNT);
+  const beadSeeds = [];
+  for (let i = 0; i < BEAD_COUNT; i++) {
+    beadSeeds.push({
+      radius: i % 2 === 0 ? 1.36 : 1.62,
+      angle: (i / BEAD_COUNT) * TAU,
+      tilt: i % 2 === 0 ? 0 : 0.36,
+      speed: (i % 2 === 0 ? 0.14 : -0.11),
+      scale: i % 3 === 0 ? 1.18 : 0.76,
+    });
   }
-  const vernierData = makeLineData(vernierVerts);
+  sculpture.add(beadInst);
 
-  // 3. Crimson / Vermilion Orbital Gimbal
-  const gimbalVerts = [];
-  const gSegs = 64;
-  for (let i = 0; i < gSegs; i++) {
-    const t0 = (i / gSegs) * TAU;
-    const t1 = ((i + 1) / gSegs) * TAU;
-    pushSeg(gimbalVerts, Math.cos(t0) * 1.12, Math.sin(t0) * 1.12, 0, 0.95, Math.cos(t1) * 1.12, Math.sin(t1) * 1.12, 0, 0.95);
-    pushSeg(gimbalVerts, Math.cos(t0) * 0.94, 0, Math.sin(t0) * 0.94, 0.55, Math.cos(t1) * 0.94, 0, Math.sin(t1) * 0.94, 0.55);
-  }
-  const gimbalData = makeLineData(gimbalVerts);
-
-  // 4. 8-Step Terraced Semester Strata Rings
-  const tierRingVerts = [];
-  pushPolygon(tierRingVerts, 8, 0.78, 0, octPhase, 0.85);
-  const tierRingData = makeLineData(tierRingVerts);
-
-  // 5. Suspended Inner Chamfered Octahedral Diamond Core
-  const coreVerts = [];
-  const corePts = [
-    [0, 0.48, 0], [0, -0.48, 0],
-    [0.36, 0, 0], [0, 0, 0.36], [-0.36, 0, 0], [0, 0, -0.36]
-  ];
-  for (let i = 0; i < 4; i++) {
-    const pA = corePts[2 + i], pB = corePts[2 + ((i + 1) % 4)];
-    pushSeg(coreVerts, corePts[0][0], corePts[0][1], corePts[0][2], 0.95, pA[0], pA[1], pA[2], 0.72);
-    pushSeg(coreVerts, corePts[1][0], corePts[1][1], corePts[1][2], 0.72, pA[0], pA[1], pA[2], 0.72);
-    pushSeg(coreVerts, pA[0], pA[1], pA[2], 0.85, pB[0], pB[1], pB[2], 0.85);
-  }
-  const coreData = makeLineData(coreVerts);
-
-  // 6. 8 Octagonal Anchor Nodes
-  const anchorNodeData = new Float32Array(8 * 4);
-  for (let i = 0; i < 8; i++) {
-    const th = octPhase + (i / 8) * TAU;
-    anchorNodeData[i * 4]     = Math.cos(th) * 1.72;
-    anchorNodeData[i * 4 + 1] = Math.sin(th) * 1.72;
-    anchorNodeData[i * 4 + 2] = 0.14;
-    anchorNodeData[i * 4 + 3] = 0.85;
-  }
-
-  // 7. Static Shader-Driven Beacon Trail + Beacon Point
-  const TRAIL_SEGS = 28;
-  const trailStaticData = new Float32Array(TRAIL_SEGS * 2 * 2);
-  for (let s = 0; s < TRAIL_SEGS; s++) {
-    const f0 = s / TRAIL_SEGS;
-    const f1 = (s + 1) / TRAIL_SEGS;
-    const a0 = Math.pow(1 - f0, 1.8) * 0.85;
-    const a1 = Math.pow(1 - f1, 1.8) * 0.85;
-    const base = s * 4;
-    trailStaticData[base] = f0;
-    trailStaticData[base + 1] = a0;
-    trailStaticData[base + 2] = f1;
-    trailStaticData[base + 3] = a1;
-  }
-  const beaconStaticData = new Float32Array([0.0, 1.0]);
-
-  // 8. Sparse Precision Telemetry Motes (96 points)
-  const MOTE_COUNT = 96;
-  const moteStaticData = new Float32Array(MOTE_COUNT * 6);
+  // 5. Layered Parallax Bokeh Dust & Ember Field (custom GLSL Points)
+  const MOTE_COUNT = isMobileInit ? 110 : 240;
+  const motePos = new Float32Array(MOTE_COUNT * 3);
+  const moteMeta = new Float32Array(MOTE_COUNT * 3); // size, phase, tint (0=gold, 0.5=crimson, 1=neutral)
   for (let i = 0; i < MOTE_COUNT; i++) {
-    const h1 = Math.sin(i * 12.9898) * 43758.5453;
-    const h2 = Math.sin(i * 78.233) * 24634.6345;
-    const h3 = Math.sin(i * 39.425) * 15731.7432;
-    const f1 = h1 - Math.floor(h1), f2 = h2 - Math.floor(h2), f3 = h3 - Math.floor(h3);
-    const b = i * 6;
-    moteStaticData[b]     = 1.75 + f1 * 3.65;
-    moteStaticData[b + 1] = f2 * TAU;
-    moteStaticData[b + 2] = (f3 - 0.5) * 4.4;
-    moteStaticData[b + 3] = (0.04 + f1 * 0.08) * (i % 2 === 0 ? 1 : -1);
-    moteStaticData[b + 4] = i;
-    moteStaticData[b + 5] = 0.28 + f2 * 0.44;
+    const r = 1.6 + Math.pow(Math.random(), 0.72) * 6.2;
+    const th = Math.random() * TAU;
+    const py = (Math.random() - 0.5) * 6.8;
+    const pz = (Math.random() - 0.5) * 6.5 - 0.8;
+    motePos[i * 3] = Math.cos(th) * r * 0.92;
+    motePos[i * 3 + 1] = py;
+    motePos[i * 3 + 2] = pz + Math.sin(th) * 1.4;
+    moteMeta[i * 3] = 2.0 + Math.random() * 4.2;
+    moteMeta[i * 3 + 1] = Math.random() * TAU;
+    const tPick = Math.random();
+    moteMeta[i * 3 + 2] = tPick < 0.44 ? 0.0 : (tPick < 0.78 ? 0.5 : 1.0);
+  }
+  const moteGeo = new THREE.BufferGeometry();
+  moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+  moteGeo.setAttribute('aMeta', new THREE.BufferAttribute(moteMeta, 3));
+
+  const moteUniforms = {
+    uTime: { value: 0 },
+    uScroll: { value: 0 },
+    uVel: { value: 0 },
+    uDpr: { value: 1 },
+    uLightMix: { value: document.documentElement.dataset.theme === 'dark' ? 0 : 1 },
+    uModalMul: { value: 1.0 },
+  };
+  const moteMat = new THREE.ShaderMaterial({
+    uniforms: moteUniforms,
+    transparent: true,
+    depthWrite: false,
+    vertexShader: [
+      'attribute vec3 aMeta;',
+      'uniform float uTime;',
+      'uniform float uScroll;',
+      'uniform float uVel;',
+      'uniform float uDpr;',
+      'varying float vTint;',
+      'varying float vAlpha;',
+      'void main() {',
+      '  vec3 p = position;',
+      '  float ph = aMeta.y;',
+      '  p.x += sin(uTime * 0.28 + ph + uScroll * 2.4) * 0.28;',
+      '  p.y += cos(uTime * 0.22 + ph * 1.3 + uScroll * 3.1) * 0.26 - uVel * 0.22;',
+      '  p.z += sin(uTime * 0.19 + ph * 0.7) * 0.24;',
+      '  vec4 mv = modelViewMatrix * vec4(p, 1.0);',
+      '  gl_Position = projectionMatrix * mv;',
+      '  float dist = max(1.6, -mv.z);',
+      '  gl_PointSize = clamp(aMeta.x * uDpr * (6.2 / dist), 1.5, 14.0);',
+      '  vTint = aMeta.z;',
+      '  vAlpha = smoothstep(14.0, 4.0, dist) * (0.45 + 0.55 * sin(uTime * 0.9 + ph * 2.0));',
+      '}',
+    ].join('\n'),
+    fragmentShader: [
+      'uniform float uLightMix;',
+      'uniform float uModalMul;',
+      'varying float vTint;',
+      'varying float vAlpha;',
+      'void main() {',
+      '  vec2 c = gl_PointCoord - 0.5;',
+      '  float d = length(c);',
+      '  if (d > 0.5) discard;',
+      '  float soft = pow(1.0 - d * 2.0, 1.9);',
+      '  vec3 darkGold = vec3(0.86, 0.68, 0.34);',
+      '  vec3 darkRed = vec3(0.95, 0.34, 0.22);',
+      '  vec3 darkNeut = vec3(0.88, 0.88, 0.92);',
+      '  vec3 darkCol = vTint < 0.25 ? darkGold : (vTint < 0.75 ? darkRed : darkNeut);',
+      '  vec3 lightGold = vec3(0.68, 0.45, 0.10);',
+      '  vec3 lightRed = vec3(0.65, 0.12, 0.12);',
+      '  vec3 lightInk = vec3(0.22, 0.18, 0.12);',
+      '  vec3 lightCol = vTint < 0.25 ? lightGold : (vTint < 0.75 ? lightRed : lightInk);',
+      '  vec3 col = mix(darkCol, lightCol, uLightMix);',
+      '  float a = soft * vAlpha * mix(0.62, 0.42, uLightMix) * uModalMul;',
+      '  if (a < 0.01) discard;',
+      '  gl_FragColor = vec4(col, a);',
+      '}',
+    ].join('\n'),
+  });
+  const motePoints = new THREE.Points(moteGeo, moteMat);
+  scene.add(motePoints);
+
+  // 6. Subtle Horizon Contour Ribbons (far background architectural wave)
+  const ribbonGroup = new THREE.Group();
+  ribbonGroup.position.set(0, -2.35, -3.2);
+  scene.add(ribbonGroup);
+  const RIBBON_LANES = isMobileInit ? 5 : 7;
+  const RIBBON_SEGS = isMobileInit ? 48 : 64;
+  const ribbonUniforms = {
+    uTime: { value: 0 },
+    uScroll: { value: 0 },
+    uLightMix: { value: document.documentElement.dataset.theme === 'dark' ? 0 : 1 },
+    uModalMul: { value: 1.0 },
+  };
+  const ribbonMat = new THREE.ShaderMaterial({
+    uniforms: ribbonUniforms,
+    transparent: true,
+    depthWrite: false,
+    vertexShader: [
+      'attribute vec2 aLane;',
+      'uniform float uTime;',
+      'uniform float uScroll;',
+      'varying float vFade;',
+      'void main() {',
+      '  float u = aLane.x;',
+      '  float lane = aLane.y;',
+      '  vec3 p = position;',
+      '  p.y += sin(p.x * 0.42 + uTime * 0.42 + lane * 0.75 + uScroll * 2.2) * 0.22',
+      '       + cos(p.x * 0.22 - uTime * 0.25) * 0.11;',
+      '  vFade = smoothstep(0.0, 0.18, u) * smoothstep(1.0, 0.82, u) * (0.45 + 0.55 * sin(lane * 0.65 + 0.5));',
+      '  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);',
+      '}',
+    ].join('\n'),
+    fragmentShader: [
+      'uniform float uLightMix;',
+      'uniform float uModalMul;',
+      'varying float vFade;',
+      'void main() {',
+      '  vec3 darkCol = mix(vec3(0.84, 0.66, 0.33), vec3(0.88, 0.18, 0.14), 0.42);',
+      '  vec3 lightCol = mix(vec3(0.62, 0.42, 0.14), vec3(0.60, 0.11, 0.11), 0.48);',
+      '  vec3 col = mix(darkCol, lightCol, uLightMix);',
+      '  float a = vFade * mix(0.24, 0.20, uLightMix) * uModalMul;',
+      '  if (a < 0.005) discard;',
+      '  gl_FragColor = vec4(col, a);',
+      '}',
+    ].join('\n'),
+  });
+  for (let lane = 0; lane < RIBBON_LANES; lane++) {
+    const pts = new Float32Array(RIBBON_SEGS * 3);
+    const lanes = new Float32Array(RIBBON_SEGS * 2);
+    for (let s = 0; s < RIBBON_SEGS; s++) {
+      const u = s / (RIBBON_SEGS - 1);
+      pts[s * 3] = (u - 0.5) * 18.0;
+      pts[s * 3 + 1] = (lane - (RIBBON_LANES - 1) * 0.5) * 0.055;
+      pts[s * 3 + 2] = -lane * 0.68;
+      lanes[s * 2] = u;
+      lanes[s * 2 + 1] = lane;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pts, 3));
+    geo.setAttribute('aLane', new THREE.BufferAttribute(lanes, 2));
+    ribbonGroup.add(new THREE.Line(geo, ribbonMat));
   }
 
-  // 9. Clean Vector Contour Ribbons (10 horizontal GL_LINE_STRIP lanes)
-  const RIBBON_LANES = 10;
-  let ribbonIsNarrow = vpW() <= 960;
-  let ribbonSegs = ribbonIsNarrow ? 48 : 64;
-  function makeRibbonVerts(segs) {
-    const ptsPerLane = segs + 1;
-    const data = new Float32Array(RIBBON_LANES * ptsPerLane * 2);
-    let ptr = 0;
-    for (let lane = 0; lane < RIBBON_LANES; lane++) {
-      for (let ix = 0; ix <= segs; ix++) {
-        data[ptr++] = ix / segs;
-        data[ptr++] = lane;
+  // Reusable color targets for zero-allocation theme interpolation
+  const colDarkCore = new THREE.Color(0x1a1c24);
+  const colLightCore = new THREE.Color(0x2a2018);
+  const colDarkCoreEm = new THREE.Color(0x260806);
+  const colLightCoreEm = new THREE.Color(0x1e0906);
+  const colDarkGold = new THREE.Color(0xd4a853);
+  const colLightGold = new THREE.Color(0x7d5314);
+  const colDarkTi = new THREE.Color(0x3a3f4b);
+  const colLightTi = new THREE.Color(0x3b3124);
+  const colDarkLacq = new THREE.Color(0xb91c1c);
+  const colLightLacq = new THREE.Color(0x7a1212);
+  const colDarkKey = new THREE.Color(0xfff2d9);
+  const colLightKey = new THREE.Color(0xf7ebd2);
+  const colDarkRim = new THREE.Color(0xff4a32);
+  const colLightRim = new THREE.Color(0x881313);
+  const colDarkHemiSky = new THREE.Color(0xfff1d6);
+  const colLightHemiSky = new THREE.Color(0xfdf6df);
+  const colDarkHemiGnd = new THREE.Color(0x1b151a);
+  const colLightHemiGnd = new THREE.Color(0x9e8a62);
+  const colDarkBead = new THREE.Color(0xff5a3c);
+  const colLightBead = new THREE.Color(0x881313);
+
+  // Camera/sculpture choreography keyframes (scroll 0 -> 1): centered in hero gap, flank margins mid-page
+  const KEYFRAMES = [
+    { t: 0.00, x:  0.09, y:  0.14, z:  0.00, s: 0.76, rx:  0.22, ry:  0.20, sp: 1.00 },
+    { t: 0.18, x: -2.25, y:  0.24, z: -1.85, s: 0.80, rx:  0.45, ry:  1.15, sp: 1.12 },
+    { t: 0.40, x:  2.35, y: -0.10, z: -1.75, s: 0.82, rx:  0.18, ry:  2.35, sp: 1.18 },
+    { t: 0.62, x: -2.25, y:  0.12, z: -2.05, s: 0.78, rx: -0.20, ry:  3.55, sp: 1.14 },
+    { t: 0.84, x:  2.15, y:  0.18, z: -1.95, s: 0.80, rx:  0.26, ry:  4.70, sp: 1.10 },
+    { t: 1.00, x:  0.00, y:  0.35, z: -2.35, s: 0.78, rx:  0.18, ry:  5.45, sp: 1.05 },
+  ];
+  const camOut = { x: 0, y: 0, z: 0, s: 1, rx: 0, ry: 0, sp: 1 };
+  function samplePose(p) {
+    const u = clamp(p, 0, 1);
+    let a = KEYFRAMES[0], b = KEYFRAMES[KEYFRAMES.length - 1];
+    for (let i = 0; i < KEYFRAMES.length - 1; i++) {
+      if (u >= KEYFRAMES[i].t && u <= KEYFRAMES[i + 1].t) {
+        a = KEYFRAMES[i]; b = KEYFRAMES[i + 1]; break;
       }
     }
-    return { data, ptsPerLane };
+    const span = Math.max(0.0001, b.t - a.t);
+    const k = smooth(0, 1, (u - a.t) / span);
+    camOut.x = lerp(a.x, b.x, k);
+    camOut.y = lerp(a.y, b.y, k);
+    camOut.z = lerp(a.z, b.z, k);
+    camOut.s = lerp(a.s, b.s, k);
+    camOut.rx = lerp(a.rx, b.rx, k);
+    camOut.ry = lerp(a.ry, b.ry, k);
+    camOut.sp = lerp(a.sp, b.sp, k);
+    return camOut;
   }
 
-  let gpu = null;
-  function makeStaticLineBuf(lineInfo) {
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, lineInfo.data, gl.STATIC_DRAW);
-    return { buf, count: lineInfo.count };
-  }
-
-  function uploadRibbons(narrow) {
-    if (!gpu) return;
-    ribbonIsNarrow = Boolean(narrow);
-    ribbonSegs = ribbonIsNarrow ? 48 : 64;
-    const info = makeRibbonVerts(ribbonSegs);
-    gpu.ribbonPtsPerLane = info.ptsPerLane;
-    gl.bindBuffer(gl.ARRAY_BUFFER, gpu.ribbonBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, info.data, gl.STATIC_DRAW);
-  }
-
-  function initGpuResources() {
-    if (gl.isContextLost()) return false;
-    let ribbonProg, lineProg, trailProg, pointProg, beaconProg, moteProg;
-    try {
-      ribbonProg = createProgram(ribbonVS, lineFS);
-      lineProg = createProgram(lineVS, lineFS);
-      trailProg = createProgram(trailVS, lineFS);
-      pointProg = createProgram(pointVS, pointFS);
-      beaconProg = createProgram(beaconVS, pointFS);
-      moteProg = createProgram(moteVS, pointFS);
-    } catch (e) {
-      console.warn('[kage] WebGL shader init failed:', e);
-      return false;
-    }
-
-    const anchorNodesBuf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, anchorNodesBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, anchorNodeData, gl.STATIC_DRAW);
-
-    const trailBuf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, trailBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, trailStaticData, gl.STATIC_DRAW);
-
-    const beaconPtBuf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, beaconPtBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, beaconStaticData, gl.STATIC_DRAW);
-
-    const moteBuf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, moteBuf);
-    gl.bufferData(gl.ARRAY_BUFFER, moteStaticData, gl.STATIC_DRAW);
-
-    const ribbonBuf = gl.createBuffer();
-
-    gpu = {
-      ribbonProg,
-      lineProg,
-      trailProg,
-      pointProg,
-      beaconProg,
-      moteProg,
-      outerCageBuf: makeStaticLineBuf(outerCageData),
-      vernierBuf: makeStaticLineBuf(vernierData),
-      gimbalBuf: makeStaticLineBuf(gimbalData),
-      tierRingBuf: makeStaticLineBuf(tierRingData),
-      coreBuf: makeStaticLineBuf(coreData),
-      anchorNodesBuf,
-      trailBuf,
-      beaconPtBuf,
-      moteBuf,
-      ribbonBuf,
-      ribbonPtsPerLane: 0,
-      rLoc: {
-        aRibbon: gl.getAttribLocation(ribbonProg, 'aRibbon'),
-        uProj: gl.getUniformLocation(ribbonProg, 'uProj'),
-        uView: gl.getUniformLocation(ribbonProg, 'uView'),
-        uTime: gl.getUniformLocation(ribbonProg, 'uTime'),
-        uScroll: gl.getUniformLocation(ribbonProg, 'uScroll'),
-        uPointer: gl.getUniformLocation(ribbonProg, 'uPointer'),
-        uColor: gl.getUniformLocation(ribbonProg, 'uColor'),
-      },
-      lLoc: {
-        aPosAlpha: gl.getAttribLocation(lineProg, 'aPosAlpha'),
-        uMvp: gl.getUniformLocation(lineProg, 'uMvp'),
-        uColor: gl.getUniformLocation(lineProg, 'uColor'),
-      },
-      tLoc: {
-        aTrail: gl.getAttribLocation(trailProg, 'aTrail'),
-        uMvp: gl.getUniformLocation(trailProg, 'uMvp'),
-        uEmberAngle: gl.getUniformLocation(trailProg, 'uEmberAngle'),
-        uRadius: gl.getUniformLocation(trailProg, 'uRadius'),
-        uColor: gl.getUniformLocation(trailProg, 'uColor'),
-      },
-      pLoc: {
-        aPosAlpha: gl.getAttribLocation(pointProg, 'aPosAlpha'),
-        uMvp: gl.getUniformLocation(pointProg, 'uMvp'),
-        uPointSize: gl.getUniformLocation(pointProg, 'uPointSize'),
-        uDpr: gl.getUniformLocation(pointProg, 'uDpr'),
-        uHalo: gl.getUniformLocation(pointProg, 'uHalo'),
-        uColor: gl.getUniformLocation(pointProg, 'uColor'),
-      },
-      bLoc: {
-        aBeacon: gl.getAttribLocation(beaconProg, 'aBeacon'),
-        uMvp: gl.getUniformLocation(beaconProg, 'uMvp'),
-        uEmberAngle: gl.getUniformLocation(beaconProg, 'uEmberAngle'),
-        uRadius: gl.getUniformLocation(beaconProg, 'uRadius'),
-        uPointSize: gl.getUniformLocation(beaconProg, 'uPointSize'),
-        uDpr: gl.getUniformLocation(beaconProg, 'uDpr'),
-        uHalo: gl.getUniformLocation(beaconProg, 'uHalo'),
-        uColor: gl.getUniformLocation(beaconProg, 'uColor'),
-      },
-      moLoc: {
-        aSeed: gl.getAttribLocation(moteProg, 'aSeed'),
-        aMeta: gl.getAttribLocation(moteProg, 'aMeta'),
-        uMvp: gl.getUniformLocation(moteProg, 'uMvp'),
-        uTime: gl.getUniformLocation(moteProg, 'uTime'),
-        uScroll: gl.getUniformLocation(moteProg, 'uScroll'),
-        uVel: gl.getUniformLocation(moteProg, 'uVel'),
-        uPointSize: gl.getUniformLocation(moteProg, 'uPointSize'),
-        uDpr: gl.getUniformLocation(moteProg, 'uDpr'),
-        uHalo: gl.getUniformLocation(moteProg, 'uHalo'),
-        uColor: gl.getUniformLocation(moteProg, 'uColor'),
-      },
-    };
-    uploadRibbons(vpW() <= 960);
-    return true;
-  }
-
-  if (!initGpuResources()) return null;
-
-  // --- Chapter Keyframes (data-cam 0..7) ---
-  const CAM_STATES = [
-    { x:  0.14, y:  0.04, z: -5.45, s: 0.96, rx:  0.22, ry: -0.24, spread: 0.55, amp: 0.76 },
-    { x: -1.12, y:  0.14, z: -5.95, s: 0.96, rx:  0.34, ry:  0.42, spread: 1.35, amp: 0.95 },
-    { x:  1.12, y: -0.06, z: -6.15, s: 0.92, rx:  0.14, ry: -0.18, spread: 0.32, amp: 0.72 },
-    { x:  0.00, y: -0.20, z: -6.60, s: 1.02, rx:  0.54, ry:  0.12, spread: 0.85, amp: 1.15 },
-    { x: -1.10, y:  0.10, z: -5.85, s: 0.98, rx:  0.44, ry: -0.52, spread: 1.15, amp: 0.88 },
-    { x:  1.08, y:  0.06, z: -6.05, s: 0.95, rx:  0.38, ry:  0.34, spread: 1.65, amp: 0.82 },
-    { x: -0.92, y:  0.18, z: -6.50, s: 0.92, rx:  0.20, ry: -0.22, spread: 0.70, amp: 0.70 },
-    { x:  0.00, y:  0.14, z: -6.95, s: 1.06, rx:  0.28, ry:  0.00, spread: 0.45, amp: 0.62 },
-  ];
-
-  function sampleCamState(p) {
-    const clamped = clamp(p, 0, CAM_STATES.length - 1);
-    const i0 = Math.floor(clamped);
-    const i1 = Math.min(CAM_STATES.length - 1, i0 + 1);
-    const t = easeIO(clamped - i0);
-    const a = CAM_STATES[i0], b = CAM_STATES[i1];
-    return {
-      x: lerp(a.x, b.x, t),
-      y: lerp(a.y, b.y, t),
-      z: lerp(a.z, b.z, t),
-      s: lerp(a.s, b.s, t),
-      rx: lerp(a.rx, b.rx, t),
-      ry: lerp(a.ry, b.ry, t),
-      spread: lerp(a.spread, b.spread, t),
-      amp: lerp(a.amp, b.amp, t),
-    };
-  }
-
-  // --- Runtime State ---
-  let width = 1, height = 1, dpr = 1;
-  let ptrTargetX = 0, ptrTargetY = 0, ptrX = 0, ptrY = 0;
-  let scrollProgSmooth = 0, scrollVel = 0, lastScrollY = window.scrollY || 0;
+  let rafId = 0;
+  let lastTs = 0;
+  let simTime = 0;
+  let scrollProgSmooth = 0;
+  let scrollVel = 0;
+  let lastScrollY = window.scrollY || window.pageYOffset || 0;
+  let ptrX = 0, ptrY = 0, ptrTargetX = 0, ptrTargetY = 0;
   let lightTarget = document.documentElement.dataset.theme === 'dark' ? 0 : 1;
   let lightMix = lightTarget;
   let modalTarget = 0, modalMix = 0;
   let pulseZoom = 0, pulseSpin = 0, pulseGlow = 0;
-  let simTime = 0, lastTs = 0, rafId = 0, contextLost = false, isPaused = false;
-
-  const mProj = mat4(), mRibbonView = mat4();
-  const mTmp0 = mat4(), mTmp1 = mat4(), mTmp2 = mat4(), mTmp3 = mat4(), mTmp4 = mat4();
-  const mAssembly = mat4(), mWorld = mat4(), mMvp = mat4();
+  let isPaused = false, contextLost = false;
+  let dpr = 1;
 
   function resize() {
-    const isNarrow = vpW() <= 960;
-    dpr = Math.min(isNarrow ? 1.5 : 2, window.devicePixelRatio || 1);
-    width = Math.max(1, Math.floor(vpW() * dpr));
-    height = Math.max(1, Math.floor(vpH() * dpr));
-    if (canvas.width !== width || canvas.height !== height) {
-      canvas.width = width;
-      canvas.height = height;
-    }
-    gl.viewport(0, 0, width, height);
-    mat4Persp(mProj, 0.72, width / height, 0.2, 40.0);
-    if (gpu && isNarrow !== ribbonIsNarrow) {
-      uploadRibbons(isNarrow);
-    }
+    const w = Math.max(1, vpW());
+    const h = Math.max(1, vpH());
+    const isNarrow = w <= 960;
+    dpr = Math.min(window.devicePixelRatio || 1, isNarrow ? 1.5 : 2.0);
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    moteUniforms.uDpr.value = dpr;
   }
 
-  function bindLineAttribs(loc, buf) {
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 4, gl.FLOAT, false, 16, 0);
+  function applyThemeMaterials(lm) {
+    coreMat.color.lerpColors(colDarkCore, colLightCore, lm);
+    coreMat.emissive.lerpColors(colDarkCoreEm, colLightCoreEm, lm);
+    coreMat.emissiveIntensity = lerp(0.34, 0.06, lm);
+    coreMat.metalness = lerp(0.88, 0.68, lm);
+    coreMat.roughness = lerp(0.24, 0.40, lm);
+    coreMat.clearcoat = lerp(0.72, 0.28, lm);
+    coreMat.clearcoatRoughness = lerp(0.20, 0.34, lm);
+    coreMat.envMapIntensity = lerp(1.30, 0.58, lm);
+
+    goldMat.color.lerpColors(colDarkGold, colLightGold, lm);
+    goldMat.envMapIntensity = lerp(1.35, 0.72, lm);
+    titaniumMat.color.lerpColors(colDarkTi, colLightTi, lm);
+    titaniumMat.envMapIntensity = lerp(1.15, 0.65, lm);
+    crimsonLacquerMat.color.lerpColors(colDarkLacq, colLightLacq, lm);
+    crimsonLacquerMat.emissiveIntensity = lerp(0.32, 0.08, lm);
+    beadMat.color.lerpColors(colDarkBead, colLightBead, lm);
+    beadMat.emissive.lerpColors(colDarkBead, colLightBead, lm);
+    beadMat.emissiveIntensity = lerp(0.65, 0.14, lm);
+
+    keyLight.color.lerpColors(colDarkKey, colLightKey, lm);
+    keyLight.intensity = lerp(2.15, 1.55, lm);
+    rimLight.color.lerpColors(colDarkRim, colLightRim, lm);
+    rimLight.intensity = lerp(2.45, 1.35, lm);
+    hemiLight.color.lerpColors(colDarkHemiSky, colLightHemiSky, lm);
+    hemiLight.groundColor.lerpColors(colDarkHemiGnd, colLightHemiGnd, lm);
+    hemiLight.intensity = lerp(0.72, 0.85, lm);
+    goldAccentLight.intensity = lerp(6.2, 2.2, lm);
+    renderer.toneMappingExposure = lerp(1.12, 0.96, lm);
   }
+
+  let canvasOpacitySmooth = -1;
 
   function renderFrame(now) {
     rafId = 0;
-    if (contextLost || isPaused || document.hidden || !gpu || gl.isContextLost()) return;
+    if (contextLost || isPaused || document.hidden || gl.isContextLost()) return;
     const dt = lastTs ? Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000)) : (1 / 60);
     lastTs = now;
 
     const curScrollY = window.scrollY || window.pageYOffset || 0;
     const dScroll = curScrollY - lastScrollY;
     lastScrollY = curScrollY;
+    const targetProg = LENIS_CTRL?.getProgress ? LENIS_CTRL.getProgress() : clamp(curScrollY / Math.max(1, maxScroll), 0, 1);
 
-    const targetProg = anchors.length ? progressFor(curScrollY) : 0;
     if (REDUCE) {
       scrollProgSmooth = targetProg;
       scrollVel = 0;
-      ptrX = 0;
-      ptrY = 0;
+      ptrX = 0; ptrY = 0;
       lightMix = lightTarget;
       modalMix = modalTarget;
-      pulseZoom = 0;
-      pulseSpin = 0;
-      pulseGlow = 0;
+      pulseZoom = 0; pulseSpin = 0; pulseGlow = 0;
     } else {
-      scrollVel = damp(scrollVel, clamp(dScroll * 0.018, -2.8, 2.8), 7.2, dt);
-      scrollProgSmooth = damp(scrollProgSmooth, targetProg, 6.2, dt);
-      ptrX = damp(ptrX, ptrTargetX, 5.5, dt);
-      ptrY = damp(ptrY, ptrTargetY, 5.5, dt);
-      lightMix = damp(lightMix, lightTarget, 7.0, dt);
+      scrollVel = damp(scrollVel, clamp(dScroll * 0.014, -2.2, 2.2), 7.0, dt);
+      scrollProgSmooth = damp(scrollProgSmooth, targetProg, 5.8, dt);
+      ptrX = damp(ptrX, ptrTargetX, 5.0, dt);
+      ptrY = damp(ptrY, ptrTargetY, 5.0, dt);
+      lightMix = damp(lightMix, lightTarget, 7.2, dt);
       modalMix = damp(modalMix, modalTarget, 8.0, dt);
-      pulseZoom = damp(pulseZoom, 0, 3.8, dt);
-      pulseSpin = damp(pulseSpin, 0, 3.6, dt);
+      pulseZoom = damp(pulseZoom, 0, 3.6, dt);
+      pulseSpin = damp(pulseSpin, 0, 3.4, dt);
       pulseGlow = damp(pulseGlow, 0, 3.2, dt);
-      const timeStepMul = lerp(1.0, 0.22, modalMix);
-      simTime = (simTime + dt * timeStepMul) % (TAU * 120.0);
+      simTime = (simTime + dt * lerp(1.0, 0.25, modalMix)) % (TAU * 120);
     }
 
-    const cam = sampleCamState(scrollProgSmooth);
+    const pose = samplePose(scrollProgSmooth);
     const isNarrow = vpW() <= 960;
-    const heroPortalDolly = 0.62 * Math.sin(clamp(scrollProgSmooth, 0, 1) * Math.PI);
-    const posX = isNarrow ? 0.0 : cam.x;
-    const posY = isNarrow ? cam.y + 0.04 : cam.y;
-    const posZ = (isNarrow ? cam.z - 0.55 : cam.z) + heroPortalDolly + pulseZoom - Math.abs(scrollVel) * 0.12 - modalMix * 0.42;
-    const scale = isNarrow ? cam.s * 0.92 : cam.s;
+    const modalAlpha = lerp(1.0, 0.25, modalMix);
+    const baseZ = isNarrow ? 10.2 : 7.45;
 
-    gl.clearColor(0, 0, 0, 0);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.disable(gl.DEPTH_TEST);
+    // Smoothly calm backdrop opacity on scroll & mobile so typography stays razor-sharp
+    const heroWeight = 1.0 - smooth(0.02, 0.14, scrollProgSmooth);
+    const desktopTargetOp = lerp(lerp(0.20, 0.94, heroWeight), lerp(0.13, 0.62, heroWeight), lightMix);
+    const mobileTargetOp = lerp(lerp(0.11, 0.15, heroWeight), lerp(0.09, 0.11, heroWeight), lightMix);
+    const targetCanvasOp = (isNarrow ? mobileTargetOp : desktopTargetOp) * modalAlpha;
+    canvasOpacitySmooth = (canvasOpacitySmooth < 0 || REDUCE) ? targetCanvasOp : damp(canvasOpacitySmooth, targetCanvasOp, 6.5, dt);
+    canvas.style.opacity = canvasOpacitySmooth.toFixed(3);
 
-    // Drafting Porcelain & Charcoal Ink + Crimson (Light) / Obsidian Studio & Ember Crimson (Dark)
-    const modalAlphaMul = lerp(1.0, 0.42, modalMix);
-    const themeAlphaGain = (isNarrow ? 0.92 : 1.0) * modalAlphaMul;
-    const inkR = lerp(0.796, 0.240, lightMix);
-    const inkG = lerp(0.835, 0.170, lightMix);
-    const inkB = lerp(0.882, 0.085, lightMix);
-    const moteR = lerp(0.796, 0.820, lightMix);
-    const moteG = lerp(0.835, 0.480, lightMix);
-    const moteB = lerp(0.882, 0.075, lightMix);
-    const accentR = lerp(1.000, 0.725, lightMix);
-    const accentG = lerp(0.353, 0.145, lightMix);
-    const accentB = lerp(0.235, 0.095, lightMix);
-    const deepAccentR = lerp(0.878, 0.640, lightMix);
-    const deepAccentG = lerp(0.137, 0.125, lightMix);
-    const deepAccentB = lerp(0.110, 0.085, lightMix);
+    camera.position.set(ptrX * (isNarrow ? 0.12 : 0.32), -ptrY * (isNarrow ? 0.10 : 0.22), baseZ - pulseZoom * 0.30 + modalMix * 0.45);
+    camera.lookAt(0, 0, 0);
 
-    const { rLoc, lLoc, tLoc, pLoc, bLoc, moLoc } = gpu;
+    const sc = isNarrow ? pose.s * 0.72 : pose.s;
+    sculpture.position.set(
+      isNarrow ? 0.0 : pose.x,
+      isNarrow ? 0.55 : pose.y,
+      pose.z + Math.sin(simTime * 0.42) * 0.05
+    );
+    sculpture.scale.setScalar(sc);
+    sculpture.rotation.set(
+      pose.rx + ptrY * 0.20 + scrollVel * 0.06,
+      pose.ry + ptrX * 0.28 + simTime * 0.11 + pulseSpin,
+      -ptrX * 0.04 + scrollVel * 0.04
+    );
 
-    // 1. Clean 1px Vector Contour Ribbons along lower perimeter
-    gl.useProgram(gpu.ribbonProg);
-    mat4Trans(mTmp1, 0, isNarrow ? -1.45 : -1.55, -7.2 + heroPortalDolly * 0.35);
-    mat4RotX(mTmp2, 0.42 + cam.rx * 0.16 + ptrY * 0.03);
-    mat4Mul(mRibbonView, mTmp1, mTmp2);
-    gl.uniformMatrix4fv(rLoc.uProj, false, mProj);
-    gl.uniformMatrix4fv(rLoc.uView, false, mRibbonView);
-    gl.uniform1f(rLoc.uTime, simTime);
-    gl.uniform1f(rLoc.uScroll, scrollProgSmooth);
-    gl.uniform2f(rLoc.uPointer, ptrX, ptrY);
-    const ribbonAlpha = lerp(0.18, 0.18, lightMix) * themeAlphaGain;
-    gl.uniform4f(rLoc.uColor, accentR, accentG, accentB, ribbonAlpha);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gpu.ribbonBuf);
-    gl.enableVertexAttribArray(rLoc.aRibbon);
-    gl.vertexAttribPointer(rLoc.aRibbon, 2, gl.FLOAT, false, 8, 0);
-    for (let lane = 0; lane < RIBBON_LANES; lane++) {
-      gl.drawArrays(gl.LINE_STRIP, lane * gpu.ribbonPtsPerLane, gpu.ribbonPtsPerLane);
+    coreMesh.rotation.set(simTime * 0.16, simTime * 0.21, Math.sin(simTime * 0.32) * 0.14);
+    fresnelMesh.rotation.copy(coreMesh.rotation);
+    tourbillon.rotation.set(-simTime * 0.28, simTime * 0.36, simTime * 0.18);
+    bezelGroup.scale.setScalar(pose.sp * 0.94 + 0.06);
+    bezelGroup.rotation.set(0.24 * Math.sin(simTime * 0.31), -0.18 * Math.cos(simTime * 0.27), -simTime * 0.09);
+    outerRingGroup.scale.setScalar(pose.sp);
+    outerRingGroup.rotation.set(0.18 * Math.cos(simTime * 0.23), 0.22 * Math.sin(simTime * 0.29), simTime * 0.065);
+
+    for (let i = 0; i < BEAD_COUNT; i++) {
+      const bs = beadSeeds[i];
+      const ang = bs.angle + simTime * bs.speed + scrollProgSmooth * 1.8 * (i % 2 === 0 ? 1 : -1);
+      const r = bs.radius * pose.sp * (i % 2 === 0 ? 0.94 + 0.06 / Math.max(0.1, pose.sp) : 1.0);
+      dummy.position.set(
+        Math.cos(ang) * r,
+        Math.sin(ang) * r * Math.cos(bs.tilt),
+        Math.sin(ang) * r * Math.sin(bs.tilt)
+      );
+      dummy.rotation.set(simTime * 0.5, ang, 0);
+      dummy.scale.setScalar(bs.scale);
+      dummy.updateMatrix();
+      beadInst.setMatrixAt(i, dummy.matrix);
     }
-    if (rLoc.aRibbon >= 0) gl.disableVertexAttribArray(rLoc.aRibbon);
+    beadInst.instanceMatrix.needsUpdate = true;
 
-    // Master World Transform for the Astrolabe Monolith
-    mat4Trans(mTmp1, posX, posY, posZ);
-    mat4Scale(mTmp2, scale);
-    mat4Mul(mTmp3, mTmp1, mTmp2);
-    mat4RotZ(mTmp0, scrollVel * 0.085 - ptrX * 0.035);
-    mat4RotX(mTmp1, cam.rx + ptrY * 0.28 + scrollVel * 0.09);
-    mat4RotY(mTmp2, cam.ry + ptrX * 0.34 + scrollVel * 0.28 + pulseSpin);
-    mat4Mul(mTmp4, mTmp1, mTmp2);
-    mat4Mul(mTmp1, mTmp4, mTmp0);
-    mat4Mul(mWorld, mTmp3, mTmp1);
+    goldAccentLight.position.set(
+      Math.cos(simTime * 0.45 + ptrX) * 3.4,
+      1.6 + Math.sin(simTime * 0.38) * 1.2 - ptrY * 1.1,
+      2.8 + Math.sin(simTime * 0.45) * 1.1
+    );
 
-    // 2. Sparse Precision Telemetry Motes
-    gl.useProgram(gpu.moteProg);
-    mat4Mul(mMvp, mProj, mWorld);
-    gl.uniformMatrix4fv(moLoc.uMvp, false, mMvp);
-    gl.uniform1f(moLoc.uTime, simTime);
-    gl.uniform1f(moLoc.uScroll, scrollProgSmooth);
-    gl.uniform1f(moLoc.uVel, scrollVel);
-    gl.uniform1f(moLoc.uPointSize, 3.0);
-    gl.uniform1f(moLoc.uDpr, dpr);
-    gl.uniform1f(moLoc.uHalo, 0.28);
-    gl.uniform4f(moLoc.uColor, moteR, moteG, moteB, lerp(0.28, 0.34, lightMix) * themeAlphaGain);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gpu.moteBuf);
-    gl.enableVertexAttribArray(moLoc.aSeed);
-    gl.vertexAttribPointer(moLoc.aSeed, 4, gl.FLOAT, false, 24, 0);
-    gl.enableVertexAttribArray(moLoc.aMeta);
-    gl.vertexAttribPointer(moLoc.aMeta, 2, gl.FLOAT, false, 24, 16);
-    gl.drawArrays(gl.POINTS, 0, MOTE_COUNT);
-    if (moLoc.aSeed >= 0) gl.disableVertexAttribArray(moLoc.aSeed);
-    if (moLoc.aMeta >= 0) gl.disableVertexAttribArray(moLoc.aMeta);
+    fresnelUniforms.uTime.value = simTime;
+    fresnelUniforms.uScroll.value = scrollProgSmooth;
+    fresnelUniforms.uLightMix.value = lightMix;
+    fresnelUniforms.uGlowBoost.value = 1.0 + pulseGlow * 0.32;
+    fresnelUniforms.uModalMul.value = 1.0;
 
-    // 3. Draw 3D Architectural Astrolabe Assemblies
-    gl.useProgram(gpu.lineProg);
+    moteUniforms.uTime.value = simTime;
+    moteUniforms.uScroll.value = scrollProgSmooth;
+    moteUniforms.uVel.value = scrollVel;
+    moteUniforms.uLightMix.value = lightMix;
+    moteUniforms.uModalMul.value = 1.0;
 
-    function drawAssembly(bufInfo, localRotX, localRotY, localRotZ, localZ, r, g, b, a) {
-      mat4Trans(mTmp1, 0, 0, localZ);
-      mat4RotZ(mTmp2, localRotZ);
-      mat4Mul(mTmp3, mTmp1, mTmp2);
-      mat4RotY(mTmp1, localRotY);
-      mat4RotX(mTmp2, localRotX);
-      mat4Mul(mTmp4, mTmp1, mTmp2);
-      mat4Mul(mAssembly, mTmp3, mTmp4);
-      mat4Mul(mTmp1, mWorld, mAssembly);
-      mat4Mul(mMvp, mProj, mTmp1);
-      gl.uniformMatrix4fv(lLoc.uMvp, false, mMvp);
-      gl.uniform4f(lLoc.uColor, r, g, b, a * themeAlphaGain);
-      bindLineAttribs(lLoc.aPosAlpha, bufInfo.buf);
-      gl.drawArrays(gl.LINES, 0, bufInfo.count);
-    }
+    ribbonUniforms.uTime.value = simTime;
+    ribbonUniforms.uScroll.value = scrollProgSmooth;
+    ribbonUniforms.uLightMix.value = lightMix;
+    ribbonUniforms.uModalMul.value = 1.0;
+    ribbonGroup.rotation.x = 0.28 + ptrY * 0.04;
+    ribbonGroup.position.y = -2.35 + scrollProgSmooth * 0.35;
 
-    const t = simTime;
-    const sp = cam.spread;
-    const glowBoost = 1 + pulseGlow * 0.24;
-
-    drawAssembly(gpu.outerCageBuf, 0, 0, t * 0.045, -0.18 * sp, inkR, inkG, inkB, lerp(0.22, 0.16, lightMix));
-    drawAssembly(gpu.vernierBuf, 0.06 * Math.sin(t * 0.35), 0, -t * 0.085, 0.08 * sp, inkR, inkG, inkB, lerp(0.26, 0.18, lightMix));
-
-    for (let k = 0; k < 8; k++) {
-      const zTier = ((k - 3.5) / 3.5) * 0.42 * sp;
-      const tierRot = t * (0.06 + k * 0.008) * (k % 2 === 0 ? 1 : -1);
-      const isActiveTier = k <= 1;
-      const colR = isActiveTier ? accentR : inkR;
-      const colG = isActiveTier ? accentG : inkG;
-      const colB = isActiveTier ? accentB : inkB;
-      const tierAlpha = isActiveTier ? lerp(0.24, 0.18, lightMix) : lerp(0.11, 0.09, lightMix);
-      drawAssembly(gpu.tierRingBuf, 0, 0, tierRot, zTier, colR, colG, colB, tierAlpha);
-    }
-
-    const gRx = 0.35 + t * 0.14;
-    const gRy = t * 0.19 + pulseSpin * 0.55;
-    const gRz = t * 0.07;
-    drawAssembly(gpu.gimbalBuf, gRx, gRy, gRz, 0.22 * sp, accentR, accentG, accentB, lerp(0.32, 0.21, lightMix) * glowBoost);
-    drawAssembly(gpu.coreBuf, -t * 0.28, t * 0.34, t * 0.12, 0.26 * sp, inkR, inkG, inkB, lerp(0.28, 0.20, lightMix));
-    if (lLoc.aPosAlpha >= 0) gl.disableVertexAttribArray(lLoc.aPosAlpha);
-
-    // Orbiting Precision Beacon + Kinematic Arc Trail
-    const beaconAngle = t * 0.82;
-    const beaconR = 1.12;
-    mat4Trans(mTmp1, 0, 0, 0.22 * sp);
-    mat4RotZ(mTmp2, gRz);
-    mat4Mul(mTmp3, mTmp1, mTmp2);
-    mat4RotY(mTmp1, gRy);
-    mat4RotX(mTmp2, gRx);
-    mat4Mul(mTmp4, mTmp1, mTmp2);
-    mat4Mul(mAssembly, mTmp3, mTmp4);
-    mat4Mul(mTmp1, mWorld, mAssembly);
-    mat4Mul(mMvp, mProj, mTmp1);
-
-    gl.useProgram(gpu.trailProg);
-    gl.uniformMatrix4fv(tLoc.uMvp, false, mMvp);
-    gl.uniform1f(tLoc.uEmberAngle, beaconAngle);
-    gl.uniform1f(tLoc.uRadius, beaconR);
-    gl.uniform4f(tLoc.uColor, deepAccentR, deepAccentG, deepAccentB, lerp(0.34, 0.22, lightMix) * themeAlphaGain * glowBoost);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gpu.trailBuf);
-    gl.enableVertexAttribArray(tLoc.aTrail);
-    gl.vertexAttribPointer(tLoc.aTrail, 2, gl.FLOAT, false, 8, 0);
-    gl.drawArrays(gl.LINES, 0, TRAIL_SEGS * 2);
-    if (tLoc.aTrail >= 0) gl.disableVertexAttribArray(tLoc.aTrail);
-
-    gl.useProgram(gpu.beaconProg);
-    gl.uniformMatrix4fv(bLoc.uMvp, false, mMvp);
-    gl.uniform1f(bLoc.uEmberAngle, beaconAngle);
-    gl.uniform1f(bLoc.uRadius, beaconR);
-    gl.uniform1f(bLoc.uPointSize, 9.5);
-    gl.uniform1f(bLoc.uDpr, dpr);
-    gl.uniform1f(bLoc.uHalo, 0.5);
-    gl.uniform4f(bLoc.uColor, deepAccentR, deepAccentG, deepAccentB, lerp(0.34, 0.22, lightMix) * themeAlphaGain * glowBoost);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gpu.beaconPtBuf);
-    gl.enableVertexAttribArray(bLoc.aBeacon);
-    gl.vertexAttribPointer(bLoc.aBeacon, 2, gl.FLOAT, false, 8, 0);
-    gl.drawArrays(gl.POINTS, 0, 1);
-    if (bLoc.aBeacon >= 0) gl.disableVertexAttribArray(bLoc.aBeacon);
-
-    gl.useProgram(gpu.pointProg);
-    mat4Trans(mTmp1, 0, 0, -0.18 * sp);
-    mat4RotZ(mTmp2, t * 0.045);
-    mat4Mul(mAssembly, mTmp1, mTmp2);
-    mat4Mul(mTmp1, mWorld, mAssembly);
-    mat4Mul(mMvp, mProj, mTmp1);
-    gl.uniformMatrix4fv(pLoc.uMvp, false, mMvp);
-    gl.uniform1f(pLoc.uPointSize, 4.8);
-    gl.uniform1f(pLoc.uDpr, dpr);
-    gl.uniform1f(pLoc.uHalo, 0.35);
-    gl.uniform4f(pLoc.uColor, accentR, accentG, accentB, lerp(0.32, 0.21, lightMix) * themeAlphaGain);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gpu.anchorNodesBuf);
-    gl.enableVertexAttribArray(pLoc.aPosAlpha);
-    gl.vertexAttribPointer(pLoc.aPosAlpha, 4, gl.FLOAT, false, 16, 0);
-    gl.drawArrays(gl.POINTS, 0, 8);
-    if (pLoc.aPosAlpha >= 0) gl.disableVertexAttribArray(pLoc.aPosAlpha);
+    applyThemeMaterials(lightMix);
+    renderer.render(scene, camera);
 
     if (!REDUCE && !isPaused) {
       rafId = requestAnimationFrame(renderFrame);
@@ -9864,7 +9933,8 @@ function initFuturisticBackdrop() {
 
   resize();
   canvas.classList.add('is-ready');
-  scheduleRender();
+  renderFrame(performance.now());
+  if (!REDUCE && !isPaused) scheduleRender();
 
   addEventListener('resize', () => { resize(); scheduleRender(); }, { passive: true });
   addEventListener('pointermove', (e) => {
@@ -9895,29 +9965,27 @@ function initFuturisticBackdrop() {
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
     contextLost = true;
-    gpu = null;
     if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
   });
   canvas.addEventListener('webglcontextrestored', () => {
     contextLost = false;
     lastTs = 0;
-    if (initGpuResources()) {
-      resize();
-      scheduleRender();
-    }
+    resize();
+    scheduleRender();
   });
 
   return {
     ready: true,
-    renderer: gl instanceof WebGL2RenderingContext ? 'webgl2' : 'webgl1',
+    renderer: isWebGL2 ? 'webgl2' : 'webgl1',
     getState: () => ({
+      engine: 'three-r' + (THREE.REVISION || '188'),
       chapterProgress: Number(scrollProgSmooth.toFixed(3)),
       themeMix: Number(lightMix.toFixed(3)),
       reducedMotion: REDUCE,
       paused: isPaused,
       modalDimmed: Boolean(modalTarget),
       moteCount: MOTE_COUNT,
-      mesh: ribbonIsNarrow ? 'ribbon-48x10' : 'ribbon-64x10'
+      mesh: isMobileInit ? 'torus-knot-112x18' : 'torus-knot-160x26',
     }),
     pulse: (opts = {}) => {
       if (REDUCE) return;
@@ -9941,7 +10009,7 @@ function initFuturisticBackdrop() {
         scheduleRender();
       }
     },
-    refresh: scheduleRender
+    refresh: scheduleRender,
   };
 }
 
@@ -10677,7 +10745,7 @@ function initPortraitInteractive() {
   let isTouchActive = false;
   let cardW = pCard.offsetWidth || 420;
   let cardH = pCard.offsetHeight || 620;
-  const ORIGIN_Y_FRAC = 0.36;
+  const ORIGIN_Y_FRAC = 0.04;
   const MAX_UPWARD_LIFT_PX = 12;
   const DEG2RAD = Math.PI / 180;
 
@@ -10803,8 +10871,8 @@ function initPortraitInteractive() {
       currentRotY += velY * h;
       currentRotZ += velZ * h;
 
-      const driftTargetX = windEnergy * (7.5 * w1 + 4.5 * windDirX * w3) + (isHovered ? targetRotY * 0.45 : 0);
-      const driftTargetY = windEnergy * (4.6 * w3 - 2.2 * w2 + 3.2) + (isHovered ? Math.max(-3.0, -targetRotX * 0.16) : 0);
+      const driftTargetX = windEnergy * (7.2 * w1 + 4.2 * windDirX * w3) + (isHovered ? targetRotY * 0.45 : 0);
+      const driftTargetY = windEnergy * (0.28 * w3) + (isHovered ? Math.max(-0.4, -targetRotX * 0.04) : 0);
       const posFollow = 1 - Math.exp(-14 * h);
       posX += (driftTargetX - posX) * posFollow;
       posY += (driftTargetY - posY) * posFollow;
