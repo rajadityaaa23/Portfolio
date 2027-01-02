@@ -1,7 +1,52 @@
 {
-  "generatedAt": "2026-12-08T22:13:48.032Z",
-  "syncMode": "baseline-snapshot",
-  "topicFilter": "portfolio",
+  "generatedAt": "2027-01-02T05:22:11.781Z",
+  "syncMode": "pinned-snapshot",
+  "filterMode": "pinned",
+  "pinnedOnly": true,
   "ok": true,
-  "projects": []
+  "projects": [
+    {
+      "repoName": "PadFlow",
+      "fullName": "rajadityaaa23/PadFlow",
+      "title": "PadFlow",
+      "description": "100% local, zero-telemetry macOS menu bar utility that turns trackpad edges into brightness, volume, media, and quick-action controls.",
+      "htmlUrl": "https://github.com/rajadityaaa23/PadFlow",
+      "homepageUrl": "",
+      "language": "Swift",
+      "topics": [
+        "apple-silicon",
+        "macos",
+        "macos-utility",
+        "menubar",
+        "swift",
+        "swiftui",
+        "trackpad"
+      ],
+      "stars": 2,
+      "pushedAt": "2026-12-30T13:02:48Z"
+    },
+    {
+      "repoName": "sonic-app",
+      "fullName": "rajadityaaa23/sonic-app",
+      "title": "Sonic App",
+      "description": "Time-synced word-by-word lyrics on your macOS desktop & lock screen, plus a lightweight Windows overlay.",
+      "htmlUrl": "https://github.com/rajadityaaa23/sonic-app",
+      "homepageUrl": "",
+      "language": "Swift",
+      "topics": [
+        "apple-music",
+        "desktop-overlay",
+        "lock-screen",
+        "lyrics",
+        "macos",
+        "open-source",
+        "rust",
+        "spotify",
+        "swift",
+        "windows"
+      ],
+      "stars": 1,
+      "pushedAt": "2026-12-25T21:29:52Z"
+    }
+  ]
 }

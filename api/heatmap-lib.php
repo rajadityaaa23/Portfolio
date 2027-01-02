@@ -1575,7 +1575,6 @@ function hm_read_mysql_projects($pdo, $cfg) {
   if (!$pdo) {
     return null;
   }
-  $topic = isset($cfg['github_project_topic']) ? strtolower((string) $cfg['github_project_topic']) : 'portfolio';
   $projects = array();
   try {
     $rows = $pdo->query('SELECT * FROM portfolio_projects WHERE is_visible = 1 ORDER BY pushed_at DESC, first_seen_at DESC')->fetchAll();
@@ -1599,7 +1598,8 @@ function hm_read_mysql_projects($pdo, $cfg) {
     return array(
       'generatedAt' => gmdate('c'),
       'syncMode' => 'mysql+cron',
-      'topicFilter' => $topic,
+      'filterMode' => 'pinned',
+      'pinnedOnly' => true,
       'ok' => true,
       'projects' => $projects,
     );
@@ -1608,12 +1608,295 @@ function hm_read_mysql_projects($pdo, $cfg) {
   }
 }
 
+function hm_parse_compact_count($raw) {
+  $text = strtolower(trim(str_replace(',', '', (string) $raw)));
+  if ($text === '') {
+    return 0;
+  }
+  if (preg_match('/^([0-9]+(?:\.[0-9]+)?)\s*([km])?$/', $text, $m)) {
+    $val = (float) $m[1];
+    $suffix = isset($m[2]) ? $m[2] : '';
+    if ($suffix === 'k') {
+      $val *= 1000;
+    } elseif ($suffix === 'm') {
+      $val *= 1000000;
+    }
+    return (int) round($val);
+  }
+  return 0;
+}
+
+function hm_parse_github_pinned_html($html, $handle) {
+  $html = (string) $html;
+  $handleLower = strtolower(trim((string) $handle));
+  if ($html === '' || $handleLower === '') {
+    return array('ok' => false, 'items' => array());
+  }
+
+  $section = $html;
+  $sectionFound = false;
+  if (preg_match('/<ol\b[^>]*\bjs-pinned-items-reorder-list\b[^>]*>(.*?)<\/ol>/is', $html, $olMatch)) {
+    $section = $olMatch[1];
+    $sectionFound = true;
+  } elseif (strpos($html, 'pinned-item-list-item') !== false) {
+    $sectionFound = true;
+  } elseif (strpos($html, 'vcard-names') !== false || strpos($html, 'data-tab-item="overview"') !== false) {
+    // Valid GitHub profile HTML rendered with zero pinned repos
+    return array('ok' => true, 'items' => array());
+  }
+
+  if (!$sectionFound) {
+    return array('ok' => false, 'items' => array());
+  }
+
+  $items = array();
+  $seen = array();
+  if (preg_match_all('/<li\b[^>]*\bpinned-item-list-item\b[^>]*>(.*?)<\/li>/is', $section, $liMatches)) {
+    foreach ($liMatches[1] as $block) {
+      $owner = '';
+      $repo = '';
+      if (preg_match_all('/<a\b([^>]*)href="\/([^"\/?#]+)\/([^"\/?#]+)"([^>]*)>(.*?)<\/a>/is', $block, $aMatches, PREG_SET_ORDER)) {
+        foreach ($aMatches as $am) {
+          $attrs = $am[1] . ' ' . $am[4];
+          $inner = $am[5];
+          if (strpos($inner, 'class="repo"') !== false || strpos($inner, "class='repo'") !== false || strpos($attrs, 'PINNED_REPO') !== false) {
+            $owner = rawurldecode($am[2]);
+            $repo = rawurldecode($am[3]);
+            break;
+          }
+        }
+      }
+      if ($owner === '' || $repo === '' || strtolower($owner) !== $handleLower) {
+        continue;
+      }
+      if (!preg_match('/^[A-Za-z0-9._-]+$/', $repo)) {
+        continue;
+      }
+      $repoKey = strtolower($repo);
+      if (isset($seen[$repoKey])) {
+        continue;
+      }
+      $seen[$repoKey] = true;
+
+      $desc = '';
+      if (preg_match('/<p\b[^>]*\bpinned-item-desc\b[^>]*>(.*?)<\/p>/is', $block, $dm)) {
+        $descRaw = html_entity_decode(strip_tags($dm[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $desc = trim(preg_replace('/\s+/', ' ', $descRaw));
+      }
+      $lang = '';
+      if (preg_match('/<span\b[^>]*itemprop="programmingLanguage"[^>]*>(.*?)<\/span>/is', $block, $lm)) {
+        $lang = trim(html_entity_decode(strip_tags($lm[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+      }
+      $stars = 0;
+      if (preg_match('/<a\b[^>]*href="\/[^"]+\/stargazers"[^>]*>(.*?)<\/a>/is', $block, $sm)) {
+        $starsText = html_entity_decode(strip_tags($sm[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $stars = hm_parse_compact_count($starsText);
+      }
+
+      $items[] = array(
+        'repoName' => $repo,
+        'description' => $desc,
+        'language' => $lang,
+        'stars' => $stars,
+      );
+      if (count($items) >= 6) {
+        break;
+      }
+    }
+  }
+
+  return array('ok' => true, 'items' => $items);
+}
+
+function hm_fetch_github_pinned_projects($handle, $token = '') {
+  $handle = trim((string) $handle);
+  $token = trim((string) $token);
+  if ($handle === '') {
+    return array('ok' => false, 'source' => 'none', 'projects' => array());
+  }
+
+  // Primary: GitHub GraphQL pinnedItems (when token is configured)
+  if ($token !== '') {
+    $query = 'query($login: String!) {
+      user(login: $login) {
+        pinnedItems(first: 6, types: REPOSITORY) {
+          nodes {
+            ... on Repository {
+              name
+              nameWithOwner
+              description
+              url
+              homepageUrl
+              primaryLanguage { name }
+              stargazerCount
+              pushedAt
+              isPrivate
+              isArchived
+              repositoryTopics(first: 10) {
+                nodes { topic { name } }
+              }
+            }
+          }
+        }
+      }
+    }';
+    $gqlPayload = json_encode(array(
+      'query' => $query,
+      'variables' => array('login' => $handle),
+    ));
+    $res = hm_http_request('https://api.github.com/graphql', 'POST', array(
+      'Content-Type: application/json',
+      'Authorization: Bearer ' . $token,
+    ), $gqlPayload);
+
+    if ($res['ok']) {
+      $json = json_decode($res['body'], true);
+      $nodes = (is_array($json) && isset($json['data']['user']['pinnedItems']['nodes']) && is_array($json['data']['user']['pinnedItems']['nodes']))
+        ? $json['data']['user']['pinnedItems']['nodes']
+        : null;
+      if ($nodes !== null) {
+        $projects = array();
+        $seen = array();
+        foreach ($nodes as $node) {
+          if (!is_array($node) || empty($node['name'])) {
+            continue;
+          }
+          if (!empty($node['isPrivate']) || !empty($node['isArchived'])) {
+            continue;
+          }
+          $name = (string) $node['name'];
+          $key = strtolower($name);
+          if (isset($seen[$key])) {
+            continue;
+          }
+          $seen[$key] = true;
+
+          $topics = array();
+          if (isset($node['repositoryTopics']['nodes']) && is_array($node['repositoryTopics']['nodes'])) {
+            foreach ($node['repositoryTopics']['nodes'] as $tNode) {
+              if (isset($tNode['topic']['name']) && $tNode['topic']['name'] !== '') {
+                $topics[] = strtolower((string) $tNode['topic']['name']);
+              }
+            }
+          }
+          $lang = (isset($node['primaryLanguage']['name']) && $node['primaryLanguage']['name'] !== '')
+            ? (string) $node['primaryLanguage']['name']
+            : '';
+          $prettyTitle = ucwords(str_replace(array('-', '_'), ' ', $name));
+          $desc = !empty($node['description'])
+            ? (string) $node['description']
+            : ('Public GitHub repository written in ' . ($lang !== '' ? $lang : 'code') . '.');
+          $pushedIso = !empty($node['pushedAt']) ? (string) $node['pushedAt'] : gmdate('c');
+          $htmlUrl = !empty($node['url']) ? (string) $node['url'] : ('https://github.com/' . $handle . '/' . $name);
+          $homepageUrl = !empty($node['homepageUrl']) ? trim((string) $node['homepageUrl']) : '';
+
+          $projects[] = array(
+            'repoName' => $name,
+            'fullName' => !empty($node['nameWithOwner']) ? (string) $node['nameWithOwner'] : ($handle . '/' . $name),
+            'title' => $prettyTitle,
+            'description' => $desc,
+            'htmlUrl' => $htmlUrl,
+            'homepageUrl' => $homepageUrl,
+            'language' => $lang,
+            'topics' => $topics,
+            'stars' => isset($node['stargazerCount']) ? (int) $node['stargazerCount'] : 0,
+            'pushedAt' => $pushedIso,
+          );
+          if (count($projects) >= 6) {
+            break;
+          }
+        }
+        return array('ok' => true, 'source' => 'graphql-pinned', 'projects' => $projects);
+      }
+    }
+  }
+
+  // Tokenless fallback: scrape public profile HTML pinned repos, then enrich via GitHub REST API
+  $profileUrl = 'https://github.com/' . rawurlencode($handle);
+  $profileRes = hm_http_request($profileUrl, 'GET', array(
+    'Accept: text/html,application/xhtml+xml',
+  ));
+  if (!$profileRes['ok']) {
+    return array('ok' => false, 'source' => 'html-pinned', 'projects' => array());
+  }
+
+  $parsed = hm_parse_github_pinned_html($profileRes['body'], $handle);
+  if (empty($parsed['ok'])) {
+    return array('ok' => false, 'source' => 'html-pinned', 'projects' => array());
+  }
+
+  $restHeaders = array('Accept: application/vnd.github+json');
+  if ($token !== '') {
+    $restHeaders[] = 'Authorization: Bearer ' . $token;
+  }
+
+  $projects = array();
+  foreach ($parsed['items'] as $item) {
+    $slug = $item['repoName'];
+    $repoUrl = 'https://api.github.com/repos/' . rawurlencode($handle) . '/' . rawurlencode($slug);
+    $repoRes = hm_http_request($repoUrl, 'GET', $restHeaders);
+
+    if ($repoRes['ok']) {
+      $r = json_decode($repoRes['body'], true);
+      if (is_array($r)) {
+        if (!empty($r['private']) || !empty($r['archived'])) {
+          continue;
+        }
+        $name = !empty($r['name']) ? (string) $r['name'] : $slug;
+        $lang = !empty($r['language']) ? (string) $r['language'] : $item['language'];
+        $topics = (isset($r['topics']) && is_array($r['topics'])) ? array_map('strtolower', $r['topics']) : array();
+        $prettyTitle = ucwords(str_replace(array('-', '_'), ' ', $name));
+        $desc = !empty($r['description'])
+          ? (string) $r['description']
+          : ($item['description'] !== '' ? $item['description'] : ('Public GitHub repository written in ' . ($lang !== '' ? $lang : 'code') . '.'));
+        $pushedIso = !empty($r['pushed_at']) ? (string) $r['pushed_at'] : gmdate('c');
+
+        $projects[] = array(
+          'repoName' => $name,
+          'fullName' => !empty($r['full_name']) ? (string) $r['full_name'] : ($handle . '/' . $name),
+          'title' => $prettyTitle,
+          'description' => $desc,
+          'htmlUrl' => !empty($r['html_url']) ? (string) $r['html_url'] : ('https://github.com/' . $handle . '/' . $name),
+          'homepageUrl' => !empty($r['homepage']) ? trim((string) $r['homepage']) : '',
+          'language' => $lang,
+          'topics' => $topics,
+          'stars' => isset($r['stargazers_count']) ? (int) $r['stargazers_count'] : (int) $item['stars'],
+          'pushedAt' => $pushedIso,
+        );
+        continue;
+      }
+    }
+
+    // If REST returned 404, repository is deleted or no longer public
+    if (isset($repoRes['status']) && (int) $repoRes['status'] === 404) {
+      continue;
+    }
+
+    // Graceful minimal metadata from HTML when REST rate-limits or errors
+    $lang = $item['language'];
+    $prettyTitle = ucwords(str_replace(array('-', '_'), ' ', $slug));
+    $desc = $item['description'] !== ''
+      ? $item['description']
+      : ('Public GitHub repository written in ' . ($lang !== '' ? $lang : 'code') . '.');
+    $projects[] = array(
+      'repoName' => $slug,
+      'fullName' => $handle . '/' . $slug,
+      'title' => $prettyTitle,
+      'description' => $desc,
+      'htmlUrl' => 'https://github.com/' . $handle . '/' . $slug,
+      'homepageUrl' => '',
+      'language' => $lang,
+      'topics' => array(),
+      'stars' => (int) $item['stars'],
+      'pushedAt' => gmdate('c'),
+    );
+  }
+
+  return array('ok' => true, 'source' => 'html-pinned', 'projects' => $projects);
+}
+
 function hm_sync_github_projects($cfg, $pdo = null, $forcedProjects = null) {
   $handle = isset($cfg['handles']['github']) ? $cfg['handles']['github'] : 'rajadityaaa23';
-  $topic = isset($cfg['github_project_topic']) ? strtolower((string) $cfg['github_project_topic']) : 'portfolio';
-  $excludes = isset($cfg['curated_repo_excludes']) && is_array($cfg['curated_repo_excludes'])
-    ? array_map('strtolower', $cfg['curated_repo_excludes'])
-    : array();
 
   $fetchedList = null;
   $syncOk = false;
@@ -1622,46 +1905,11 @@ function hm_sync_github_projects($cfg, $pdo = null, $forcedProjects = null) {
     $fetchedList = $forcedProjects;
     $syncOk = true;
   } else {
-    $url = 'https://api.github.com/users/' . rawurlencode($handle) . '/repos?sort=updated&per_page=100';
-    $headers = array('Accept: application/vnd.github+json');
-    if (!empty($cfg['github_token'])) {
-      $headers[] = 'Authorization: Bearer ' . trim($cfg['github_token']);
-    }
-    $res = hm_http_request($url, 'GET', $headers);
-    if ($res['ok']) {
-      $repos = json_decode($res['body'], true);
-      if (is_array($repos)) {
-        $syncOk = true;
-        $fetchedList = array();
-        foreach ($repos as $r) {
-          if (!is_array($r) || !empty($r['private']) || !empty($r['archived'])) {
-            continue;
-          }
-          $name = isset($r['name']) ? (string) $r['name'] : '';
-          if ($name === '' || in_array(strtolower($name), $excludes, true)) {
-            continue;
-          }
-          $topics = isset($r['topics']) && is_array($r['topics']) ? array_map('strtolower', $r['topics']) : array();
-          if ($topic !== '' && !in_array($topic, $topics, true)) {
-            continue;
-          }
-          $prettyTitle = ucwords(str_replace(array('-', '_'), ' ', $name));
-          $desc = !empty($r['description']) ? (string) $r['description'] : ('Public GitHub repository written in ' . (!empty($r['language']) ? $r['language'] : 'code') . '.');
-          $pushedIso = isset($r['pushed_at']) ? (string) $r['pushed_at'] : gmdate('c');
-          $fetchedList[] = array(
-            'repoName' => $name,
-            'fullName' => isset($r['full_name']) ? (string) $r['full_name'] : ($handle . '/' . $name),
-            'title' => $prettyTitle,
-            'description' => $desc,
-            'htmlUrl' => isset($r['html_url']) ? (string) $r['html_url'] : ('https://github.com/' . $handle . '/' . $name),
-            'homepageUrl' => !empty($r['homepage']) ? trim((string) $r['homepage']) : '',
-            'language' => !empty($r['language']) ? (string) $r['language'] : '',
-            'topics' => $topics,
-            'stars' => isset($r['stargazers_count']) ? (int) $r['stargazers_count'] : 0,
-            'pushedAt' => $pushedIso,
-          );
-        }
-      }
+    $token = isset($cfg['github_token']) ? (string) $cfg['github_token'] : '';
+    $res = hm_fetch_github_pinned_projects($handle, $token);
+    if (!empty($res['ok']) && isset($res['projects']) && is_array($res['projects'])) {
+      $fetchedList = $res['projects'];
+      $syncOk = true;
     }
   }
 
@@ -1669,7 +1917,7 @@ function hm_sync_github_projects($cfg, $pdo = null, $forcedProjects = null) {
   $existingHealthy = null;
   if ($cacheFile && is_file($cacheFile) && is_readable($cacheFile)) {
     $dec = json_decode((string) file_get_contents($cacheFile), true);
-    if (is_array($dec) && !empty($dec['ok']) && isset($dec['projects']) && is_array($dec['projects'])) {
+    if (is_array($dec) && !empty($dec['ok']) && !empty($dec['pinnedOnly']) && isset($dec['projects']) && is_array($dec['projects'])) {
       $existingHealthy = $dec;
     }
   }
@@ -1696,17 +1944,20 @@ function hm_sync_github_projects($cfg, $pdo = null, $forcedProjects = null) {
              is_visible = 1'
         );
         foreach ($fetchedList as $p) {
+          if (!is_array($p) || empty($p['repoName'])) {
+            continue;
+          }
           $seen[] = $p['repoName'];
           $pushedSql = !empty($p['pushedAt']) ? gmdate('Y-m-d H:i:s', strtotime($p['pushedAt'])) : gmdate('Y-m-d H:i:s');
           $ins->execute(array(
             ':rn' => $p['repoName'],
-            ':fn' => $p['fullName'],
-            ':t' => $p['title'],
-            ':d' => $p['description'],
-            ':hu' => $p['htmlUrl'],
+            ':fn' => isset($p['fullName']) ? $p['fullName'] : ($handle . '/' . $p['repoName']),
+            ':t' => isset($p['title']) ? $p['title'] : ucwords(str_replace(array('-', '_'), ' ', $p['repoName'])),
+            ':d' => isset($p['description']) ? $p['description'] : '',
+            ':hu' => isset($p['htmlUrl']) ? $p['htmlUrl'] : ('https://github.com/' . $handle . '/' . $p['repoName']),
             ':hp' => !empty($p['homepageUrl']) ? $p['homepageUrl'] : null,
             ':lang' => !empty($p['language']) ? $p['language'] : null,
-            ':tp' => json_encode(isset($p['topics']) ? $p['topics'] : array()),
+            ':tp' => json_encode(isset($p['topics']) && is_array($p['topics']) ? $p['topics'] : array()),
             ':st' => isset($p['stars']) ? (int) $p['stars'] : 0,
             ':pa' => $pushedSql,
           ));
@@ -1730,11 +1981,11 @@ function hm_sync_github_projects($cfg, $pdo = null, $forcedProjects = null) {
       return $existingHealthy;
     }
 
-    $dbPayload = hm_read_mysql_projects($pdo, $cfg);
-    if ($dbPayload !== null) {
-      $projects = $dbPayload['projects'];
+    if ($syncOk && is_array($fetchedList)) {
+      $projects = $fetchedList;
     } else {
-      $projects = ($syncOk && is_array($fetchedList)) ? $fetchedList : array();
+      $dbPayload = hm_read_mysql_projects($pdo, $cfg);
+      $projects = ($dbPayload !== null) ? $dbPayload['projects'] : array();
     }
     $mode = 'mysql+cron';
   } else {
@@ -1749,7 +2000,8 @@ function hm_sync_github_projects($cfg, $pdo = null, $forcedProjects = null) {
   $payload = array(
     'generatedAt' => gmdate('c'),
     'syncMode' => $mode,
-    'topicFilter' => $topic,
+    'filterMode' => 'pinned',
+    'pinnedOnly' => true,
     'ok' => $syncOk,
     'projects' => $projects,
   );

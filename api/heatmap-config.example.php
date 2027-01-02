@@ -43,18 +43,10 @@ return array(
   // Leave empty '' to track public GitHub contributions without any token.
   'github_token' => '',
 
-  // GitHub project auto-sync filter (only repos tagged with this topic appear alongside curated tracks)
-  'github_project_topic' => 'portfolio',
-  'curated_repo_excludes' => array(
-    'galaxy-green',
-    'aiccm',
-    'india-weather-app',
-    'hospital-pharmacy-stock-system',
-    'atm-program',
-    'area-calculator',
-    'portfolio',
-    'rajadityaaa23',
-  ),
+  // GitHub project auto-sync now fetches ONLY pinned repositories from the GitHub profile
+  // (up to 6 via GraphQL with github_token, or tokenless profile HTML + REST enrichment fallback).
+  // Frontend deduplicates pinned repos against static cards by normalized htmlUrl.
+  'curated_repo_excludes' => array(),
 
   // Optional secret for protected remote cron trigger or signed fallback ingest (POST /api/heatmap.php)
   'sync_secret' => '',
