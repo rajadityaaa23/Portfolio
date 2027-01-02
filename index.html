@@ -2170,6 +2170,7 @@ html[data-theme="light"] .project-card--pinned{
 }
 .hm-scroll{
   width:100%; overflow-x:auto; overflow-y:hidden; padding-bottom:8px;
+  overscroll-behavior-x:contain; overscroll-behavior-y:auto;
   -webkit-overflow-scrolling:touch; touch-action:pan-x pan-y;
   scrollbar-width:thin; scrollbar-color:var(--line) transparent;
 }
@@ -4106,7 +4107,7 @@ html[data-theme="light"] .ar-intro-role{
     </svg>
     <span class="brand-tx"><b>ADITYA RAJ</b><i>SOFTWARE & AI/ML ENGINEER</i></span>
   </a>
-  <nav class="nav-links" id="navlinks" data-lenis-prevent>
+  <nav class="nav-links" id="navlinks">
     <a class="nav-link" href="#top"><span>Home</span></a>
     <a class="nav-link" href="#activity"><span>Heat Map</span></a>
     <a class="nav-link" href="#pathways"><span>Skills</span></a>
@@ -4305,7 +4306,7 @@ html[data-theme="light"] .ar-intro-role{
         </div>
       </div>
 
-      <div class="hm-scroll" data-lenis-prevent>
+      <div class="hm-scroll">
         <div class="hm-board">
           <div class="hm-months-row" aria-hidden="true">
             <span></span>
@@ -7384,37 +7385,80 @@ function initScrollStage() {
   let portraitSmooth = 0;
   let rafId = 0;
   let lastTs = 0;
+  let cachedHeroTop = 0;
+  let cachedHeroH = 1;
+  let cachedPortTop = 0;
+  let cachedPortH = 460;
+  let cachedActTop = 0;
+  let cachedActH = 1;
+  let cachedScrollH = 1;
 
-  const computeHeroTarget = () => {
+  const layoutTopOf = (el) => {
+    let top = 0;
+    let cur = el;
+    while (cur) {
+      top += cur.offsetTop || 0;
+      cur = cur.offsetParent;
+    }
+    return top;
+  };
+  const cacheStageMetrics = () => {
+    cachedScrollH = document.documentElement.scrollHeight;
+    if (hero) {
+      cachedHeroTop = layoutTopOf(hero);
+      cachedHeroH = Math.max(1, hero.offsetHeight);
+    }
+    if (portraitWrap) {
+      cachedPortTop = cachedHeroTop + portraitWrap.offsetTop;
+      cachedPortH = portraitWrap.offsetHeight || 460;
+    }
+    if (heroActivity) {
+      cachedActTop = layoutTopOf(heroActivity);
+      cachedActH = Math.max(1, heroActivity.offsetHeight);
+    }
+    stageEntries.forEach(entry => {
+      entry.top = layoutTopOf(entry.sec);
+      entry.height = entry.sec.offsetHeight;
+    });
+  };
+  cacheStageMetrics();
+  if (typeof ResizeObserver !== 'undefined') {
+    const stageRo = new ResizeObserver(() => {
+      cacheStageMetrics();
+    });
+    stageRo.observe(document.documentElement);
+  }
+
+  const computeHeroTarget = (y) => {
     if (!hero) return 0;
     const vh = Math.max(1, vpH());
-    const y = window.scrollY || window.pageYOffset || 0;
-    const exitSpan = vpW() <= 960 ? Math.max(vh * 0.72, hero.offsetHeight * 0.72) : (vh * 0.68);
+    const exitSpan = vpW() <= 960 ? Math.max(vh * 0.72, cachedHeroH * 0.72) : (vh * 0.68);
     return clamp(y / Math.max(1, exitSpan), 0, 1);
   };
 
-  const computePortraitTarget = (heroTarget) => {
+  const computePortraitTarget = (heroTarget, y) => {
     if (!hero || !portraitWrap) return heroTarget;
     if (vpW() > 960) return heroTarget;
     const vh = Math.max(1, vpH());
-    const portraitLayoutTop = hero.getBoundingClientRect().top + portraitWrap.offsetTop;
-    const portH = portraitWrap.offsetHeight || 460;
-    const exitStartTop = -Math.round(portH * 0.24);
+    const portraitLayoutTop = cachedPortTop - y;
+    const exitStartTop = -Math.round(cachedPortH * 0.24);
     const exitRange = Math.max(180, vh * 0.38);
     return clamp((exitStartTop - portraitLayoutTop) / exitRange, 0, 1);
   };
 
   const applyFrame = (immediate, dt) => {
     const y = window.scrollY || window.pageYOffset || 0;
+    if (Math.abs(maxScroll + vpH() - cachedScrollH) > 4) cacheStageMetrics();
+    const lockstep = immediate || Boolean(LENIS_CTRL?.isSmoothScrolling?.());
     if (progressBar) {
       const pct = clamp(y / Math.max(1, maxScroll), 0, 1);
       progressBar.style.transform = `scaleX(${pct.toFixed(4)})`;
     }
 
-    const heroTarget = computeHeroTarget();
-    const portraitTarget = computePortraitTarget(heroTarget);
-    heroSmooth = immediate ? heroTarget : damp(heroSmooth, heroTarget, 15, dt);
-    portraitSmooth = immediate ? portraitTarget : damp(portraitSmooth, portraitTarget, 15, dt);
+    const heroTarget = computeHeroTarget(y);
+    const portraitTarget = computePortraitTarget(heroTarget, y);
+    heroSmooth = lockstep ? heroTarget : damp(heroSmooth, heroTarget, 16, dt);
+    portraitSmooth = lockstep ? portraitTarget : damp(portraitSmooth, portraitTarget, 16, dt);
     if (Math.abs(heroSmooth - heroTarget) < 0.001) heroSmooth = heroTarget;
     if (Math.abs(portraitSmooth - portraitTarget) < 0.001) portraitSmooth = portraitTarget;
 
@@ -7460,9 +7504,10 @@ function initScrollStage() {
 
     const vh = Math.max(1, vpH());
     if (heroActivity) {
-      const ar = heroActivity.getBoundingClientRect();
-      const aEnter = clamp((vh * 1.04 - ar.top) / (vh * 0.42), 0, 1);
-      const aExit = clamp((vh * 0.34 - ar.bottom) / (vh * 0.48), 0, 1);
+      const aTop = cachedActTop - y;
+      const aBottom = aTop + cachedActH;
+      const aEnter = clamp((vh * 1.04 - aTop) / (vh * 0.42), 0, 1);
+      const aExit = clamp((vh * 0.34 - aBottom) / (vh * 0.48), 0, 1);
       const aeIn = smooth(0, 1, aEnter);
       const aeOut = smooth(0, 1, aExit);
       if (aeIn >= 0.999 && aeOut <= 0.001) {
@@ -7487,11 +7532,12 @@ function initScrollStage() {
     let needsMore = Math.abs(heroSmooth - heroTarget) >= 0.001 || Math.abs(portraitSmooth - portraitTarget) >= 0.001;
 
     stageEntries.forEach(entry => {
-      const { sec, stage, isFoot, parallaxNodes } = entry;
+      const { stage, isFoot, parallaxNodes } = entry;
       if (stage.classList.contains('is-modal-receded')) return;
-      const r = sec.getBoundingClientRect();
-      const enterT = clamp((vh * (isFoot ? 1.04 : 1.02) - r.top) / (vh * (isFoot ? 0.44 : 0.56)), 0, 1);
-      const exitT = isFoot ? 0 : clamp((vh * 0.48 - r.bottom) / (vh * 0.56), 0, 1);
+      const rTop = entry.top - y;
+      const rBottom = rTop + entry.height;
+      const enterT = clamp((vh * (isFoot ? 1.04 : 1.02) - rTop) / (vh * (isFoot ? 0.44 : 0.56)), 0, 1);
+      const exitT = isFoot ? 0 : clamp((vh * 0.48 - rBottom) / (vh * 0.56), 0, 1);
       const eIn = smooth(0, 1, enterT);
       const eOut = smooth(0, 1, exitT);
 
@@ -7512,18 +7558,18 @@ function initScrollStage() {
         targetRx = lerp(0, isNarrow ? -2.6 : -5.0, eOut);
       }
 
-      if (immediate) {
+      if (lockstep) {
         entry.curScale = targetScale;
         entry.curOp = targetOp;
         entry.curY = targetY;
         entry.curZ = targetZ;
         entry.curRx = targetRx;
       } else {
-        entry.curScale = damp(entry.curScale, targetScale, 14, dt);
+        entry.curScale = damp(entry.curScale, targetScale, 16, dt);
         entry.curOp = 1.0;
-        entry.curY = damp(entry.curY, targetY, 14, dt);
-        entry.curZ = damp(entry.curZ, targetZ, 14, dt);
-        entry.curRx = damp(entry.curRx, targetRx, 14, dt);
+        entry.curY = damp(entry.curY, targetY, 16, dt);
+        entry.curZ = damp(entry.curZ, targetZ, 16, dt);
+        entry.curRx = damp(entry.curRx, targetRx, 16, dt);
       }
 
       const settledCenter = targetScale === 1.0 &&
@@ -7546,12 +7592,12 @@ function initScrollStage() {
         }
       }
 
-      const rel = clamp((vh * 0.5 - (r.top + r.height * 0.5)) / Math.max(1, vh), -1, 1);
+      const rel = clamp((vh * 0.5 - (rTop + entry.height * 0.5)) / Math.max(1, vh), -1, 1);
       const pxScale = isNarrow ? 0.45 : 1.0;
       parallaxNodes.forEach(px => {
         if (px.needsDone && !px.el.classList.contains('rv-done')) return;
         const tPy = rel * px.amp * pxScale;
-        px.curPy = immediate ? tPy : damp(px.curPy, tPy, 12, dt);
+        px.curPy = lockstep ? tPy : damp(px.curPy, tPy, 14, dt);
         if (Math.abs(px.curPy - tPy) >= 0.15) needsMore = true;
         if (Math.abs(px.curPy) < 0.12) {
           px.curPy = 0;
@@ -7589,10 +7635,10 @@ function initScrollStage() {
   };
 
   addEventListener('scroll', () => schedule(false), { passive: true });
-  addEventListener('resize', () => schedule(true), { passive: true });
+  addEventListener('resize', () => { cacheStageMetrics(); schedule(true); }, { passive: true });
   schedule(true);
 
-  return { sync: (imm = false) => schedule(imm) };
+  return { sync: (imm = false) => schedule(imm), recache: () => { cacheStageMetrics(); schedule(true); } };
 }
 
 function initScrollParticles() {
@@ -7941,7 +7987,7 @@ function wireNav() {
   const activeNavFor = y => {
     if (!navTargets.length) return -1;
     if (y <= 12) return 0;
-    if (y + vpH() >= document.documentElement.scrollHeight - 24) return navTargets.length - 1;
+    if (y >= maxScroll - 24) return navTargets.length - 1;
     const probeY = y + getNavBottom() + Math.min(180, Math.round(vpH() * 0.24));
     let idx = 0;
     for (let i = 0; i < navTargets.length; i++) {
@@ -7950,6 +7996,10 @@ function wireNav() {
     return idx;
   };
   measureNavTargets();
+  if (typeof ResizeObserver !== 'undefined') {
+    const navRo = new ResizeObserver(() => { measureNavTargets(); });
+    navRo.observe(document.documentElement);
+  }
 
   const cancelNavPin = () => { navPinUntil = 0; };
   window.addEventListener('wheel', cancelNavPin, { passive: true });
@@ -7972,8 +8022,6 @@ function wireNav() {
   };
   const onScrollNav = () => {
     const y = window.scrollY || window.pageYOffset || 0;
-    const curScrollH = document.documentElement.scrollHeight;
-    if (Math.abs(curScrollH - lastMeasuredScrollH) > 4) measureNavTargets();
     const isStuck = y > 24;
     if (isStuck !== wasStuck) { wasStuck = isStuck; nav.classList.toggle('stuck', isStuck); }
     const shouldStayFull = REDUCE || nav.classList.contains('menu-open') || performance.now() < navPinUntil || y <= 80;
@@ -9609,6 +9657,7 @@ function initSmoothScroll() {
       lenis: null,
       stop: () => {},
       start: () => {},
+      isSmoothScrolling: () => false,
       getProgress: () => clamp((window.scrollY || window.pageYOffset || 0) / Math.max(1, maxScroll), 0, 1),
     };
   }
@@ -9616,25 +9665,64 @@ function initSmoothScroll() {
   let scrollProgress = 0;
   try {
     lenis = new window.Lenis({
-      duration: 1.12,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.095,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.25,
+      gestureOrientation: 'vertical',
       smoothWheel: true,
       syncTouch: false,
-      touchMultiplier: 1.35,
       autoRaf: false,
+      virtualScroll: ({ deltaX, deltaY, event }) => {
+        if (!event || event.type !== 'wheel') return true;
+        const target = event.target;
+        const hmBox = target && target.closest ? target.closest('.hm-scroll') : null;
+        if (hmBox && hmBox.scrollWidth > hmBox.clientWidth + 1) {
+          if (event.shiftKey) {
+            const hDelta = Math.abs(deltaY) > Math.abs(deltaX) ? deltaY : deltaX;
+            if (hDelta !== 0) {
+              const maxLeft = Math.max(0, hmBox.scrollWidth - hmBox.clientWidth);
+              hmBox.scrollLeft = clamp(hmBox.scrollLeft + hDelta, 0, maxLeft);
+            }
+            if (event.cancelable) event.preventDefault();
+            return false;
+          }
+          if (Math.abs(deltaX) > Math.abs(deltaY)) return false;
+        }
+        return true;
+      },
     });
+    let syncingExternal = false;
+    window.addEventListener('scroll', () => {
+      if (!lenis || syncingExternal || lenis.isScrolling !== 'smooth') return;
+      const curY = window.scrollY || window.pageYOffset || 0;
+      const limit = Number.isFinite(lenis.limit) ? lenis.limit : maxScroll;
+      const expectedY = clamp(lenis.animatedScroll, 0, Math.max(0, limit));
+      if (Math.abs(curY - expectedY) > 6) {
+        syncingExternal = true;
+        try {
+          lenis.scrollTo(curY, { immediate: true, force: true });
+        } finally {
+          syncingExternal = false;
+        }
+        SCROLL_STAGE?.sync(true);
+      }
+    }, { passive: true });
     if (stApi) {
       lenis.on('scroll', () => {
         stApi.update();
+        if (lenis.isScrolling === 'smooth') SCROLL_STAGE?.sync(true);
       });
       stApi.create({
         start: 0,
         end: 'max',
-        scrub: 0.35,
+        scrub: true,
         onUpdate: (self) => { scrollProgress = self.progress; },
       });
     } else {
-      lenis.on('scroll', (ev) => { scrollProgress = clamp(ev.progress || 0, 0, 1); });
+      lenis.on('scroll', (ev) => {
+        scrollProgress = clamp(ev.progress || 0, 0, 1);
+        if (lenis.isScrolling === 'smooth') SCROLL_STAGE?.sync(true);
+      });
     }
     if (gsapApi?.ticker) {
       const tickLenis = (timeSec) => {
@@ -9655,6 +9743,7 @@ function initSmoothScroll() {
       lenis: null,
       stop: () => {},
       start: () => {},
+      isSmoothScrolling: () => false,
       getProgress: () => clamp((window.scrollY || window.pageYOffset || 0) / Math.max(1, maxScroll), 0, 1),
     };
   }
@@ -9662,6 +9751,7 @@ function initSmoothScroll() {
     lenis,
     stop: () => { try { lenis.stop(); } catch (e) {} },
     start: () => { try { lenis.start(); } catch (e) {} },
+    isSmoothScrolling: () => Boolean(lenis && lenis.isScrolling === 'smooth'),
     getProgress: () => (stApi ? scrollProgress : clamp((window.scrollY || window.pageYOffset || 0) / Math.max(1, maxScroll), 0, 1)),
   };
 }
