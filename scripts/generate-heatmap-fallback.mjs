@@ -123,34 +123,192 @@ export async function fetchGitHubContributions(handle, token = process.env.GH_CO
   return { ok: true, days, windowStart, windowEnd, source: 'public-contributions' };
 }
 
+function decodeHtmlEntities(str) {
+  return String(str || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+}
+
+function formatRepoTitle(name) {
+  return String(name || '')
+    .replace(/[-_]+/g, ' ')
+    .replace(/\b\w/g, c => c.toUpperCase());
+}
+
 export async function fetchGitHubPortfolioProjects(handle, token = process.env.GH_CONTRIB_TOKEN || '') {
-  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': UA };
-  if (token) headers.Authorization = `Bearer ${token.trim()}`;
-  const res = await fetch(`https://api.github.com/users/${encodeURIComponent(handle)}/repos?sort=updated&per_page=100`, { headers });
-  if (!res.ok) throw new Error(`GitHub repos HTTP ${res.status}`);
-  const repos = await res.json();
+  const cleanToken = String(token || '').trim();
+  const handleLower = String(handle || '').toLowerCase();
+
+  // Primary (when token is set): GitHub GraphQL pinnedItems (up to 6 repos, preserving order).
+  if (cleanToken) {
+    const query = `query($login:String!){
+      user(login:$login){
+        pinnedItems(first: 6, types: REPOSITORY){
+          nodes{
+            ... on Repository {
+              name
+              nameWithOwner
+              description
+              url
+              homepageUrl
+              primaryLanguage { name }
+              stargazerCount
+              pushedAt
+              isPrivate
+              isArchived
+              repositoryTopics(first: 10) {
+                nodes { topic { name } }
+              }
+            }
+          }
+        }
+      }
+    }`;
+    const gqlRes = await fetch('https://api.github.com/graphql', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${cleanToken}`,
+        'User-Agent': UA,
+      },
+      body: JSON.stringify({ query, variables: { login: handle } }),
+    }).catch(() => null);
+
+    if (gqlRes && gqlRes.ok) {
+      const json = await gqlRes.json().catch(() => null);
+      const nodes = json?.data?.user?.pinnedItems?.nodes;
+      if (Array.isArray(nodes)) {
+        const projects = [];
+        for (const node of nodes) {
+          if (!node || node.isPrivate || node.isArchived) continue;
+          const name = String(node.name || '').trim();
+          if (!name) continue;
+          const language = String(node.primaryLanguage?.name || '').trim();
+          const topics = Array.isArray(node.repositoryTopics?.nodes)
+            ? node.repositoryTopics.nodes
+                .map(t => String(t?.topic?.name || '').trim().toLowerCase())
+                .filter(Boolean)
+            : [];
+          projects.push({
+            repoName: name,
+            fullName: node.nameWithOwner || `${handle}/${name}`,
+            title: formatRepoTitle(name),
+            description:
+              (node.description || '').trim() ||
+              `Public GitHub repository built with ${language || 'modern web & systems tooling'}.`,
+            htmlUrl: node.url || `https://github.com/${handle}/${name}`,
+            homepageUrl: String(node.homepageUrl || '').trim(),
+            language,
+            topics,
+            stars: Number(node.stargazerCount) || 0,
+            pushedAt: node.pushedAt || new Date().toISOString(),
+          });
+          if (projects.length >= 6) break;
+        }
+        return projects;
+      }
+    }
+  }
+
+  // Tokenless fallback: scrape pinned repositories from the public GitHub profile HTML
+  // and enrich each via the REST API (falling back to parsed HTML fields on rate limit).
+  const profileRes = await fetch(`https://github.com/${encodeURIComponent(handle)}`, {
+    headers: { 'User-Agent': UA },
+  });
+  if (!profileRes.ok) throw new Error(`GitHub profile HTTP ${profileRes.status}`);
+  const html = await profileRes.text();
+
+  const seen = new Set();
+  const pinnedItems = [];
+  for (const m of html.matchAll(/<li[^>]*class="[^"]*pinned-item-list-item[^"]*"[^>]*>([\s\S]*?)<\/li>/g)) {
+    const block = m[1];
+    const hrefMatch = block.match(/href="\/([^"\/]+\/[^"\/?#]+)"/);
+    if (!hrefMatch) continue;
+    const slug = hrefMatch[1];
+    const [owner, repo] = slug.split('/');
+    if (!owner || !repo) continue;
+    if (owner.toLowerCase() !== handleLower) continue;
+    const key = repo.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const descMatch = block.match(/<p[^>]*class="[^"]*pinned-item-desc[^"]*"[^>]*>([\s\S]*?)<\/p>/);
+    const langMatch = block.match(/itemprop="programmingLanguage"[^>]*>([^<]+)<\/span>/);
+    const starsMatch = block.match(/href="\/[^"]+\/stargazers"[^>]*>[\s\S]*?(\d[\d,]*)\s*<\/a>/);
+    pinnedItems.push({
+      owner,
+      repo,
+      fallbackDescription: descMatch
+        ? decodeHtmlEntities(descMatch[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim())
+        : '',
+      fallbackLanguage: langMatch ? decodeHtmlEntities(langMatch[1].trim()) : '',
+      fallbackStars: starsMatch ? Number(starsMatch[1].replace(/,/g, '')) || 0 : 0,
+    });
+    if (pinnedItems.length >= 6) break;
+  }
+
   const projects = [];
-  for (const r of (Array.isArray(repos) ? repos : [])) {
-    if (!r || r.private || r.archived) continue;
-    const name = String(r.name || '');
-    if (!name || CURATED_REPO_EXCLUDES.has(name.toLowerCase())) continue;
-    const topics = Array.isArray(r.topics) ? r.topics.map(t => String(t).toLowerCase()) : [];
-    if (!topics.includes('portfolio')) continue;
+  for (const item of pinnedItems) {
+    const restRes = await fetch(
+      `https://api.github.com/repos/${encodeURIComponent(handle)}/${encodeURIComponent(item.repo)}`,
+      { headers: { Accept: 'application/vnd.github+json', 'User-Agent': UA } },
+    ).catch(() => null);
+
+    if (restRes && restRes.ok) {
+      const r = await restRes.json().catch(() => null);
+      if (r && !r.private && !r.archived) {
+        const name = String(r.name || item.repo).trim();
+        const language = String(r.language || item.fallbackLanguage || '').trim();
+        const topics = Array.isArray(r.topics)
+          ? r.topics.map(t => String(t).trim().toLowerCase()).filter(Boolean)
+          : [];
+        projects.push({
+          repoName: name,
+          fullName: r.full_name || `${handle}/${name}`,
+          title: formatRepoTitle(name),
+          description:
+            (r.description || '').trim() ||
+            item.fallbackDescription ||
+            `Public GitHub repository built with ${language || 'modern web & systems tooling'}.`,
+          htmlUrl: r.html_url || `https://github.com/${handle}/${name}`,
+          homepageUrl: String(r.homepage || '').trim(),
+          language,
+          topics,
+          stars: Number(r.stargazers_count) || item.fallbackStars || 0,
+          pushedAt: r.pushed_at || new Date().toISOString(),
+        });
+        continue;
+      }
+      if (r && (r.private || r.archived)) continue;
+    }
+
+    // Graceful fallback when REST enrichment fails or is rate-limited.
+    const language = item.fallbackLanguage || '';
     projects.push({
-      repoName: name,
-      fullName: r.full_name || `${handle}/${name}`,
-      title: name.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
-      description: r.description || `Public GitHub repository built with ${r.language || 'modern web & systems tooling'}.`,
-      htmlUrl: r.html_url || `https://github.com/${handle}/${name}`,
-      homepageUrl: (r.homepage || '').trim(),
-      language: r.language || '',
-      topics,
-      stars: Number(r.stargazers_count) || 0,
-      pushedAt: r.pushed_at || new Date().toISOString(),
+      repoName: item.repo,
+      fullName: `${handle}/${item.repo}`,
+      title: formatRepoTitle(item.repo),
+      description:
+        item.fallbackDescription ||
+        `Public GitHub repository built with ${language || 'modern web & systems tooling'}.`,
+      htmlUrl: `https://github.com/${handle}/${item.repo}`,
+      homepageUrl: '',
+      language,
+      topics: [],
+      stars: item.fallbackStars || 0,
+      pushedAt: new Date().toISOString(),
     });
   }
+
   return projects;
 }
+
+export const fetchGitHubPinnedProjects = fetchGitHubPortfolioProjects;
 
 export async function fetchLeetCode(handle) {
   const query = `query userCalendar($username: String!, $year: Int) {
@@ -401,8 +559,9 @@ export async function buildLiveSnapshot(prevHeatmap = null, prevProjects = null)
     },
     projects: {
       generatedAt: now,
-      syncMode: 'baseline-snapshot',
-      topicFilter: 'portfolio',
+      syncMode: 'pinned-snapshot',
+      filterMode: 'pinned',
+      pinnedOnly: true,
       ok: projectsOk,
       projects,
     },
@@ -425,5 +584,5 @@ if (isMain) {
     return `${k}: ok=${v.ok} days=${Object.keys(v.days).length} total=${sum}`;
   });
   console.log('Wrote', hmOut, '&', prOut);
-  console.log(summary.join(' | '), `| portfolio_projects=${snap.projects.projects.length}`);
+  console.log(summary.join(' | '), `| pinned_projects=${snap.projects.projects.length}`);
 }

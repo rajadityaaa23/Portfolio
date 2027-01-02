@@ -58,4 +58,4 @@ if (!prRes.ok) {
   throw new Error(`POST ${targetBase}/api/projects.php failed HTTP ${prRes.status}`);
 }
 
-console.log('[sync-archive-mirror] Mirrored heatmap &', projects.length, 'portfolio-topic projects cleanly.');
+console.log('[sync-archive-mirror] Mirrored heatmap &', projects.length, 'pinned projects cleanly.');

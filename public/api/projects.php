@@ -1,7 +1,7 @@
 <?php
 /**
  * Permanent GitHub Portfolio Projects API Endpoint
- * - GET  /api/projects.php -> Serves archived GitHub `portfolio`-topic repositories (CORS + lazy refresh)
+ * - GET  /api/projects.php -> Serves archived pinned GitHub repositories (CORS + lazy refresh)
  * - POST /api/projects.php -> Optional HMAC/secret-protected ingestion endpoint
  */
 
@@ -78,7 +78,7 @@ $projectsLock = !empty($cfg['projects_lock_file']) ? $cfg['projects_lock_file'] 
 $payload = null;
 if (!$forceSync && $cachePath && is_file($cachePath) && is_readable($cachePath)) {
   $decoded = json_decode((string) file_get_contents($cachePath), true);
-  if (is_array($decoded) && isset($decoded['projects']) && is_array($decoded['projects'])) {
+  if (is_array($decoded) && !empty($decoded['pinnedOnly']) && isset($decoded['projects']) && is_array($decoded['projects'])) {
     $payload = $decoded;
   }
 }
@@ -119,19 +119,19 @@ if ($forceSync || $payload === null) {
   }
   $newTs = !empty($payload['generatedAt']) ? strtotime($payload['generatedAt']) : 0;
   $payload['ageSeconds'] = $newTs ? max(0, $now - $newTs) : 0;
-  header('Cache-Control: public, max-age=120, stale-while-revalidate=600');
+  header('Cache-Control: no-cache, must-revalidate');
   echo json_encode($payload, JSON_UNESCAPED_SLASHES);
   exit;
 }
 
 $payload['ageSeconds'] = $age;
-header('Cache-Control: public, max-age=120, stale-while-revalidate=600');
+header('Cache-Control: no-cache, must-revalidate');
 $jsonBody = json_encode($payload, JSON_UNESCAPED_SLASHES);
 if ($jsonBody === false) {
   $jsonBody = '{}';
 }
 
-if (!empty($cfg['enable_lazy_refresh']) && $age > $ttl) {
+if (!empty($cfg['enable_lazy_refresh']) && ($age > $ttl || empty($payload['pinnedOnly']))) {
   $lockFp = hm_try_acquire_cooldown_lock($projectsLock, $cooldown);
   if ($lockFp !== null) {
     hm_finish_client_response($jsonBody);
