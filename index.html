@@ -3913,7 +3913,9 @@ html.lenis, html.lenis body{ height:auto; }
   overflow:hidden;
   user-select:none;
   -webkit-user-select:none;
-  transform:translate3d(0,0,0);
+  width:100vw;
+  height:100vh;
+  height:100dvh;
 }
 html[data-theme="light"] .ar-intro{
   background:#FDF6DF;
@@ -3933,18 +3935,6 @@ html[data-theme="light"] .ar-intro{
   pointer-events:none;
   will-change:transform,opacity;
   transform:translate3d(0,0,0);
-}
-.ar-intro-seam{
-  position:absolute;
-  left:50%;
-  top:50%;
-  width:130vmax;
-  height:3px;
-  background:linear-gradient(90deg, transparent 0%, rgba(224,35,28,0.85) 26%, rgba(255,244,240,0.98) 50%, rgba(224,35,28,0.85) 74%, transparent 100%);
-  opacity:0;
-  pointer-events:none;
-  will-change:transform,opacity;
-  transform:translate(-50%,-50%) rotate(-22.38deg) scaleX(0);
 }
 .ar-intro-stage{
   position:relative;
@@ -3980,6 +3970,11 @@ html[data-theme="light"] .ar-intro-mark{
 .ar-intro-blade{
   opacity:0;
   will-change:opacity,transform;
+}
+.ar-intro-letter,
+.ar-intro-bracket{
+  opacity:0;
+  will-change:transform,opacity;
 }
 .ar-intro-upper,
 .ar-intro-lower{
@@ -4038,7 +4033,6 @@ html[data-theme="light"] .ar-intro-role{
 <!-- ============================================================ <AR> -> <A/R> WebGL2 Intro Overlay -->
 <div id="arIntro" class="ar-intro" aria-hidden="true" role="presentation">
   <div id="arIntroCanvasHost" style="position:absolute;inset:0;pointer-events:none;"></div>
-  <div class="ar-intro-seam" id="arIntroSeam"></div>
   <div class="ar-intro-stage" id="arIntroStage">
     <div class="ar-intro-mark" id="arIntroMark">
       <svg viewBox="0 0 240 160" width="240" height="160" fill="none" aria-hidden="true">
@@ -4053,20 +4047,37 @@ html[data-theme="light"] .ar-intro-role{
           <clipPath id="lower-splash">
             <polygon points="0,129.4 240,30.6 240,160 0,160"/>
           </clipPath>
+          <clipPath id="ar-slash-reveal-clip">
+            <rect id="arSlashRevealRect" x="50" y="48" width="0" height="64"/>
+          </clipPath>
         </defs>
         <g mask="url(#ar-cut-splash)" fill="currentColor" fill-rule="evenodd">
-          <g class="ar-intro-upper" id="arIntroUpper" clip-path="url(#upper-splash)">
-            <path d="M 57.84 113.6 L 88.92 46.4 L 104.04 46.4 L 108.24 113.6 L 93.12 113.6 L 92.7 96.8 L 80.1 96.8 L 72.96 113.6 Z M 93.79 59.84 L 93.37 85.04 L 84.13 85.04 Z"/>
-            <path d="M 116.64 113.6 L 130.08 46.4 L 164.52 46.4 L 172.58 56.48 L 168.89 74.96 L 156.79 85.04 L 155.11 85.04 L 165.36 113.6 L 148.98 113.6 L 141.25 85.04 L 135.79 85.04 L 130.08 113.6 Z M 141.17 58.16 L 155.03 58.16 L 158.05 61.94 L 156.54 69.5 L 152 73.28 L 138.14 73.28 Z"/>
+          <g class="ar-intro-letter" id="arIntroA">
+            <g class="ar-intro-upper" id="arIntroUpperA" clip-path="url(#upper-splash)">
+              <path d="M 57.84 113.6 L 88.92 46.4 L 104.04 46.4 L 108.24 113.6 L 93.12 113.6 L 92.7 96.8 L 80.1 96.8 L 72.96 113.6 Z M 93.79 59.84 L 93.37 85.04 L 84.13 85.04 Z"/>
+            </g>
+            <g class="ar-intro-lower" id="arIntroLowerA" clip-path="url(#lower-splash)">
+              <path d="M 57.84 113.6 L 88.92 46.4 L 104.04 46.4 L 108.24 113.6 L 93.12 113.6 L 92.7 96.8 L 80.1 96.8 L 72.96 113.6 Z M 93.79 59.84 L 93.37 85.04 L 84.13 85.04 Z"/>
+            </g>
           </g>
-          <g class="ar-intro-lower" id="arIntroLower" clip-path="url(#lower-splash)">
-            <path d="M 57.84 113.6 L 88.92 46.4 L 104.04 46.4 L 108.24 113.6 L 93.12 113.6 L 92.7 96.8 L 80.1 96.8 L 72.96 113.6 Z M 93.79 59.84 L 93.37 85.04 L 84.13 85.04 Z"/>
-            <path d="M 116.64 113.6 L 130.08 46.4 L 164.52 46.4 L 172.58 56.48 L 168.89 74.96 L 156.79 85.04 L 155.11 85.04 L 165.36 113.6 L 148.98 113.6 L 141.25 85.04 L 135.79 85.04 L 130.08 113.6 Z M 141.17 58.16 L 155.03 58.16 L 158.05 61.94 L 156.54 69.5 L 152 73.28 L 138.14 73.28 Z"/>
+          <g class="ar-intro-letter" id="arIntroR">
+            <g class="ar-intro-upper" id="arIntroUpperR" clip-path="url(#upper-splash)">
+              <path d="M 116.64 113.6 L 130.08 46.4 L 164.52 46.4 L 172.58 56.48 L 168.89 74.96 L 156.79 85.04 L 155.11 85.04 L 165.36 113.6 L 148.98 113.6 L 141.25 85.04 L 135.79 85.04 L 130.08 113.6 Z M 141.17 58.16 L 155.03 58.16 L 158.05 61.94 L 156.54 69.5 L 152 73.28 L 138.14 73.28 Z"/>
+            </g>
+            <g class="ar-intro-lower" id="arIntroLowerR" clip-path="url(#lower-splash)">
+              <path d="M 116.64 113.6 L 130.08 46.4 L 164.52 46.4 L 172.58 56.48 L 168.89 74.96 L 156.79 85.04 L 155.11 85.04 L 165.36 113.6 L 148.98 113.6 L 141.25 85.04 L 135.79 85.04 L 130.08 113.6 Z M 141.17 58.16 L 155.03 58.16 L 158.05 61.94 L 156.54 69.5 L 152 73.28 L 138.14 73.28 Z"/>
+            </g>
           </g>
         </g>
-        <polygon points="52,45 21,80 38,115 49.5,115 32.5,80 63.5,45" fill="currentColor"/>
-        <polygon points="202,45 219,80 188,115 176.5,115 207.5,80 190.5,45" fill="currentColor"/>
-        <polygon class="ar-intro-blade" id="arIntroBlade" points="52,108 124.47,83.51 188,52 116.02,77.69" fill="#E0231C"/>
+        <g class="ar-intro-bracket" id="arIntroBracketL">
+          <polygon points="52,45 21,80 38,115 49.5,115 32.5,80 63.5,45" fill="currentColor"/>
+        </g>
+        <g class="ar-intro-bracket" id="arIntroBracketR">
+          <polygon points="202,45 219,80 188,115 176.5,115 207.5,80 190.5,45" fill="currentColor"/>
+        </g>
+        <g id="arIntroSlash" class="ar-intro-blade" clip-path="url(#ar-slash-reveal-clip)">
+          <polygon id="arIntroBlade" points="52,108 124.47,83.51 188,52 116.02,77.69" fill="#E0231C"/>
+        </g>
       </svg>
     </div>
     <div class="ar-intro-name" id="arIntroName">ADITYA RAJ</div>
@@ -9797,18 +9808,24 @@ function boot() {
 function initARIntro() {
   const overlay = document.getElementById('arIntro');
   const host = document.getElementById('arIntroCanvasHost');
-  const seam = document.getElementById('arIntroSeam');
   const stage = document.getElementById('arIntroStage');
   const mark = document.getElementById('arIntroMark');
-  const upper = document.getElementById('arIntroUpper');
-  const lower = document.getElementById('arIntroLower');
+  const letterA = document.getElementById('arIntroA');
+  const letterR = document.getElementById('arIntroR');
+  const upperA = document.getElementById('arIntroUpperA');
+  const lowerA = document.getElementById('arIntroLowerA');
+  const upperR = document.getElementById('arIntroUpperR');
+  const lowerR = document.getElementById('arIntroLowerR');
+  const bracketL = document.getElementById('arIntroBracketL');
+  const bracketR = document.getElementById('arIntroBracketR');
   const cutPoly = document.getElementById('arSplashCutPoly');
-  const blade = document.getElementById('arIntroBlade');
+  const slashGroup = document.getElementById('arIntroSlash');
+  const slashRevealRect = document.getElementById('arSlashRevealRect');
   const nameEl = document.getElementById('arIntroName');
   const roleEl = document.getElementById('arIntroRole');
 
-  const TOTAL_MS = 1620;
-  const FAILSAFE_MS = 2300;
+  const TOTAL_MS = 3800;
+  const FAILSAFE_MS = 4800;
   const CUT_ANG = Math.atan2(-56, 136);
 
   let playing = false;
@@ -9819,7 +9836,7 @@ function initARIntro() {
   let lastTriggerAt = 0;
   let runSeq = 0;
 
-  if (!overlay || !host || !upper || !lower || !cutPoly || !blade || !nameEl || !roleEl) {
+  if (!overlay || !host || !letterA || !letterR || !bracketL || !bracketR || !cutPoly || !slashGroup || !slashRevealRect || !nameEl || !roleEl) {
     return { play: () => false, skip: () => {}, isPlaying: () => false };
   }
 
@@ -9860,11 +9877,20 @@ function initARIntro() {
     overlay.style.pointerEvents = 'none';
     overlay.classList.remove('is-active');
     cutPoly.setAttribute('fill-opacity', '0');
-    upper.setAttribute('transform', 'translate(0, 0)');
-    lower.setAttribute('transform', 'translate(0, 0)');
-    blade.style.opacity = '0';
-    seam.style.opacity = '0';
-    seam.style.transform = 'translate(-50%,-50%) rotate(-22.38deg) scaleX(0)';
+    letterA.style.opacity = '0';
+    letterA.style.transform = 'translate3d(-95px, 0, 0)';
+    letterR.style.opacity = '0';
+    letterR.style.transform = 'translate3d(95px, 0, 0)';
+    bracketL.style.opacity = '0';
+    bracketL.style.transform = 'translate3d(-65px, 0, 0)';
+    bracketR.style.opacity = '0';
+    bracketR.style.transform = 'translate3d(65px, 0, 0)';
+    if (upperA) upperA.setAttribute('transform', 'translate(0, 0)');
+    if (lowerA) lowerA.setAttribute('transform', 'translate(0, 0)');
+    if (upperR) upperR.setAttribute('transform', 'translate(0, 0)');
+    if (lowerR) lowerR.setAttribute('transform', 'translate(0, 0)');
+    slashGroup.style.opacity = '0';
+    slashRevealRect.setAttribute('width', '0');
     stage.style.opacity = '1';
     stage.style.transform = 'translate3d(0,0,0)';
     mark.style.opacity = '1';
@@ -10300,54 +10326,70 @@ function initARIntro() {
       const elapsed = ts - startTs;
       const t = clamp01(elapsed / TOTAL_MS);
 
-      // Beat 01 (0.00–0.30s): Solid uncut <AR>, zero red, zero blood
-      // Beat 02 (0.30–0.48s): Diagonal cut creates <A/R> + initial arterial spray
-      const cutP = clamp01((elapsed - 300) / 180);
-      const cutEase = easeOutCubic(cutP);
+      // Beat 01 (0.00–0.85s): Solid uncut A glides in from left, R from right (no brackets, no red, no blood)
+      const arP = clamp01(elapsed / 850);
+      const arEase = easeOutQuint(arP);
+      letterA.style.opacity = clamp01(arEase * 1.15).toFixed(3);
+      letterA.style.transform = `translate3d(${(-95 * (1 - arEase)).toFixed(2)}px, 0, 0)`;
+      letterR.style.opacity = clamp01(arEase * 1.15).toFixed(3);
+      letterR.style.transform = `translate3d(${(95 * (1 - arEase)).toFixed(2)}px, 0, 0)`;
 
-      // Beat 03 (0.48–1.08s): Wet blood pools + gravity drips + ADITYA RAJ flash
-      const splashP = clamp01((elapsed - 460) / 420);
-      const dripP = clamp01((elapsed - 520) / 680);
-      const nameP = clamp01((elapsed - 540) / 260);
-      const nameEase = easeOutCubic(nameP);
+      // Beat 02 (0.85–1.45s): < and > brackets glide inward & lock onto AR to form uncut <AR>
+      const brP = clamp01((elapsed - 850) / 600);
+      const brEase = easeOutQuint(brP);
+      bracketL.style.opacity = clamp01(brEase * 1.2).toFixed(3);
+      bracketL.style.transform = `translate3d(${(-65 * (1 - brEase)).toFixed(2)}px, 0, 0)`;
+      bracketR.style.opacity = clamp01(brEase * 1.2).toFixed(3);
+      bracketR.style.transform = `translate3d(${(65 * (1 - brEase)).toFixed(2)}px, 0, 0)`;
 
-      // Beat 04 (1.08–1.62s): Smooth composited dissolve into live hero
-      const outP = clamp01((elapsed - 1080) / 540);
-      const outEase = easeInOutCubic(outP);
-
-      // Cut mask opens & halves shear along exact cut angle
-      if (cutP > 0) {
-        cutPoly.setAttribute('fill-opacity', Math.min(1, cutEase * 1.4).toFixed(3));
-        const shear = cutEase * 2.8;
-        upper.setAttribute('transform', `translate(${shear.toFixed(2)}, ${(-shear * 0.34).toFixed(2)})`);
-        lower.setAttribute('transform', `translate(${(-shear).toFixed(2)}, ${(shear * 0.34).toFixed(2)})`);
-        blade.style.opacity = Math.min(1, cutEase * 1.25).toFixed(3);
+      // Beat 03 (1.45–1.90s): ONLY the logo's little red `/` slash draws cleanly across (NO extra slash streak!)
+      const slashP = clamp01((elapsed - 1450) / 450);
+      const slashEase = easeInOutCubic(slashP);
+      if (slashP > 0) {
+        slashGroup.style.opacity = Math.min(1, slashEase * 1.35).toFixed(3);
+        slashRevealRect.setAttribute('width', (142 * slashEase).toFixed(2));
+        cutPoly.setAttribute('fill-opacity', Math.min(1, slashEase * 1.25).toFixed(3));
+        const shear = slashEase * 2.2;
+        const ux = shear.toFixed(2), uy = (-shear * 0.34).toFixed(2);
+        const lx = (-shear).toFixed(2), ly = (shear * 0.34).toFixed(2);
+        if (upperA) upperA.setAttribute('transform', `translate(${ux}, ${uy})`);
+        if (lowerA) lowerA.setAttribute('transform', `translate(${lx}, ${ly})`);
+        if (upperR) upperR.setAttribute('transform', `translate(${ux}, ${uy})`);
+        if (lowerR) lowerR.setAttribute('transform', `translate(${lx}, ${ly})`);
       }
 
-      // Razor-hot white/crimson seam glint during Beat 02
-      const seamOn = clamp01((elapsed - 290) / 90);
-      const seamOff = 1 - clamp01((elapsed - 450) / 190);
-      seam.style.opacity = (seamOn * seamOff * 0.92).toFixed(3);
-      seam.style.transform = `translate(-50%,-50%) rotate(-22.38deg) scaleX(${(easeOutQuint(seamOn) * 1.15).toFixed(3)})`;
+      // Beat 04 (1.90–3.05s): Real WebGL2 wet blood on camera lens + gravity drips + ADITYA RAJ flash
+      const sprayP = clamp01((elapsed - 1860) / 360);
+      const splashP = clamp01((elapsed - 1900) / 560);
+      const dripP = clamp01((elapsed - 1980) / 1020);
+      const nameP = clamp01((elapsed - 2020) / 380);
+      const nameEase = easeOutCubic(nameP);
+      const roleP = clamp01((elapsed - 2160) / 360);
+      const roleEase = easeOutCubic(roleP);
 
-      // Brand name & role flash cleanly below <A/R>
+      // Beat 05 (3.05–3.80s): Smooth composited dissolve into live hero
+      const outP = clamp01((elapsed - 3050) / 750);
+      const outEase = easeInOutCubic(outP);
+
+      // Brand name & role flash cleanly below <A/R> and hold comfortably during Beat 04
       nameEl.style.opacity = (nameEase * (1 - outEase)).toFixed(3);
       nameEl.style.transform = `translate3d(0, ${(12 * (1 - nameEase) - outEase * 8).toFixed(2)}px, 0)`;
-      roleEl.style.opacity = (easeOutCubic(clamp01((elapsed - 600) / 250)) * (1 - outEase)).toFixed(3);
-      roleEl.style.transform = `translate3d(0, ${(10 * (1 - easeOutCubic(clamp01((elapsed - 600) / 250))) - outEase * 6).toFixed(2)}px, 0)`;
+      roleEl.style.opacity = (roleEase * (1 - outEase)).toFixed(3);
+      roleEl.style.transform = `translate3d(0, ${(10 * (1 - roleEase) - outEase * 6).toFixed(2)}px, 0)`;
 
-      // Gentle scale breathe on the <AR> mark
-      const introScale = elapsed < 300 ? (0.96 + 0.04 * easeOutCubic(elapsed / 300)) : (1.0 - outEase * 0.04);
+      // Crisp settle scale when brackets lock at Beat 02, then gentle exhale on dissolve
+      const lockBump = brP > 0.72 && brP < 1 ? Math.sin(((brP - 0.72) / 0.28) * Math.PI) * 0.03 : 0;
+      const introScale = 1.0 + lockBump - outEase * 0.04;
       mark.style.transform = `scale(${introScale.toFixed(4)})`;
       stage.style.opacity = (1 - outEase).toFixed(3);
 
-      // Slide wet canvas slightly downward during dissolve for physical gravity
-      const slideY = outEase * 26;
+      // Slide wet canvas gently downward during dissolve for physical gravity
+      const slideY = outEase * 28;
       canvas.style.transform = `translate3d(0, ${slideY.toFixed(2)}px, 0)`;
 
-      // Render wet optical fluid layer (Beat 02 -> Beat 04)
-      if (elapsed >= 295) {
-        renderHeightCanvas(hCtx, hCanvas.width, hCanvas.height, scene, cutP, splashP, dripP, outP > 0);
+      // Render wet optical fluid layer (Beat 04 -> Beat 05)
+      if (elapsed >= 1860) {
+        renderHeightCanvas(hCtx, hCanvas.width, hCanvas.height, scene, sprayP, splashP, dripP, outP > 0);
         const fluidAlpha = 1 - outEase;
         if (glRenderer) {
           glRenderer.draw(hCanvas, fluidAlpha, isLight);
@@ -10363,7 +10405,7 @@ function initARIntro() {
         }
       }
 
-      // Fade entire overlay cleanly out during Beat 04
+      // Fade entire overlay cleanly out during Beat 05
       overlay.style.opacity = (1 - outEase).toFixed(3);
 
       if (t >= 1) {
