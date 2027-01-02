@@ -1,8 +1,15 @@
 User-agent: *
 Allow: /
-Disallow: /admin-certs.php
+Allow: /Resume_ADITYA_RAJ.pdf
+Allow: /AZ-900_ADITYA_RAJ.pdf
+Allow: /certs/
+Allow: /secret-pathways-assets/
+Allow: /site.webmanifest
+Allow: /llms.txt
 Disallow: /api/
 Disallow: /cron/
+Disallow: /data/backups/
 Disallow: /data/
+Disallow: /admin-certs.php
 
 Sitemap: https://rajadityaaa23.dev/sitemap.xml
