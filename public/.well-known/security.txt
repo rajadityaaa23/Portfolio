@@ -1,0 +1,4 @@
+Contact: mailto:23rajaditya@gmail.com
+Expires: 2028-01-02T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://rajadityaaa23.dev/.well-known/security.txt

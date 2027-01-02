@@ -13,6 +13,10 @@ IndexIgnore *
   RewriteCond %{REQUEST_URI} ^/\.well-known/(acme-challenge|pki-validation)/ [NC]
   RewriteRule ^ - [L]
 
+  # Block direct HTTP access to hidden dotfiles/directories (except /.well-known/)
+  RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
   # Canonicalize www -> non-www over HTTPS on production host
   RewriteCond %{HTTP_HOST} ^www\.rajadityaaa23\.dev$ [NC]
   RewriteRule ^ https://rajadityaaa23.dev%{REQUEST_URI} [L,R=301]
@@ -23,6 +27,9 @@ IndexIgnore *
   RewriteCond %{HTTP_HOST} !^localhost(:[0-9]+)?$ [NC]
   RewriteCond %{HTTP_HOST} !^127\.0\.0\.1(:[0-9]+)?$ [NC]
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Explicitly allow RFC 9116 /.well-known/security.txt without rewriting
+  RewriteRule ^\.well-known/security\.txt$ - [L]
 
   # Block direct HTTP access to cron scripts, SQL schemas, config files, backups, lock files, and PHP inside certs/
   RewriteRule ^cron/ - [F,L]
@@ -104,9 +111,12 @@ IndexIgnore *
   <FilesMatch "\.(html|htm|json)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
-  <FilesMatch "^(sitemap\.xml|robots\.txt|llms\.txt|site\.webmanifest)$">
+  <FilesMatch "^(sitemap\.xml|robots\.txt|llms\.txt|site\.webmanifest|security\.txt)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
+  <Files "security.txt">
+    Header always set Content-Type "text/plain; charset=utf-8"
+  </Files>
   <Files "admin-certs.php">
     Header always set Cache-Control "no-store, no-cache, must-revalidate, private"
     Header always set X-Robots-Tag "noindex, nofollow"
