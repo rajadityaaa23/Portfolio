@@ -31,19 +31,23 @@
 <meta property="og:description" content="Portfolio of Aditya Raj — Aspiring Software Engineer and AI/ML Student at Chandigarh University.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rajadityaaa23.dev/">
-<meta property="og:image" content="https://rajadityaaa23.dev/profile_new.png">
+<meta property="og:image" content="https://rajadityaaa23.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aditya Raj — Software &amp; AI/ML Engineer (AR)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@rajadityaaa23">
 <meta name="twitter:title" content="Aditya Raj — Aspiring Software &amp; AI/ML Engineer | Portfolio">
 <meta name="twitter:description" content="Portfolio of Aditya Raj — Aspiring Software Engineer and AI/ML Student at Chandigarh University.">
-<meta name="twitter:image" content="https://rajadityaaa23.dev/profile_new.png">
+<meta name="twitter:image" content="https://rajadityaaa23.dev/og-image.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Aditya Raj",
   "url": "https://rajadityaaa23.dev/",
-  "image": "https://rajadityaaa23.dev/profile_new.png",
+  "image": "https://rajadityaaa23.dev/og-image.png",
+  "logo": "https://rajadityaaa23.dev/icon-512.png",
   "email": "23rajaditya@gmail.com",
   "jobTitle": "Aspiring Software & AI/ML Engineer",
   "affiliation": {
@@ -62,7 +66,12 @@
   ]
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='9' fill='%23FDF6DF'/%3E%3Cpolygon points='22,4 36,10 40,22 36,34 22,40 8,34 4,22 8,10' fill='none' stroke='%2309090B' stroke-opacity='.28' stroke-width='1.3'/%3E%3Ccircle cx='22' cy='22' r='10.5' fill='%23B91C1C' fill-opacity='.14' stroke='%23B91C1C' stroke-width='1.3'/%3E%3Ccircle cx='33.5' cy='10.5' r='2.2' fill='%23E0231C'/%3E%3Cpath d='M11.5 29.5L17 14.5L22 29.5M13.6 24.5H19.9M24 29.5V14.5H29C31.8 14.5 31.8 22 29 22H24M27.6 22L32.2 29.5' fill='none' stroke='%2309090B' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 <link rel="preload" href="/profile_new.webp" as="image" fetchpriority="high">
@@ -593,8 +602,8 @@ h1,h2,h3{ font-weight:500; margin:0; letter-spacing:-.005em; color:var(--bone-st
   opacity:1;
 }
 .brand{ display:flex; align-items:center; gap:11px; flex:0 1 auto; min-width:0; }
-.brand svg{ width:34px; height:34px; display:block; flex-shrink:0; color:var(--bone-strong); transition:transform .4s var(--ease-out); }
-.brand:hover svg{ transform:rotate(-6deg) scale(1.06); }
+.brand svg{ width:48px; height:32px; display:block; flex-shrink:0; color:var(--bone-strong); transition:transform .35s var(--ease-out); }
+.brand:hover svg{ transform:translateY(-0.5px) scale(1.05); }
 .brand-tx{ display:flex; flex-direction:column; line-height:1; gap:3px; min-width:0; }
 .brand-tx b{
   font-size:12px; font-weight:500; letter-spacing:.26em; color:var(--bone-strong);
@@ -3556,7 +3565,7 @@ body[data-layout-footer="b"] .foot-brand{
   grid-column:1 / -1; display:grid; grid-template-columns:70px minmax(0,1fr) auto; align-items:center; gap:14px 24px;
   padding-bottom:16px; margin-bottom:0; border-bottom:1px solid var(--line-soft);
 }
-body[data-layout-footer="b"] .foot-brand svg{ width:54px; height:54px; }
+body[data-layout-footer="b"] .foot-brand svg{ width:72px; height:48px; }
 body[data-layout-footer="b"] .foot-brand p{
   margin:0; max-width:48ch; font-size:clamp(14px,1.25vw,19px); line-height:1.28; color:var(--bone-dim);
 }
@@ -3646,7 +3655,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
 @media (max-width:960px){
   .nav{ gap:8px; }
   .brand{ gap:8px; }
-  .brand svg{ width:30px; height:30px; }
+  .brand svg{ width:42px; height:28px; }
   .brand-tx b{ font-size:11px; letter-spacing:.18em; }
   .brand-tx i{ font-size:7px; letter-spacing:.08em; text-overflow:clip; }
   .sec{ padding:clamp(64px,10vh,112px) max(var(--pad), var(--safe-r)) clamp(64px,10vh,112px) max(var(--pad), var(--safe-l)); }
@@ -3872,11 +3881,32 @@ html.lenis, html.lenis body{ height:auto; }
 <!-- ============================================================ nav -->
 <header class="nav" id="nav">
   <a class="brand" href="#top">
-    <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
-      <polygon points="22,4 36,10 40,22 36,34 22,40 8,34 4,22 8,10" stroke="currentColor" stroke-opacity=".3" stroke-width="1.2"/>
-      <circle cx="22" cy="22" r="10.5" fill="var(--accent)" fill-opacity=".14" stroke="var(--accent)" stroke-width="1.3"/>
-      <circle cx="33.5" cy="10.5" r="2.1" fill="var(--accent)"/>
-      <path d="M11.5 29.5L17 14.5L22 29.5M13.6 24.5H19.9M24 29.5V14.5H29C31.8 14.5 31.8 22 29 22H24M27.6 22L32.2 29.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <svg viewBox="0 0 240 160" width="48" height="32" fill="none" aria-hidden="true">
+      <defs>
+        <mask id="ar-cut-nav">
+          <rect x="0" y="0" width="240" height="160" fill="white"/>
+          <polygon points="46.98,111.58 125.31,85.54 194.08,51.01 193.02,48.42 115.18,75.65 45.92,108.99" fill="black"/>
+        </mask>
+        <clipPath id="upper-nav">
+          <polygon points="0,0 240,0 240,30.6 0,129.4"/>
+        </clipPath>
+        <clipPath id="lower-nav">
+          <polygon points="0,129.4 240,30.6 240,160 0,160"/>
+        </clipPath>
+      </defs>
+      <g mask="url(#ar-cut-nav)" fill="currentColor" fill-rule="evenodd">
+        <g clip-path="url(#upper-nav)" transform="translate(2.4, -0.8)">
+          <path d="M 57.84 113.6 L 88.92 46.4 L 104.04 46.4 L 108.24 113.6 L 93.12 113.6 L 92.7 96.8 L 80.1 96.8 L 72.96 113.6 Z M 93.79 59.84 L 93.37 85.04 L 84.13 85.04 Z"/>
+          <path d="M 116.64 113.6 L 130.08 46.4 L 164.52 46.4 L 172.58 56.48 L 168.89 74.96 L 156.79 85.04 L 155.11 85.04 L 165.36 113.6 L 148.98 113.6 L 141.25 85.04 L 135.79 85.04 L 130.08 113.6 Z M 141.17 58.16 L 155.03 58.16 L 158.05 61.94 L 156.54 69.5 L 152 73.28 L 138.14 73.28 Z"/>
+        </g>
+        <g clip-path="url(#lower-nav)" transform="translate(-2.4, 0.8)">
+          <path d="M 57.84 113.6 L 88.92 46.4 L 104.04 46.4 L 108.24 113.6 L 93.12 113.6 L 92.7 96.8 L 80.1 96.8 L 72.96 113.6 Z M 93.79 59.84 L 93.37 85.04 L 84.13 85.04 Z"/>
+          <path d="M 116.64 113.6 L 130.08 46.4 L 164.52 46.4 L 172.58 56.48 L 168.89 74.96 L 156.79 85.04 L 155.11 85.04 L 165.36 113.6 L 148.98 113.6 L 141.25 85.04 L 135.79 85.04 L 130.08 113.6 Z M 141.17 58.16 L 155.03 58.16 L 158.05 61.94 L 156.54 69.5 L 152 73.28 L 138.14 73.28 Z"/>
+        </g>
+      </g>
+      <polygon points="52,45 21,80 38,115 49.5,115 32.5,80 63.5,45" fill="currentColor"/>
+      <polygon points="202,45 219,80 188,115 176.5,115 207.5,80 190.5,45" fill="currentColor"/>
+      <polygon points="52,108 124.47,83.51 188,52 116.02,77.69" fill="#E0231C"/>
     </svg>
     <span class="brand-tx"><b>ADITYA RAJ</b><i>SOFTWARE & AI/ML ENGINEER</i></span>
   </a>
@@ -5647,11 +5677,32 @@ html.lenis, html.lenis body{ height:auto; }
 <div class="sec-stage">
   <div class="foot-grid">
     <div class="foot-brand" data-rv="up">
-      <svg viewBox="0 0 44 44" fill="none" width="34" height="34" aria-hidden="true">
-        <polygon points="22,4 36,10 40,22 36,34 22,40 8,34 4,22 8,10" stroke="currentColor" stroke-opacity=".28" stroke-width="1.2"/>
-        <circle cx="22" cy="22" r="10.5" fill="var(--accent)" fill-opacity=".14" stroke="var(--accent)" stroke-width="1.3"/>
-        <circle cx="33.5" cy="10.5" r="2.1" fill="var(--accent)"/>
-        <path d="M11.5 29.5L17 14.5L22 29.5M13.6 24.5H19.9M24 29.5V14.5H29C31.8 14.5 31.8 22 29 22H24M27.6 22L32.2 29.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <svg viewBox="0 0 240 160" width="51" height="34" fill="none" aria-hidden="true">
+        <defs>
+          <mask id="ar-cut-foot">
+            <rect x="0" y="0" width="240" height="160" fill="white"/>
+            <polygon points="46.98,111.58 125.31,85.54 194.08,51.01 193.02,48.42 115.18,75.65 45.92,108.99" fill="black"/>
+          </mask>
+          <clipPath id="upper-foot">
+            <polygon points="0,0 240,0 240,30.6 0,129.4"/>
+          </clipPath>
+          <clipPath id="lower-foot">
+            <polygon points="0,129.4 240,30.6 240,160 0,160"/>
+          </clipPath>
+        </defs>
+        <g mask="url(#ar-cut-foot)" fill="currentColor" fill-rule="evenodd">
+          <g clip-path="url(#upper-foot)" transform="translate(2.4, -0.8)">
+            <path d="M 57.84 113.6 L 88.92 46.4 L 104.04 46.4 L 108.24 113.6 L 93.12 113.6 L 92.7 96.8 L 80.1 96.8 L 72.96 113.6 Z M 93.79 59.84 L 93.37 85.04 L 84.13 85.04 Z"/>
+            <path d="M 116.64 113.6 L 130.08 46.4 L 164.52 46.4 L 172.58 56.48 L 168.89 74.96 L 156.79 85.04 L 155.11 85.04 L 165.36 113.6 L 148.98 113.6 L 141.25 85.04 L 135.79 85.04 L 130.08 113.6 Z M 141.17 58.16 L 155.03 58.16 L 158.05 61.94 L 156.54 69.5 L 152 73.28 L 138.14 73.28 Z"/>
+          </g>
+          <g clip-path="url(#lower-foot)" transform="translate(-2.4, 0.8)">
+            <path d="M 57.84 113.6 L 88.92 46.4 L 104.04 46.4 L 108.24 113.6 L 93.12 113.6 L 92.7 96.8 L 80.1 96.8 L 72.96 113.6 Z M 93.79 59.84 L 93.37 85.04 L 84.13 85.04 Z"/>
+            <path d="M 116.64 113.6 L 130.08 46.4 L 164.52 46.4 L 172.58 56.48 L 168.89 74.96 L 156.79 85.04 L 155.11 85.04 L 165.36 113.6 L 148.98 113.6 L 141.25 85.04 L 135.79 85.04 L 130.08 113.6 Z M 141.17 58.16 L 155.03 58.16 L 158.05 61.94 L 156.54 69.5 L 152 73.28 L 138.14 73.28 Z"/>
+          </g>
+        </g>
+        <polygon points="52,45 21,80 38,115 49.5,115 32.5,80 63.5,45" fill="currentColor"/>
+        <polygon points="202,45 219,80 188,115 176.5,115 207.5,80 190.5,45" fill="currentColor"/>
+        <polygon points="52,108 124.47,83.51 188,52 116.02,77.69" fill="#E0231C"/>
       </svg>
       <p>Aditya Raj — Aspiring Software Engineer &amp; AI/ML Student at Chandigarh University. "Every expert was once a beginner."</p>
       <div class="foot-launch">
