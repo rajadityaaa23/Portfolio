@@ -1,0 +1,58 @@
+# Aditya Raj
+
+> Portfolio of Aditya Raj (rajadityaaa23) — B.Tech CSE (AI/ML) student with Microsoft Track at Chandigarh University (2026–2030), building foundations across C, Python, C++, Microsoft Azure, DSA, and full-stack engineering.
+
+Canonical URL: https://rajadityaaa23.dev/
+Email: 23rajaditya@gmail.com
+
+## Profile & Education
+
+- **Program:** B.Tech Computer Science & Engineering (AI/ML) with Microsoft Track, Chandigarh University (Jul 2026 – Jun 2030, 170 credits across 8 semesters).
+- **Portfolio Highlights:** Live universal activity heat map tracking coding activity across 5 platforms, 6-domain technical expertise roadmap, Microsoft Azure certification pathway, verified credentials viewer, selected projects, and academic roadmap.
+
+## Key Links & Coding Profiles
+
+- [Portfolio](https://rajadityaaa23.dev/)
+- [GitHub](https://github.com/rajadityaaa23)
+- [LinkedIn](https://www.linkedin.com/in/rajadityaaa23/)
+- [LeetCode](https://leetcode.com/u/rajadityaaa23/)
+- [Codeforces](https://codeforces.com/profile/rajadityaaa23)
+- [CodeChef](https://www.codechef.com/users/rajadityaaa23)
+- [HackerRank](https://www.hackerrank.com/profile/rajadityaaa23)
+- [Microsoft Learn](https://learn.microsoft.com/en-us/users/rajadityaaa23/)
+- [X (Twitter)](https://x.com/rajadityaaa23)
+- [Instagram](https://www.instagram.com/rajadityaaa23)
+
+## Verified Certifications
+
+- **Salesforce AI and Data Cloud Master** — nasscom, Issued Nov 2026 (ID: `FSP/2026/11/10542463`) · [LinkedIn](https://www.linkedin.com/in/rajadityaaa23/details/certifications/)
+- **Microsoft Certified: Azure Fundamentals (AZ-900)** — Microsoft, Issued Nov 25, 2026 (ID: `adxr-sF7K`) · [PDF](https://rajadityaaa23.dev/AZ-900_ADITYA_RAJ.pdf) · [Profile](https://learn.microsoft.com/en-us/users/rajadityaaa23/)
+- **Enterprise Design Thinking Co-Creator** — IBM, Issued Nov 19, 2026 · [PDF](https://rajadityaaa23.dev/certs/ibm-enterprise-design-thinking-co-creator.pdf) · [Credly](https://www.credly.com/badges/c282ae3e-f20b-4e51-8101-33c51ce2389c)
+- **Enterprise Design Thinking Practitioner** — IBM, Issued Nov 18, 2026 · [PDF](https://rajadityaaa23.dev/certs/ibm-enterprise-design-thinking-practitioner.pdf) · [Credly](https://www.credly.com/badges/ccf7eed9-8bd5-4998-88cc-dc6d1a497e53)
+- **Problem Solving (Intermediate)** — HackerRank, Issued Nov 17, 2026 (ID: `A65129533CAC`) · [PDF](https://rajadityaaa23.dev/certs/hackerrank-problem-solving-intermediate.pdf) · [Verify](https://www.hackerrank.com/certificates/a65129533cac)
+- **Problem Solving (Basic)** — HackerRank, Issued Nov 17, 2026 (ID: `0983B1D4F9B2`) · [PDF](https://rajadityaaa23.dev/certs/hackerrank-problem-solving-basic.pdf) · [Verify](https://www.hackerrank.com/certificates/0983b1d4f9b2)
+- **How to Write and Publish a Scientific Paper (Project-Centered Course)** — École Polytechnique, Issued Oct 21, 2026 (ID: `MFP33RFRMX9R`) · [Coursera](https://www.coursera.org/account/accomplishments/verify/MFP33RFRMX9R)
+
+## Featured Projects
+
+- **Galaxy Green — Real Estate Portal** · [GitHub](https://github.com/aditiwary/Galaxy-Green)
+- **AICCM — AI Creator Marketplace** — AI-native marketplace connecting AI content creators with brands and creative agencies · [GitHub](https://github.com/rajadityaaa23/AICCM)
+- **India Weather App** — Real-time weather forecasts, AQI tracking, and alerts for Indian cities (React, Express, Netlify serverless functions) · [GitHub](https://github.com/rajadityaaa23/india-weather-app)
+- **College Assignments Stack** — Academic coursework in C and JavaScript: [Hospital Pharmacy Stock System](https://github.com/rajadityaaa23/hospital-pharmacy-stock-system), [ATM Program](https://github.com/rajadityaaa23/atm-program), [Area Calculator](https://github.com/rajadityaaa23/area-calculator)
+
+## Technical Domains
+
+- **Programming Foundations:** C (completed), Python (in progress), C++ (learning), with planned tracks in Java, TypeScript, and C# (.NET).
+- **Microsoft Azure & Cloud:** Microsoft Azure (AZ-900 certified), planned AI-900, DP-900, AI-102, DP-203, AZ-400.
+- **Core Systems & DSA:** Data Structures & Algorithms, Competitive Coding, Operating Systems, Computer Networks, System Design.
+- **Web & UI Engineering:** HTML5, CSS3, JavaScript, React, Next.js, Tailwind CSS.
+- **APIs & Database Engines:** SQL, REST APIs, Node.js, FastAPI, Go.
+- **Machine Learning & GenAI:** Machine Learning, Natural Language Processing, Generative AI, Deep Learning.
+
+## Documents & Discovery
+
+- [Resume (PDF)](https://rajadityaaa23.dev/Resume_ADITYA_RAJ.pdf)
+- [AZ-900 Certificate (PDF)](https://rajadityaaa23.dev/AZ-900_ADITYA_RAJ.pdf)
+- [Sitemap](https://rajadityaaa23.dev/sitemap.xml)
+- [Robots.txt](https://rajadityaaa23.dev/robots.txt)
+- [Web App Manifest](https://rajadityaaa23.dev/site.webmanifest)
