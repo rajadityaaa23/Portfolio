@@ -3717,26 +3717,7 @@ html.lenis, html.lenis body{ height:auto; }
   animation:sunwash-drift-b 23s ease-in-out infinite;
 }
 
-.tilt-sheen{
-  position:absolute; inset:0; border-radius:inherit; overflow:hidden;
-  pointer-events:none; z-index:3; opacity:0;
-  transition:opacity .32s var(--ease-out);
-}
-.tilt-sheen::before{
-  content:''; position:absolute; left:0; top:0; width:300px; height:300px; border-radius:50%;
-  background:radial-gradient(circle, rgba(212,168,83,.20) 0%, rgba(255,90,60,.11) 30%, rgba(255,90,60,0) 66%);
-  transform:translate3d(var(--sheen-x, 120px), var(--sheen-y, 80px), 0) translate3d(-50%, -50%, 0);
-  will-change:transform;
-}
-:root[data-theme="light"] .tilt-sheen::before{
-  background:radial-gradient(circle, rgba(255,255,255,.52) 0%, rgba(212,168,83,.20) 34%, rgba(185,28,28,.06) 56%, rgba(255,255,255,0) 74%);
-}
-.is-tilting > .tilt-sheen,
-.hero-social-box:hover > .tilt-sheen,
-.card.card-graph-card:hover > .tilt-sheen,
-.sem-card:hover > .tilt-sheen{
-  opacity:1;
-}
+.tilt-sheen{ display:none; pointer-events:none; opacity:0; }
 
 .incubator-card{
   backdrop-filter:blur(12px) saturate(1.06); -webkit-backdrop-filter:blur(12px) saturate(1.06);
@@ -5888,22 +5869,13 @@ function wireStripLensParallax(container, cardSelector) {
   }, { passive: true });
 }
 
-function ensureTiltSheen(card) {
-  if (!card || card.__sheenEl) return card?.__sheenEl || null;
-  const el = document.createElement('span');
-  el.className = 'tilt-sheen';
-  el.setAttribute('aria-hidden', 'true');
-  card.appendChild(el);
-  card.__sheenEl = el;
-  return el;
+function ensureTiltSheen() {
+  return null;
 }
 
-function wireMagneticBento(container, cardSelector, maxDeg = 7.8, withGlare = true) {
+function wireMagneticBento(container, cardSelector, maxDeg = 7.8) {
   if (!container || container.__magneticWired) return;
   container.__magneticWired = true;
-  if (withGlare && !REDUCE && !isPhoneOrTablet()) {
-    [].slice.call(container.querySelectorAll(cardSelector)).forEach(ensureTiltSheen);
-  }
   let activeCard = null;
   const resetCard = (card) => {
     if (!card) return;
@@ -5912,12 +5884,6 @@ function wireMagneticBento(container, cardSelector, maxDeg = 7.8, withGlare = tr
     card.style.removeProperty('--rv-delay');
     card.style.transition = '';
     card.style.transform = '';
-    if (withGlare) {
-      card.style.removeProperty('--gx');
-      card.style.removeProperty('--gy');
-      card.style.removeProperty('--sheen-x');
-      card.style.removeProperty('--sheen-y');
-    }
   };
   container.addEventListener('pointermove', e => {
     if (REDUCE || e.pointerType === 'touch' || isPhoneOrTablet()) return;
@@ -5938,16 +5904,9 @@ function wireMagneticBento(container, cardSelector, maxDeg = 7.8, withGlare = tr
     if (isNewEntry) {
       card.classList.add('rv-in', 'rv-done', 'is-tilting');
       card.style.removeProperty('--rv-delay');
-      if (withGlare) ensureTiltSheen(card);
-      BACKDROP_CTRL?.pulse?.({ spin: x * 0.22, zoom: 0.11, glow: 0.36 });
+      BACKDROP_CTRL?.pulse?.({ spin: x * 0.22, zoom: 0.11, glow: 0.0 });
     }
     card.style.transition = 'none';
-    if (withGlare) {
-      card.style.setProperty('--gx', (((x + 0.5) * 100).toFixed(1)) + '%');
-      card.style.setProperty('--gy', (((y + 0.5) * 100).toFixed(1)) + '%');
-      card.style.setProperty('--sheen-x', lx.toFixed(1) + 'px');
-      card.style.setProperty('--sheen-y', ly.toFixed(1) + 'px');
-    }
     const wideScale = (card.classList.contains('contact-card-wide') || card.classList.contains('hero-social-box--primary') || card.matches('.les:nth-child(6)')) ? 0.56 : 1.0;
     const deg = maxDeg * wideScale;
     const rx = (-y * deg * 2).toFixed(2);
@@ -5964,20 +5923,8 @@ function wireMagneticBento(container, cardSelector, maxDeg = 7.8, withGlare = tr
   }, { passive: true });
 }
 
-function wireSheenOnly(container, cardSelector) {
-  if (!container || REDUCE || isPhoneOrTablet() || container.__sheenOnlyWired) return;
-  container.__sheenOnlyWired = true;
-  [].slice.call(container.querySelectorAll(cardSelector)).forEach(ensureTiltSheen);
-  container.addEventListener('pointermove', e => {
-    if (REDUCE || e.pointerType === 'touch' || isPhoneOrTablet()) return;
-    const card = e.target && e.target.closest ? e.target.closest(cardSelector) : null;
-    if (!card || !container.contains(card)) return;
-    const r = card.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    ensureTiltSheen(card);
-    card.style.setProperty('--sheen-x', clamp(e.clientX - r.left, 0, r.width).toFixed(1) + 'px');
-    card.style.setProperty('--sheen-y', clamp(e.clientY - r.top, 0, r.height).toFixed(1) + 'px');
-  }, { passive: true });
+function wireSheenOnly() {
+  /* Cursor brightness sheen disabled by user preference */
 }
 
 function animateNumericCount(el, targetVal, suffix = '', padLen = 0, durationMs = 380) {
