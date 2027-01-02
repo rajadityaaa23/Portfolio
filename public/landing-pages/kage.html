@@ -10005,8 +10005,8 @@ function initARIntro() {
     } catch (e) {}
   }
 
-  // Replay cleanly on clicking navbar <A/R> brand logo, Home nav link, or footer brand link
-  const replayTargets = document.querySelectorAll('a.brand, .nav-link[href="#top"], .nav-link[href="#hero"], .foot-brand a[href="#top"], .foot-brand a[href="#hero"]');
+  // Replay cleanly on clicking navbar <A/R> brand logo or footer brand link (Home link scrolls normally)
+  const replayTargets = document.querySelectorAll('a.brand, .foot-brand a[href="#top"], .foot-brand a[href="#hero"]');
   replayTargets.forEach((el) => {
     // Use capture phase so we prevent anchor smooth-scroll drift before generic #hash handler runs
     el.addEventListener('click', (e) => {
