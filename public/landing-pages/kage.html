@@ -4005,7 +4005,6 @@ html.lenis, html.lenis body{ height:auto; }
   animation:sunwash-drift-b 23s ease-in-out infinite;
 }
 
-.tilt-sheen{ display:none; pointer-events:none; opacity:0; }
 
 .incubator-card{
   backdrop-filter:blur(12px) saturate(1.06); -webkit-backdrop-filter:blur(12px) saturate(1.06);
@@ -4053,7 +4052,6 @@ html.lenis, html.lenis body{ height:auto; }
 .portrait-tag:hover{ transform:translate3d(0,-3px,10px) scale3d(1.06,1.06,1); }
 @media (prefers-reduced-motion:reduce){
   .dark-atmo::before, .dark-atmo::after{ animation:none; }
-  .tilt-sheen{ display:none; }
   .nav, .nav.is-receding{ transform:none !important; opacity:1 !important; transition:none !important; }
   .hero-cp-pill, .nav-cta, .nav-link, .nav-link::after, .portrait-resume-badge, .hm-sync-btn, .project-link, .hm-tab, .theme-toggle, .hm-kpi, .incubator-actions .cta, .portrait-tag{ transition:none !important; }
   .ar-intro{ display:none !important; }
@@ -6386,10 +6384,6 @@ function wireStripLensParallax(container, cardSelector) {
   }, { passive: true });
 }
 
-function ensureTiltSheen() {
-  return null;
-}
-
 function wireMagneticBento(container, cardSelector, maxDeg = 7.8) {
   if (!container || container.__magneticWired) return;
   container.__magneticWired = true;
@@ -6438,10 +6432,6 @@ function wireMagneticBento(container, cardSelector, maxDeg = 7.8) {
     resetCard(activeCard);
     activeCard = null;
   }, { passive: true });
-}
-
-function wireSheenOnly() {
-  /* Cursor brightness sheen disabled by user preference */
 }
 
 function animateNumericCount(el, targetVal, suffix = '', padLen = 0, durationMs = 380) {
@@ -9959,8 +9949,6 @@ function boot() {
   wireMagneticBento(document.querySelector('#gate .edu-grid'), '.edu-card', 7.2, true);
   wireMagneticBento(document.querySelector('#lessons #cur'), '.les', 4.2, true);
   wireMagneticBento(document.querySelector('#activity'), '.heatmap-panel', 1.15, true);
-  wireSheenOnly(document.querySelector('#pathways .cards'), '.card.card-graph-card');
-  wireSheenOnly(document.querySelector('#gate .roadmap-strips'), '.sem-card');
   /* Wire 6-panel expanding skillset strip (desktop hover) & auto-expand accordion (mobile/tablet) */
   wireSkillsetStrip();
   /* Wire single-row 8-panel expanding semester syllabus strip (desktop hover) & auto-expand accordion (mobile/tablet) */
