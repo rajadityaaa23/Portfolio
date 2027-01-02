@@ -1275,7 +1275,14 @@ function hm_fetch_codeforces($handle, $tzName) {
     $from += $batchSize;
   }
 
-  return array('ok' => true, 'days' => $days, 'windowStart' => gmdate('Y-m-d', strtotime('-7 days')), 'windowEnd' => gmdate('Y-m-d'), 'source' => 'rest-api');
+  $nowTz = new DateTimeImmutable('now', $tz);
+  return array(
+    'ok' => true,
+    'days' => $days,
+    'windowStart' => $nowTz->modify('-7 days')->format('Y-m-d'),
+    'windowEnd' => $nowTz->format('Y-m-d'),
+    'source' => 'rest-api',
+  );
 }
 
 function hm_fetch_codechef($handle) {
@@ -1284,7 +1291,7 @@ function hm_fetch_codechef($handle) {
   if (!$res['ok']) {
     return array('ok' => false, 'error' => 'CodeChef HTTP ' . $res['status'] . ' ' . $res['error']);
   }
-  if (!preg_match('/var\s+userDailySubmissionsStats\s*=\s*(\[[^;]+\]);/', $res['body'], $m)) {
+  if (!preg_match('/(?:(?:var|let|const)\s+|window\.)userDailySubmissionsStats\s*=\s*(\[[\s\S]*?\])\s*;?/', $res['body'], $m)) {
     return array('ok' => false, 'error' => 'CodeChef submission stats not found');
   }
   $arr = json_decode($m[1], true);
