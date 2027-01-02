@@ -404,6 +404,10 @@ if ($isAuthed && $pdo) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Certifications Admin — Aditya Raj</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <style>
   :root{--bg:#05070a;--panel:rgba(12,16,22,.94);--line:rgba(223,231,224,.14);--text:#dfe7e0;--muted:#8e9992;--accent:#e0231c;--gold:#fef08a;--ok:#7edca8}
   *{box-sizing:border-box}
