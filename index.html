@@ -10293,6 +10293,9 @@ function initARIntro() {
     overlay.style.opacity = '1';
     overlay.style.visibility = 'visible';
     overlay.style.pointerEvents = 'auto';
+    if (opts.scrollToTopBehind) {
+      resetScrollToTop();
+    }
 
     // Create a single disposable canvas scaled for crisp performance
     disposeCanvas();
@@ -10432,16 +10435,54 @@ function initARIntro() {
     }
   });
 
-  // Replay cleanly on clicking navbar <A/R> brand logo or Home nav link
-  const replayTargets = document.querySelectorAll('a.brand, .nav-link[href="#top"], .nav-link[href="#hero"]');
-  replayTargets.forEach((el) => {
-    el.addEventListener('click', () => {
-      if (REDUCE) return;
-      // Scroll smoothly to top and fire the full <AR> -> cut -> wet blood -> name intro
-      if (!playing) {
-        setTimeout(() => { play(); }, 18);
+  // Helper: reset scroll cleanly to top (y = 0) for both Lenis & native scroll
+  function resetScrollToTop() {
+    try {
+      if (LENIS_CTRL?.lenis?.scrollTo) {
+        LENIS_CTRL.lenis.scrollTo(0, { immediate: true, force: true });
       }
-    });
+    } catch (e) {}
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'auto' }); } catch (e) {}
+    try { document.documentElement.scrollTop = 0; } catch (e) {}
+    try { document.body.scrollTop = 0; } catch (e) {}
+    try {
+      if (window.ScrollTrigger && typeof window.ScrollTrigger.update === 'function') {
+        window.ScrollTrigger.update();
+      }
+    } catch (e) {}
+    try { SCROLL_STAGE?.sync?.(true); } catch (e) {}
+  }
+
+  // Close mobile drawer if open before playing
+  function closeMobileDrawer() {
+    try {
+      const nl = document.getElementById('navlinks');
+      if (nl) nl.classList.remove('is-open', 'open');
+      const nb = document.querySelector('.nav-toggle, .nav-burger, #navToggle');
+      if (nb && nb.setAttribute) nb.setAttribute('aria-expanded', 'false');
+    } catch (e) {}
+  }
+
+  // Replay cleanly on clicking navbar <A/R> brand logo, Home nav link, or footer brand link
+  const replayTargets = document.querySelectorAll('a.brand, .nav-link[href="#top"], .nav-link[href="#hero"], .foot-brand a[href="#top"], .foot-brand a[href="#hero"]');
+  replayTargets.forEach((el) => {
+    // Use capture phase so we prevent anchor smooth-scroll drift before generic #hash handler runs
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      closeMobileDrawer();
+      if (REDUCE) {
+        resetScrollToTop();
+        return;
+      }
+      if (!playing) {
+        const started = play({ scrollToTopBehind: true });
+        if (started) {
+          // Reset scroll immediately while overlay is already opaque at opacity: 1
+          resetScrollToTop();
+        }
+      }
+    }, true);
   });
 
   // Auto-play on initial page load (skipped cleanly when prefers-reduced-motion: reduce)
